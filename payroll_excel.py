@@ -44,7 +44,7 @@ def generate_payroll_xlsx(enriched_period, company_info=None):
         # ==========================================
         # TABLE 1: FOREIGN BASE CURRENCY (e.g. GBP)
         # ==========================================
-        title1 = f"SALARY SHEET (IN {base_curr} ) - {month.upper()}"
+        title1 = f"SALARY SHEET (IN {base_curr}) - {month.upper()}"
         sheet_rows.append((current_row_idx, [("A", 6, "inlineStr", title1)]))
         current_row_idx += 1
 

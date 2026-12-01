@@ -9924,7 +9924,7 @@ function handleSpillburgAiFileSelect(event) {
   if (!files || files.length === 0) return;
   const file = files[0];
   const reader = new FileReader();
-  reader.onload = function(e) {
+  reader.onload = function (e) {
     aiAttachedFiles.push({
       name: file.name,
       type: file.type || 'application/octet-stream',
@@ -9965,7 +9965,7 @@ async function toggleSpillburgAiAudioRecord() {
         stream.getTracks().forEach(track => track.stop());
         const audioBlob = new Blob(aiAudioChunks, { type: 'audio/webm' });
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = function (e) {
           const nowStr = new Date().toISOString().replace(/[:.]/g, '-').slice(11, 19);
           aiAttachedFiles.push({
             name: `Voice_Note_${nowStr}.webm`,
@@ -11018,8 +11018,8 @@ async function renderPayroll(container) {
             </div>
             <div class="text-xl md:text-2xl font-bold font-display text-slate-900 tracking-tight">
               ${selectedComp.currencyMode === 'single'
-                ? `Rs ${formatPayrollMoney(totals.sumTotalGrossLkr ?? ((Number(totals.sumLkrGross || 0)) + Number(totals.sumFixedAllowanceLkr || 0) + Number(totals.sumSpecialAllowanceLkr || 0)), p, selectedComp)}`
-                : `&pound; ${formatPayrollMoney(totals.sumTotalEarnedGbp ?? (Number(totals.sumEarnedGbp || 0) + Number(totals.sumFixedAllowanceGbp || 0) + Number(totals.sumSpecialAllowanceGbp || 0)), p, selectedComp)}`}
+      ? `Rs ${formatPayrollMoney(totals.sumTotalGrossLkr ?? ((Number(totals.sumLkrGross || 0)) + Number(totals.sumFixedAllowanceLkr || 0) + Number(totals.sumSpecialAllowanceLkr || 0)), p, selectedComp)}`
+      : `&pound; ${formatPayrollMoney(totals.sumTotalEarnedGbp ?? (Number(totals.sumEarnedGbp || 0) + Number(totals.sumFixedAllowanceGbp || 0) + Number(totals.sumSpecialAllowanceGbp || 0)), p, selectedComp)}`}
             </div>
             <div class="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
               <span>Basic + Allowances</span>
@@ -12427,10 +12427,10 @@ function buildEpfFormState(p, currentComp) {
   const defaultEmployerText = (p.epfEmployerCustom !== undefined && p.epfEmployerCustom !== null)
     ? String(p.epfEmployerCustom)
     : [
-        (currentComp.name || '').toUpperCase(),
-        currentComp.addressLine1 || currentComp.address || '',
-        currentComp.addressLine2 || ''
-      ].filter(Boolean).join('\n');
+      (currentComp.name || '').toUpperCase(),
+      currentComp.addressLine1 || currentComp.address || '',
+      currentComp.addressLine2 || ''
+    ].filter(Boolean).join('\n');
 
   const epfRegNo = getCompanyStatutoryDefault(currentComp, p, 'epfRegNo');
   const monthStr = headerOverrides.monthYear !== undefined
@@ -16506,7 +16506,7 @@ function printMasterSalarySheet() {
         </div>
       ` : `
         <!-- DUAL CURRENCY: TABLE 1 (${foreignCurr}) -->
-        <div class="header-title">SALARY SHEET (IN ${foreignCurr} ) - ${p.month.toUpperCase()}</div>
+        <div class="header-title">SALARY SHEET (IN ${foreignCurr}) - ${p.month.toUpperCase()}</div>
         <table>
           <thead>
             <tr>
