@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-01T06:18:12Z",
+  "exportTimestamp": "2026-12-01T12:32:20Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -7078,6 +7078,23 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Around 6.30pm one person came from Chandima's office and handed over 2 Financial reports after signing from directors I kept it on Hemanthi's table"
+    },
+    {
+      "id": "ops_d9ffe4",
+      "no": 264,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "Chamber of made a payment by cheque SLFBC 45, 000/ for Wine Evening participation fee/25,...",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Banking & Treasury",
+      "type": "Banking & Fund Transfer",
+      "taskedDate": "27-Nov-2026",
+      "completedDate": "27-Nov-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Went to chamber of made a payment by cheque SLFBC 45,000/ for Wine Evening participation fee/25,000/ Sponsorship for Wine Evening invoice & receipts handed over to Hemanthi"
     }
   ],
   "payroll": {
