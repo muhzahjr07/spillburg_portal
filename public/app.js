@@ -16383,16 +16383,35 @@ function printMasterSalarySheet() {
           background: #fff;
           font-size: 8pt;
         }
+        .print-sheet-wrapper {
+          width: 281mm;
+          margin: 0 auto;
+        }
+        @media print {
+          .print-sheet-wrapper {
+            width: 100%;
+            margin: 0;
+          }
+        }
         .header-title {
           font-weight: 400;
           font-size: 10pt;
           margin: 6px 0 3px 0;
           text-align: left;
+          page-break-after: avoid;
+          break-after: avoid;
         }
         table {
           width: 100%;
           border-collapse: collapse;
           margin-bottom: 8px;
+        }
+        thead {
+          display: table-header-group;
+        }
+        tr {
+          page-break-inside: avoid;
+          break-inside: avoid;
         }
         th, td {
           border: 1px solid #777;
@@ -16417,6 +16436,15 @@ function printMasterSalarySheet() {
           justify-content: space-between;
           margin: 6px 0 10px 0;
           font-size: 8pt;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+        .lkr-page-break {
+          page-break-before: always;
+          break-before: page;
+        }
+        .lkr-page-break .header-title {
+          margin-top: 0 !important;
         }
         .text-right { text-align: right; }
         .text-left { text-align: left; }
@@ -16425,6 +16453,7 @@ function printMasterSalarySheet() {
       </style>
     </head>
     <body>
+      <div class="print-sheet-wrapper">
 
       ${isSingle ? `
         <!-- SINGLE CURRENCY: LKR SALARY SHEET -->
@@ -16506,6 +16535,7 @@ function printMasterSalarySheet() {
         </div>
       ` : `
         <!-- DUAL CURRENCY: TABLE 1 (${foreignCurr}) -->
+        <div id="foreignCurrencySection">
         <div class="header-title">SALARY SHEET (IN ${foreignCurr}) - ${p.month.toUpperCase()}</div>
         <table>
           <thead>
@@ -16573,8 +16603,10 @@ function printMasterSalarySheet() {
             <div>${escapeHtml(p.authorizedCompany || currentComp.authorizedCompany || currentComp.name || 'Spillburg Holdings (Pvt) Ltd.')}</div>
           </div>
         </div>
+        </div>
 
         <!-- TABLE 2: LKR SALARY SHEET -->
+        <div id="lkrCurrencySection">
         <div class="header-title" style="margin-top: 10px;">SALARY SHEET (IN LKR) - ${p.month.toUpperCase()} @ ${formatMoney(p.exchangeRate, 2)}</div>
         <table>
           <thead>
@@ -16636,11 +16668,50 @@ function printMasterSalarySheet() {
             </tr>
           </tbody>
         </table>
+        </div>
       `}
+      </div>
 
       <script>
+        function applyDualCurrencyPageBreak() {
+          var foreignEl = document.getElementById('foreignCurrencySection');
+          var lkrEl = document.getElementById('lkrCurrencySection');
+          if (!foreignEl || !lkrEl) return;
+
+          lkrEl.classList.remove('lkr-page-break');
+
+          // A4 landscape height (210mm) minus top/bottom margins (6mm x 2 = 12mm) = 198mm usable.
+          // Use 194mm as a safe printable-page height threshold to account for row borders/rounding.
+          var ruler = document.createElement('div');
+          ruler.style.position = 'absolute';
+          ruler.style.visibility = 'hidden';
+          ruler.style.height = '194mm';
+          ruler.style.width = '1px';
+          document.body.appendChild(ruler);
+          var singlePageMaxPx = ruler.getBoundingClientRect().height || 733;
+          document.body.removeChild(ruler);
+
+          var foreignHeight = foreignEl.getBoundingClientRect().height;
+          var lkrHeight = lkrEl.getBoundingClientRect().height;
+
+          // If the foreign currency sheet splits onto 2+ pages (exceeds 1 page height),
+          // add a page break after it so the LKR sheet begins on a fresh page.
+          // Also break cleanly before LKR if both fit individually on 1 page but together overflow page 1.
+          var foreignSplitsPages = foreignHeight > singlePageMaxPx;
+          var combinedNeedsSecondPage = (foreignHeight + lkrHeight) > singlePageMaxPx && lkrHeight <= singlePageMaxPx;
+
+          if (foreignSplitsPages || combinedNeedsSecondPage) {
+            lkrEl.classList.add('lkr-page-break');
+          }
+        }
+
+        window.addEventListener('beforeprint', applyDualCurrencyPageBreak);
         window.onload = function() {
-          setTimeout(function() { window.print(); }, 400);
+          applyDualCurrencyPageBreak();
+          setTimeout(function() {
+            applyDualCurrencyPageBreak();
+            window.print();
+          }, 400);
         };
       </script>
     </body>
