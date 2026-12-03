@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-03T06:01:10Z",
+  "exportTimestamp": "2026-12-03T06:06:05Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -7197,6 +7197,23 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Register and apply for OPA Membership"
+    },
+    {
+      "id": "ops_d16dec",
+      "no": 95,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Email footer images for spillburg, vacation and destination",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Office Operations",
+      "type": "Operational Task",
+      "taskedDate": "02-Dec-2026",
+      "completedDate": "03-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Email footer images for spillburg, vacation and destination for mr. shameel"
     }
   ],
   "payroll": {
