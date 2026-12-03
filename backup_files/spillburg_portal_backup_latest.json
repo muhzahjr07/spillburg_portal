@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-03T06:09:41Z",
+  "exportTimestamp": "2026-12-03T09:09:07Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -7214,6 +7214,23 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Email footer images for spillburg, vacation and destination for mr. shameel"
+    },
+    {
+      "id": "ops_495571",
+      "no": 96,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Redesign Mr. Shaameel Linkedin Cover Image",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Designing & Editing",
+      "type": "Operational Task",
+      "taskedDate": "03-Dec-2026",
+      "completedDate": "",
+      "status": "In Progress",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Prepare and complete Redesign Mr. Shaameel Linkedin Cover Image (Designing & Editing)"
     }
   ],
   "payroll": {
