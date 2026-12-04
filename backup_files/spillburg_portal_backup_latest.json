@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-04T06:38:13Z",
+  "exportTimestamp": "2026-12-04T06:38:32Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -7316,6 +7316,57 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Went to Chandima's office, handed over 2 invoices when the cheques are ready she will inform"
+    },
+    {
+      "id": "ops_d93f4b",
+      "no": 272,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "ROC met the subject clerk who handling Individual Secatarys Registrations. She said,...",
+      "requestedBy": "Muhammad Zaharan",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Corporate Secretarial & ROC",
+      "type": "ROC / Statutory Filing",
+      "taskedDate": "02-Dec-2026",
+      "completedDate": "",
+      "status": "In Progress",
+      "priority": "High",
+      "estimatedCost": "",
+      "notes": "Went to ROC met the subject clerk who handling Individual Secatarys Registrations. She said, submitted form which has been online approved by Assistant Registrar. Certificate should be collected by download In the meantime Went to meet CC, check status of Apadmi SL. at the time it had sent to 3rd level,at the same time met Assistant Registrar Mrs Harshanee said looking this matter. To be follow up through the dash board"
+    },
+    {
+      "id": "ops_933edf",
+      "no": 273,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "Pettah bought some Christmas decorations for office use",
+      "requestedBy": "Muhammad Zaharan",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Office Operations",
+      "type": "Field / Office Operations",
+      "taskedDate": "02-Dec-2026",
+      "completedDate": "02-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Went to Pettah bought some Christmas decorations for office use"
+    },
+    {
+      "id": "ops_e5bfb3",
+      "no": 274,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "SLT made a cash payment SH",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Office Operations",
+      "type": "Field / Office Operations",
+      "taskedDate": "02-Dec-2026",
+      "completedDate": "02-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Went to SLT made a cash payment SH"
     }
   ],
   "payroll": {
