@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-03T12:21:16Z",
+  "exportTimestamp": "2026-12-04T06:38:13Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -7248,6 +7248,74 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Coordinate and set up email accounts / domain access for Create or purchase domain and email for brooke consultancy pvt ltd"
+    },
+    {
+      "id": "ops_0bdce5",
+      "no": 268,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "Comm Bank deposited cash to Spillburg Vacation Account",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Banking & Treasury",
+      "type": "Banking & Fund Transfer",
+      "taskedDate": "01-Dec-2026",
+      "completedDate": "01-Dec-2026",
+      "status": "Completed",
+      "priority": "High",
+      "estimatedCost": "",
+      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Account"
+    },
+    {
+      "id": "ops_b01038",
+      "no": 269,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "Ms.Chrishanthi's office collect the mails, At the same time collect company sub lease,...",
+      "requestedBy": "Miss Hemanthi",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Corporate Secretarial & ROC",
+      "type": "ROC / Statutory Filing",
+      "taskedDate": "01-Dec-2026",
+      "completedDate": "01-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Went to Ms.Chrishanthi's office collect the mails, At the same time collect company sub lease,handed over to Hemanthi"
+    },
+    {
+      "id": "ops_e5e358",
+      "no": 270,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "Saif Estate handed over the document file 1st floor Indika Perera one of the officer at...",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Office Operations",
+      "type": "Field / Office Operations",
+      "taskedDate": "01-Dec-2026",
+      "completedDate": "01-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Went to Saif Estate handed over the document file 1st floor Indika Perera one of the officer at time all the directors had left informed to Mr.Shameel"
+    },
+    {
+      "id": "ops_088e7e",
+      "no": 271,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "Chandima's office, handed over 2 invoices when the cheques are ready she will inform",
+      "requestedBy": "Muhammad Zaharan",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Banking & Treasury",
+      "type": "Banking & Fund Transfer",
+      "taskedDate": "01-Dec-2026",
+      "completedDate": "01-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Went to Chandima's office, handed over 2 invoices when the cheques are ready she will inform"
     }
   ],
   "payroll": {
