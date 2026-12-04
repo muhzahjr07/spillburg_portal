@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-04T06:38:32Z",
+  "exportTimestamp": "2026-12-04T06:40:13Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -6495,8 +6495,8 @@
       "workstream": "Banking & Treasury",
       "type": "Banking & Fund Transfer",
       "taskedDate": "17-Nov-2026",
-      "completedDate": "",
-      "status": "Pending",
+      "completedDate": "17-Nov-2026",
+      "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
       "notes": "Went to Comm Bank Keyzer Street to get the bank statements for as below \nSpillburg Vacation\nShaameel Mohideen CR card"
@@ -6512,8 +6512,8 @@
       "workstream": "Banking & Treasury",
       "type": "Banking & Fund Transfer",
       "taskedDate": "17-Nov-2026",
-      "completedDate": "",
-      "status": "Pending",
+      "completedDate": "17-Nov-2026",
+      "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
       "notes": "Went to NTB Kotahena 2nd time get the bank statement for Spillburg Holdings account for the month of August. I was waiting there one & half hours, due to lack of professional staff to cater. Informed to the Manager of NTB & Hemanthi too."
@@ -6523,14 +6523,14 @@
       "no": 241,
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
-      "title": "Intellectual property to check the status of client \"Glorious Investments\" Reference No....",
+      "title": "Intellectual property to check the status of client",
       "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Corporate Secretarial & ROC",
       "type": "ROC / Statutory Filing",
       "taskedDate": "17-Nov-2026",
-      "completedDate": "",
-      "status": "Pending",
+      "completedDate": "17-Nov-2026",
+      "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Went to Interlectual property to check the status of client \"Glorious Investments\" Reference No. LK/T/1/ 283795, status, informed to Mr.Shameel by the mail"
@@ -6546,8 +6546,8 @@
       "workstream": "Banking & Treasury",
       "type": "Banking & Fund Transfer",
       "taskedDate": "17-Nov-2026",
-      "completedDate": "",
-      "status": "Pending",
+      "completedDate": "17-Nov-2026",
+      "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Went to Hutch Bambalapitiya made a bill payment by the cheque for the month of October"
