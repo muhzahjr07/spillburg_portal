@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-04T11:50:16Z",
+  "exportTimestamp": "2026-12-04T12:00:12Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -9158,7 +9158,7 @@
         "email": "info@spillburg.com",
         "checkedBy": "Hemanthi Basnayake",
         "checkedTitle": null,
-        "authorizedSignatory": "Shaameel Mohideen",
+        "authorizedSignatory": "..........................................................",
         "authorizedCompany": "",
         "bankName": "Nations Trust Bank PLC",
         "bankBranch": "Borella Branch",
