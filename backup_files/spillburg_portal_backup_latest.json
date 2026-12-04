@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-04T12:11:29Z",
+  "exportTimestamp": "2026-12-04T12:26:52Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -9397,32 +9397,6 @@
             "otherDeductions": 0.0,
             "apit": 0.0,
             "fixedAllowance": 35000.0
-          },
-          {
-            "id": "emp_09d5f8",
-            "no": 0,
-            "epfNo": "",
-            "name": "0",
-            "shortName": "0",
-            "position": "0",
-            "gbpSalary": 0.0,
-            "lkrSalary": 0.0,
-            "earnedLkr": 0.0,
-            "workDays": "",
-            "earnedGbp": 0.0,
-            "bankAccountNo": "0",
-            "bankCode": "",
-            "bankBranch": "0",
-            "tinNo": "",
-            "idNo": "",
-            "dateJoined": "",
-            "specialAllowance": 0.0,
-            "noPayLate": 0.0,
-            "advance": 0.0,
-            "loan": 0.0,
-            "otherDeductions": 0.0,
-            "apit": 0.0,
-            "fixedAllowance": 0.0
           }
         ],
         "authorizedTitle": "Director - Spillburg Vacation (Pvt) Ltd."
