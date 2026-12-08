@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-08T11:38:39Z",
+  "exportTimestamp": "2026-12-08T11:42:36Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -7741,6 +7741,23 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Prepare and complete SLFBC Wine Evening News Updates (Digital Marketing)"
+    },
+    {
+      "id": "ops_b27596",
+      "no": 99,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Reactivate Brooke Consultancy Bank Account",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Office Operations",
+      "type": "Operational Task",
+      "taskedDate": "07-Dec-2026",
+      "completedDate": "",
+      "status": "In Progress",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Coordinate banking / payment transaction for Reactivate Brooke Consultancy Bank Account"
     }
   ],
   "payroll": {
