@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-04T12:26:52Z",
+  "exportTimestamp": "2026-12-08T04:43:56Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -9348,7 +9348,7 @@
         "localCurrency": "LKR",
         "currencyMode": "single",
         "includeDecimals": false,
-        "status": "Draft",
+        "status": "Paid",
         "invoiceNo": "SBH001",
         "bankCharges": 50.0,
         "epfRegNo": "A - 55322",
