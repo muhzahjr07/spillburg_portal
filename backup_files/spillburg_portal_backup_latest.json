@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-08T12:02:50Z",
+  "exportTimestamp": "2026-12-09T06:25:31Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -6098,17 +6098,17 @@
       "no": 220,
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
-      "title": "SLT collect monthly bills Spillburg Holdings/Vacation, handed over to Hemanthi",
-      "requestedBy": "Miss Hemanthi",
+      "title": "Water Board/CEB/Dialog/SLT made a payment by cash HM",
+      "requestedBy": "Hameez",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Office Operations",
       "type": "Field / Office Operations",
-      "taskedDate": "12-Nov-2026",
-      "completedDate": "12-Nov-2026",
+      "taskedDate": "08-Dec-2026",
+      "completedDate": "08-Dec-2026",
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to SLT collect monthly bills Spillburg Holdings/Vacation,handed over to Hemanthi"
+      "notes": "Went to Water Board/CEB/Dialog/SLT made a payment by cash HM At the same time collect SLT bills for the month of November Spillburg Holdings/Vacation handed over to Hemanthi"
     },
     {
       "id": "ops_ae06d1",
@@ -7758,6 +7758,23 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Coordinate banking / payment transaction for Reactivate Brooke Consultancy Bank Account"
+    },
+    {
+      "id": "ops_0b3124",
+      "no": 296,
+      "userId": "usr_6b04a953",
+      "ownerUsername": "ravi",
+      "title": "Trigital World – Collect Visiting Cards for Azard",
+      "requestedBy": "Muhammad Zaharan",
+      "assignedTo": "Ravindralal Mahinda Wijeweera",
+      "workstream": "Office Operations",
+      "type": "Field / Office Operations",
+      "taskedDate": "08-Dec-2026",
+      "completedDate": "08-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Went to Trigital World collected 100 nos visiting cards (Destination Consultancy)For Azard & re order nother 100 nos"
     }
   ],
   "payroll": {
