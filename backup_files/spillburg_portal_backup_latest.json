@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-09T08:45:17Z",
+  "exportTimestamp": "2026-12-09T11:43:01Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -7792,6 +7792,23 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Update and publish older news content and posts for the SLFBC website"
+    },
+    {
+      "id": "ops_9a2a31",
+      "no": 101,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Mr. Shaameel Personal Profile Review & Update",
+      "requestedBy": "Mr. Shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Designing & Editing",
+      "type": "Operational Task",
+      "taskedDate": "07-Dec-2026",
+      "completedDate": "",
+      "status": "In Progress",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Review and update Mr. Shaameel's personal profile with the details provided."
     }
   ],
   "payroll": {
