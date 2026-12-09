@@ -250,6 +250,7 @@ let operationsTasks = [];
 let customerRecords = [];
 let financialRecords = [];
 let usersList = [];
+let operationsRequesterDirectory = [];
 let operationsStats = {};
 let customerStats = {};
 let currentView = 'dashboard';
@@ -265,6 +266,118 @@ let operationsWorkstreamsFilter = []; // array of selected workstreams. Empty = 
 let operationsYearsFilter = []; // array of selected years, e.g. ['2026']. Empty = all.
 let operationsMonthsFilter = []; // array of selected month keys (jan..dec). Empty = all.
 let operationsRequestersFilter = []; // array of selected requesters. Empty = all.
+
+// Canonical requester normalization & linking to created portal users
+const CANONICAL_REQUESTER_ALIASES = {
+  'mr shameel': { name: 'Mr. Shameel', userId: 'usr_dir_shameel' },
+  'mr shaameel': { name: 'Mr. Shameel', userId: 'usr_dir_shameel' },
+  'shameel': { name: 'Mr. Shameel', userId: 'usr_dir_shameel' },
+  'shaameel': { name: 'Mr. Shameel', userId: 'usr_dir_shameel' },
+  'mohamed shaameel mohideen': { name: 'Mr. Shameel', userId: 'usr_dir_shameel' },
+  'mohamed shameel mohideen': { name: 'Mr. Shameel', userId: 'usr_dir_shameel' },
+
+  'mr hameez': { name: 'Mr. Hameez', userId: 'usr_dir_hameez' },
+  'hameez': { name: 'Mr. Hameez', userId: 'usr_dir_hameez' },
+  'mohamed hussain kariapper hameez': { name: 'Mr. Hameez', userId: 'usr_dir_hameez' },
+
+  'miss hemanthi': { name: 'Miss Hemanthi', userId: 'usr_staff_hemanthi' },
+  'ms hemanthi': { name: 'Miss Hemanthi', userId: 'usr_staff_hemanthi' },
+  'mrs hemanthi': { name: 'Miss Hemanthi', userId: 'usr_staff_hemanthi' },
+  'hemanthi': { name: 'Miss Hemanthi', userId: 'usr_staff_hemanthi' },
+
+  'muhammad zaharan': { name: 'Muhammad Zaharan', userId: 'usr_admin_zaharan' },
+  'zaharan': { name: 'Muhammad Zaharan', userId: 'usr_admin_zaharan' },
+
+  'mr azad': { name: 'Mr. Azad', userId: null },
+  'mr gehan': { name: 'Mr. Gehan', userId: null },
+  'mr firzan': { name: 'Mr. Firzan', userId: null }
+};
+
+function normalizeRequesterKey(val) {
+  return String(val || '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .replace(/\b(mr|mrs|ms|miss|dr)\.\s*/g, '$1 ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getKnownPortalUsers() {
+  const byId = new Map();
+  const addU = (u) => {
+    if (!u || !u.id) return;
+    if (!byId.has(u.id)) byId.set(u.id, u);
+  };
+  if (Array.isArray(usersList)) usersList.forEach(addU);
+  if (Array.isArray(operationsRequesterDirectory)) operationsRequesterDirectory.forEach(addU);
+  if (currentUser && currentUser.id) addU(currentUser);
+  return Array.from(byId.values());
+}
+
+function resolveRequesterInfo(rawName) {
+  const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
+  if (!cleaned) return { name: '', user: null, userId: null };
+
+  const key = normalizeRequesterKey(cleaned);
+  // Keep 'Self' distinct from any user (do not merge into Zaharan or another user)
+  if (key === 'self') return { name: 'Self', user: null, userId: null };
+
+  const portalUsers = getKnownPortalUsers();
+
+  const alias = CANONICAL_REQUESTER_ALIASES[key];
+  if (alias) {
+    let linkedUser = null;
+    if (alias.userId) {
+      linkedUser = portalUsers.find(u => u.id === alias.userId) || null;
+    }
+    if (!linkedUser) {
+      const canonKey = normalizeRequesterKey(alias.name);
+      linkedUser = portalUsers.find(u =>
+        normalizeRequesterKey(u.fullName) === canonKey ||
+        normalizeRequesterKey(u.username) === canonKey
+      ) || null;
+    }
+    return {
+      name: alias.name,
+      user: linkedUser,
+      userId: linkedUser ? linkedUser.id : alias.userId
+    };
+  }
+
+  // Dynamically connect to any created portal user by fullName or username
+  const matchedUser = portalUsers.find(u => {
+    const fnKey = normalizeRequesterKey(u.fullName);
+    const unKey = normalizeRequesterKey(u.username);
+    return (fnKey && fnKey === key) || (unKey && unKey === key);
+  });
+  if (matchedUser) {
+    const fnAlias = CANONICAL_REQUESTER_ALIASES[normalizeRequesterKey(matchedUser.fullName)];
+    return {
+      name: fnAlias ? fnAlias.name : String(matchedUser.fullName || matchedUser.username || cleaned).trim(),
+      user: matchedUser,
+      userId: matchedUser.id
+    };
+  }
+
+  return { name: cleaned, user: null, userId: null };
+}
+
+function normalizeRequesterName(rawName) {
+  return resolveRequesterInfo(rawName).name;
+}
+
+function getDeduplicatedRequesterNames(tasks) {
+  const map = new Map();
+  (tasks || []).forEach(t => {
+    const canon = normalizeRequesterName(t && t.requestedBy);
+    if (canon) {
+      const lk = canon.toLowerCase();
+      if (!map.has(lk)) map.set(lk, canon);
+    }
+  });
+  return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
+}
 
 // Payroll & Remittance State
 let payrollData = null;
@@ -1195,11 +1308,23 @@ async function loadInitialData() {
       canLoadUsers ? fetch('/api/users', { headers }).then(r => r.ok ? r.json() : { users: [] }).catch(() => ({ users: [] })) : Promise.resolve({ users: [] })
     ]);
 
-    operationsTasks = (opsRes.tasks || []).map(t => ({
-      ...t,
-      taskedDate: formatDisplayDate(t.taskedDate),
-      completedDate: formatDisplayDate(t.completedDate)
-    }));
+    if (uData && Array.isArray(uData.users) && uData.users.length > 0) {
+      usersList = uData.users;
+    }
+    if (opsRes && Array.isArray(opsRes.requesterDirectory)) {
+      operationsRequesterDirectory = opsRes.requesterDirectory;
+    }
+
+    operationsTasks = (opsRes.tasks || []).map(t => {
+      const reqInfo = resolveRequesterInfo(t.requestedBy);
+      return {
+        ...t,
+        requestedBy: reqInfo.name || t.requestedBy || '',
+        requestedByUserId: t.requestedByUserId || reqInfo.userId || null,
+        taskedDate: formatDisplayDate(t.taskedDate),
+        completedDate: formatDisplayDate(t.completedDate)
+      };
+    });
     customerRecords = (custRes.records || []).map(r => ({
       ...r,
       'Date of Incorporation': formatDisplayDate(r['Date of Incorporation'])
@@ -1209,10 +1334,6 @@ async function loadInitialData() {
       dateOfIncorp: formatDisplayDate(r.dateOfIncorp)
     }));
     operationsStats = statsRes || {};
-
-    if (uData && Array.isArray(uData.users) && uData.users.length > 0) {
-      usersList = uData.users;
-    }
 
     // Update sidebar counters
     document.getElementById('navOpsCount').textContent = operationsTasks.length;
@@ -1825,7 +1946,7 @@ function renderOperations(container) {
 
   // Extract unique workstreams and requesters for dynamic filters
   const workstreams = [...new Set(operationsTasks.map(t => t.workstream).filter(Boolean))].sort();
-  const requesters = [...new Set(operationsTasks.map(t => t.requestedBy).filter(Boolean))].sort();
+  const requesters = getDeduplicatedRequesterNames(operationsTasks);
 
   // Compute task counts per year and month based on taskedDate
   const yearCounts = {};
@@ -2258,11 +2379,15 @@ function renderOperations(container) {
                 ${requesters.map(r => {
     const isChecked = operationsRequestersFilter.length === 0 || operationsRequestersFilter.some(req => req.toLowerCase() === r.toLowerCase());
     const safeKey = getOpsItemSafeKey('requester', r);
+    const reqInfo = resolveRequesterInfo(r);
+    const tooltipText = reqInfo.user && reqInfo.user.fullName && reqInfo.user.fullName.toLowerCase() !== r.toLowerCase()
+      ? `${r} (${reqInfo.user.fullName})`
+      : r;
     return `
                     <label class="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer text-xs transition select-none ops-checklist-item" data-name="${escapeHtml(r)}">
                       <div class="flex items-center gap-2 truncate pr-2">
                         <input type="checkbox" id="ops_cb_requester_${safeKey}" data-type="requester" data-val="${encodeURIComponent(r)}" onchange="handleOpsFilterCheckboxFromEl(this)" ${isChecked ? 'checked' : ''} class="rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0">
-                        <span class="font-medium text-slate-800 truncate" title="${escapeHtml(r)}">${escapeHtml(r)}</span>
+                        <span class="font-medium text-slate-800 truncate" title="${escapeHtml(tooltipText)}">${escapeHtml(r)}</span>
                       </div>
                       <span id="ops_count_requester_${safeKey}" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 shrink-0">0</span>
                     </label>
@@ -2387,8 +2512,8 @@ function taskMatchesOpsFilters(t, excludeType = null) {
   if (excludeType !== 'requester') {
     if (operationsRequestersFilter.length === 1 && operationsRequestersFilter[0] === '__none__') return false;
     if (operationsRequestersFilter.length > 0) {
-      const req = (t.requestedBy || '').toLowerCase();
-      if (!operationsRequestersFilter.some(r => r.toLowerCase() === req)) return false;
+      const req = normalizeRequesterName(t.requestedBy).toLowerCase();
+      if (!operationsRequestersFilter.some(r => normalizeRequesterName(r).toLowerCase() === req)) return false;
     }
   }
 
@@ -2408,7 +2533,7 @@ function getOpsFilterAllOptions(type) {
   } else if (type === 'month') {
     return CALENDAR_MONTHS.map(m => m.key);
   } else if (type === 'requester') {
-    return [...new Set(operationsTasks.map(t => t.requestedBy).filter(Boolean))].sort();
+    return getDeduplicatedRequesterNames(operationsTasks);
   }
   return [];
 }
@@ -2760,7 +2885,7 @@ function updateOpsDynamicCounts() {
     const el = document.getElementById(`ops_count_requester_${safeKey}`);
     const cb = document.getElementById(`ops_cb_requester_${safeKey}`);
     const labelParent = cb ? cb.closest('label') : null;
-    const count = requesterPool.filter(t => (t.requestedBy || '').toLowerCase() === r.toLowerCase()).length;
+    const count = requesterPool.filter(t => normalizeRequesterName(t.requestedBy).toLowerCase() === r.toLowerCase()).length;
     if (el) {
       el.textContent = count;
       if (count === 0) {
@@ -2775,8 +2900,10 @@ function updateOpsDynamicCounts() {
 }
 
 // Update top Status Summary Row cards dynamically as filters change
-function updateOpsKpiCards(filteredTasks) {
-  const list = filteredTasks || getFilteredOperations();
+// Evaluated against tasks matching all OTHER filters EXCEPT status so clicking a status card
+// filters the task list without zeroing out the other status cards or total/completion metrics.
+function updateOpsKpiCards() {
+  const list = (operationsTasks || []).filter(t => taskMatchesOpsFilters(t, 'status'));
   const total = list.length;
   const pending = list.filter(t => (t.status || '').toLowerCase() === 'pending').length;
   const inProgress = list.filter(t => (t.status || '').toLowerCase() === 'in progress').length;
@@ -3087,7 +3214,7 @@ function renderOperationsTable(tasks) {
                   <div class="font-semibold text-slate-900">${t.title || 'Untitled Task'}</div>
                   ${t.assignedTo ? `<div class="text-[10px] text-slate-400 mt-0.5">Assigned: ${t.assignedTo}</div>` : ''}
                 </td>
-                <td class="py-3 px-3.5 text-slate-700 font-medium">${t.requestedBy || '-'}</td>
+                <td class="py-3 px-3.5 text-slate-700 font-medium">${escapeHtml(normalizeRequesterName(t.requestedBy) || '-')}</td>
                 <td class="py-3 px-3.5">
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
                     ${t.workstream || 'Operations'}
@@ -3172,7 +3299,7 @@ function renderOperationsKanban(tasks) {
                   </div>
 
                   <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-                    <span class="truncate">${t.requestedBy || 'Self'}</span>
+                    <span class="truncate">${escapeHtml(normalizeRequesterName(t.requestedBy) || 'Self')}</span>
                     <div class="flex items-center gap-1 shrink-0">
                       ${col !== 'Pending' ? `
                         <button onclick="quickUpdateTaskStatus('${t.id}', 'Pending')" class="text-slate-400 hover:text-slate-700 p-1" title="Mark Pending">
@@ -5214,22 +5341,24 @@ function closeModal() {
 
 // ================= OPERATIONS DROPDOWN & CREATE NEW HELPERS =================
 function getAvailableRequesters() {
-  const set = new Set();
-  (operationsTasks || []).forEach(t => {
-    if (t.requestedBy && typeof t.requestedBy === 'string') {
-      const v = t.requestedBy.trim();
-      if (v) set.add(v);
+  const map = new Map();
+  const addName = (val) => {
+    const canon = normalizeRequesterName(val);
+    if (canon) {
+      const lk = canon.toLowerCase();
+      if (!map.has(lk)) map.set(lk, canon);
     }
+  };
+  (operationsTasks || []).forEach(t => {
+    if (t.requestedBy && typeof t.requestedBy === 'string') addName(t.requestedBy);
   });
-  if (currentUser && currentUser.fullName) set.add(currentUser.fullName);
-  if (Array.isArray(usersList)) {
-    usersList.forEach(u => {
-      if (u.fullName) set.add(u.fullName);
-    });
-  }
-  // Standard corporate defaults
-  ['Muhammad Zaharan', 'Mr. Hameez', 'Mr. Shameel', 'Mr. Azad', 'Miss. Hemanthi', 'Executive Director'].forEach(d => set.add(d));
-  return Array.from(set).sort((a, b) => a.localeCompare(b));
+  if (currentUser && currentUser.fullName) addName(currentUser.fullName);
+  getKnownPortalUsers().forEach(u => {
+    if (u && u.fullName) addName(u.fullName);
+  });
+  // Standard corporate defaults (keeping 'Self' separate from user names)
+  ['Muhammad Zaharan', 'Mr. Hameez', 'Mr. Shameel', 'Mr. Azad', 'Miss Hemanthi', 'Self', 'Executive Director'].forEach(addName);
+  return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
 }
 
 function getAvailableWorkstreams() {
@@ -5297,7 +5426,7 @@ function openAddOperationModal() {
     alert('You have Viewer access only on Operations Tracker.');
     return;
   }
-  const defaultRequester = currentUser ? currentUser.fullName : 'Muhammad Zaharan';
+  const defaultRequester = normalizeRequesterName(currentUser ? currentUser.fullName : 'Muhammad Zaharan');
   const todayStr = getTodayFormatted();
   const availableRequesters = getAvailableRequesters();
   const availableWorkstreams = getAvailableWorkstreams();
@@ -5488,7 +5617,9 @@ function openAddOperationModal() {
 
 async function submitAddOperation(e) {
   e.preventDefault();
-  const requestedBy = getSelectedOrCreatedValue('mOpsRequestedBy', 'mOpsRequestedByCustom', 'Executive');
+  const rawRequestedBy = getSelectedOrCreatedValue('mOpsRequestedBy', 'mOpsRequestedByCustom', 'Executive');
+  const reqInfo = resolveRequesterInfo(rawRequestedBy);
+  const requestedBy = reqInfo.name || rawRequestedBy;
   const workstream = getSelectedOrCreatedValue('mOpsWorkstream', 'mOpsWorkstreamCustom', 'Office Operations');
 
   if (document.getElementById('mOpsRequestedBy')?.value === '__CREATE_NEW__' && !requestedBy) {
@@ -5505,6 +5636,7 @@ async function submitAddOperation(e) {
   const payload = {
     title: document.getElementById('mOpsTitle').value.trim(),
     requestedBy: requestedBy,
+    requestedByUserId: reqInfo.userId || null,
     workstream: workstream,
     taskedDate: formatDisplayDate(document.getElementById('mOpsTaskedDate').value) || getTodayFormatted(),
     completedDate: formatDisplayDate(document.getElementById('mOpsCompletedDate').value),
@@ -5546,7 +5678,7 @@ function openEditOperationModal(taskId) {
   const task = operationsTasks.find(t => String(t.id) === String(taskId) || String(t.no) === String(taskId));
   if (!task) return;
 
-  const currentRequester = (task.requestedBy || 'Muhammad Zaharan').trim();
+  const currentRequester = normalizeRequesterName(task.requestedBy || 'Muhammad Zaharan');
   const currentWorkstream = (task.workstream || 'Office Operations').trim();
 
   const availableRequesters = getAvailableRequesters();
@@ -5746,7 +5878,9 @@ function openEditOperationModal(taskId) {
 
 async function submitEditOperation(e, taskId) {
   e.preventDefault();
-  const requestedBy = getSelectedOrCreatedValue('mEditOpsReq', 'mEditOpsReqCustom', 'Executive');
+  const rawRequestedBy = getSelectedOrCreatedValue('mEditOpsReq', 'mEditOpsReqCustom', 'Executive');
+  const reqInfo = resolveRequesterInfo(rawRequestedBy);
+  const requestedBy = reqInfo.name || rawRequestedBy;
   const workstream = getSelectedOrCreatedValue('mEditOpsWorkstream', 'mEditOpsWorkstreamCustom', 'Office Operations');
 
   if (document.getElementById('mEditOpsReq')?.value === '__CREATE_NEW__' && !requestedBy) {
@@ -5763,6 +5897,7 @@ async function submitEditOperation(e, taskId) {
   const payload = {
     title: document.getElementById('mEditOpsTitle').value.trim(),
     requestedBy: requestedBy,
+    requestedByUserId: reqInfo.userId || null,
     workstream: workstream,
     taskedDate: formatDisplayDate(document.getElementById('mEditOpsTaskedDate').value),
     completedDate: formatDisplayDate(document.getElementById('mEditOpsCompletedDate').value),

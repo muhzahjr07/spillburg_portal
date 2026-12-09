@@ -594,7 +594,20 @@ def infer_requester_from_text(text, default_requester="Mr. Shameel"):
         return "Mr. Gehan"
     if "zaharan" in low or "shaharan" in low:
         return "Muhammad Zaharan"
-    return default_requester
+    # Canonicalize default_requester (e.g. director full legal names) while keeping 'Self' untouched
+    def_clean = " ".join(str(default_requester or "").strip().split())
+    def_low = re.sub(r'\b(mr|mrs|ms|miss|dr)\.\s*', r'\1 ', def_clean.lower())
+    if def_low == "self":
+        return "Self"
+    if "shameel" in def_low or "shaameel" in def_low:
+        return "Mr. Shameel"
+    if "hameez" in def_low:
+        return "Mr. Hameez"
+    if "hemanthi" in def_low:
+        return "Miss Hemanthi"
+    if "zaharan" in def_low:
+        return "Muhammad Zaharan"
+    return def_clean or "Mr. Shameel"
 
 
 def build_clean_task_title(raw_text):

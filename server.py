@@ -852,6 +852,132 @@ def get_latest_backup_file_path():
     best = parsed_candidates[0]
     return best["fpath"], best["fname"], best["data"]
 
+# Canonical requester aliases connected to created portal user accounts.
+# Note: 'Self' is intentionally kept separate and never merged into any user.
+CANONICAL_REQUESTER_ALIASES = {
+    "mr shameel": ("Mr. Shameel", "usr_dir_shameel"),
+    "mr shaameel": ("Mr. Shameel", "usr_dir_shameel"),
+    "shameel": ("Mr. Shameel", "usr_dir_shameel"),
+    "shaameel": ("Mr. Shameel", "usr_dir_shameel"),
+    "mohamed shaameel mohideen": ("Mr. Shameel", "usr_dir_shameel"),
+    "mohamed shameel mohideen": ("Mr. Shameel", "usr_dir_shameel"),
+
+    "mr hameez": ("Mr. Hameez", "usr_dir_hameez"),
+    "hameez": ("Mr. Hameez", "usr_dir_hameez"),
+    "mohamed hussain kariapper hameez": ("Mr. Hameez", "usr_dir_hameez"),
+
+    "miss hemanthi": ("Miss Hemanthi", "usr_staff_hemanthi"),
+    "ms hemanthi": ("Miss Hemanthi", "usr_staff_hemanthi"),
+    "mrs hemanthi": ("Miss Hemanthi", "usr_staff_hemanthi"),
+    "hemanthi": ("Miss Hemanthi", "usr_staff_hemanthi"),
+
+    "muhammad zaharan": ("Muhammad Zaharan", "usr_admin_zaharan"),
+    "zaharan": ("Muhammad Zaharan", "usr_admin_zaharan"),
+
+    "mr azad": ("Mr. Azad", None),
+    "mr gehan": ("Mr. Gehan", None),
+    "mr firzan": ("Mr. Firzan", None),
+}
+
+def _requester_norm_key(val):
+    cleaned = " ".join(str(val or "").strip().split()).lower()
+    cleaned = re.sub(r"\b(mr|mrs|ms|miss|dr)\.\s*", r"\1 ", cleaned)
+    return " ".join(cleaned.split())
+
+def normalize_requester_info(raw_name, users_list=None):
+    """
+    Canonicalizes a task's requestedBy value and resolves its linked created user ID (if any).
+    Preserves 'Self' as a distinct label without merging it into any user.
+    """
+    cleaned = " ".join(str(raw_name or "").strip().split())
+    if not cleaned:
+        return "", None
+
+    key = _requester_norm_key(cleaned)
+    if key == "self":
+        return "Self", None
+
+    active_users = users_list if isinstance(users_list, list) and len(users_list) > 0 else (USERS if isinstance(USERS, list) else [])
+
+    alias = CANONICAL_REQUESTER_ALIASES.get(key)
+    if alias:
+        canon_name, preferred_uid = alias
+        matched_uid = None
+        if preferred_uid:
+            for u in active_users:
+                if u.get("id") == preferred_uid:
+                    matched_uid = u.get("id")
+                    break
+        if not matched_uid:
+            canon_key = _requester_norm_key(canon_name)
+            for u in active_users:
+                if _requester_norm_key(u.get("fullName")) == canon_key or _requester_norm_key(u.get("username")) == canon_key:
+                    matched_uid = u.get("id")
+                    break
+        return canon_name, (matched_uid or preferred_uid)
+
+    # Connect dynamically to any created portal user by fullName or username
+    for u in active_users:
+        fn_key = _requester_norm_key(u.get("fullName"))
+        un_key = _requester_norm_key(u.get("username"))
+        if (fn_key and fn_key == key) or (un_key and un_key == key):
+            fn_alias = CANONICAL_REQUESTER_ALIASES.get(fn_key)
+            canon = fn_alias[0] if fn_alias else " ".join(str(u.get("fullName") or u.get("username") or cleaned).strip().split())
+            return canon, u.get("id")
+
+    return cleaned, None
+
+def normalize_requester_name(raw_name, users_list=None):
+    canon, _ = normalize_requester_info(raw_name, users_list=users_list)
+    return canon
+
+def apply_canonical_requester_to_task(task, users_list=None):
+    if not isinstance(task, dict):
+        return False
+    raw = task.get("requestedBy")
+    if raw is None or not str(raw).strip():
+        return False
+    canon, uid = normalize_requester_info(raw, users_list=users_list)
+    changed = False
+    if canon and task.get("requestedBy") != canon:
+        task["requestedBy"] = canon
+        changed = True
+    if uid:
+        if task.get("requestedByUserId") != uid:
+            task["requestedByUserId"] = uid
+            changed = True
+    else:
+        if "requestedByUserId" in task and task.get("requestedByUserId") is not None:
+            task["requestedByUserId"] = None
+            changed = True
+    return changed
+
+def normalize_all_operations_requesters(ops_list, users_list=None):
+    if not isinstance(ops_list, list):
+        return 0
+    changed_count = 0
+    for t in ops_list:
+        if apply_canonical_requester_to_task(t, users_list=users_list):
+            changed_count += 1
+    return changed_count
+
+def build_requester_directory(users_list=None):
+    active_users = users_list if isinstance(users_list, list) and len(users_list) > 0 else (USERS if isinstance(USERS, list) else [])
+    directory = []
+    for u in active_users:
+        if not isinstance(u, dict) or not u.get("id"):
+            continue
+        full_name = (u.get("fullName") or u.get("username") or "").strip()
+        canon_name, _ = normalize_requester_info(full_name, users_list=active_users)
+        directory.append({
+            "id": u.get("id"),
+            "username": u.get("username", ""),
+            "fullName": full_name,
+            "canonicalName": canon_name or full_name,
+            "role": u.get("role", "staff")
+        })
+    return directory
+
 def auto_sync_latest_backup_to_data(force=False, target_dir=None):
     """
     Automatically detects the latest exported backup file in backup_files/
@@ -944,6 +1070,7 @@ def auto_sync_latest_backup_to_data(force=False, target_dir=None):
 
                 # 2. operations.json
                 if backup_ops is not None and isinstance(backup_ops, list) and (force or len(backup_ops) >= ops_disk_count):
+                    normalize_all_operations_requesters(backup_ops, backup_users if isinstance(backup_users, list) and backup_users else USERS)
                     with open(os.path.join(t_dir, "operations.json"), "w", encoding="utf-8") as f:
                         json.dump(backup_ops, f, indent=2, ensure_ascii=False)
 
@@ -1038,6 +1165,10 @@ def init_data():
         print(f"[INIT] Loaded {len(USERS)} user accounts from users.json (all user edits and additions preserved).")
 
     OPERATIONS = load_json_file("operations.json", [])
+    norm_changed = normalize_all_operations_requesters(OPERATIONS, USERS)
+    if norm_changed > 0:
+        save_json_file("operations.json", OPERATIONS)
+        print(f"[INIT] Normalized requestedBy & user links on {norm_changed} operations tasks.")
     print(f"[INIT] Loaded {len(OPERATIONS)} operations tasks from disk.")
 
     active_fin = os.path.join(DATA_DIR, "financial_records_active.json")
@@ -2302,7 +2433,8 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             if priority:
                 filtered = [t for t in filtered if t.get("priority", "").lower() == priority.lower()]
             if requestedBy:
-                filtered = [t for t in filtered if t.get("requestedBy", "").lower() == requestedBy.lower()]
+                req_canon = normalize_requester_name(requestedBy, USERS).lower()
+                filtered = [t for t in filtered if normalize_requester_name(t.get("requestedBy", ""), USERS).lower() == req_canon]
             if month_param and month_param not in ["all", ""]:
                 def task_matches_month(task):
                     m_info = extract_month_from_tasked_date(task.get("taskedDate"))
@@ -2318,7 +2450,12 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                     return y_info.lower() == year_param
                 filtered = [t for t in filtered if task_matches_year(t)]
 
-            self.send_json({"total": len(filtered), "tasks": filtered})
+            sync_users_from_disk()
+            self.send_json({
+                "total": len(filtered),
+                "tasks": filtered,
+                "requesterDirectory": build_requester_directory(USERS)
+            })
             return
 
 
@@ -3092,13 +3229,15 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             save_json_file("users.json", USERS)
 
             # Auto-create starter task in this new user's personal operations tracker
+            onboard_req_name, onboard_req_uid = normalize_requester_info(user.get("fullName", "Administrator"), USERS)
             init_task = {
                 "id": f"ops_{uuid.uuid4().hex[:6]}",
                 "no": 1,
                 "userId": new_user_id,
                 "ownerUsername": username,
                 "title": f"Spillburg Portal Onboarding - {title or 'Staff'}",
-                "requestedBy": user.get("fullName", "Administrator"),
+                "requestedBy": onboard_req_name or "Administrator",
+                "requestedByUserId": onboard_req_uid,
                 "assignedTo": full_name,
                 "workstream": "Personal Tasks",
                 "type": "Onboarding",
@@ -3202,18 +3341,21 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                     for k in ["title", "requestedBy", "workstream", "type", "taskedDate", "completedDate", "status", "priority", "estimatedCost", "notes"]:
                         if k in item and item[k] is not None:
                             target_task[k] = item[k]
+                    apply_canonical_requester_to_task(target_task, USERS)
                     updated_count += 1
                     applied_tasks.append({"action": "updated", "task": target_task})
                 else:
                     user_tasks = [t for t in OPERATIONS if t.get("userId") == t_uid]
                     new_no = max([safe_int_no(t.get("no", 0)) for t in user_tasks] or [0]) + 1
+                    req_canon, req_uid = normalize_requester_info(item.get("requestedBy") or user.get("fullName", "Management"), USERS)
                     new_task = {
                         "id": f"ops_{uuid.uuid4().hex[:6]}",
                         "no": new_no,
                         "userId": t_uid,
                         "ownerUsername": t_uname,
                         "title": item.get("title") or "Operational Task",
-                        "requestedBy": item.get("requestedBy") or user.get("fullName", "Management"),
+                        "requestedBy": req_canon or "Management",
+                        "requestedByUserId": req_uid,
                         "assignedTo": item.get("assignedTo") or t_fname,
                         "workstream": item.get("workstream") or "Office Operations",
                         "type": item.get("type") or "Operational Task",
@@ -3356,13 +3498,15 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                 try: return int(v)
                 except (ValueError, TypeError): return 0
             new_no = max([safe_int_no(t.get("no", 0)) for t in user_tasks] or [0]) + 1
+            req_canon, req_uid = normalize_requester_info(body.get("requestedBy", user.get("fullName", "Self")), USERS)
             new_task = {
                 "id": f"ops_{uuid.uuid4().hex[:6]}",
                 "no": new_no,
                 "userId": target_user_id,
                 "ownerUsername": target_username,
                 "title": body.get("title", "Untitled Task"),
-                "requestedBy": body.get("requestedBy", user.get("fullName", "Self")),
+                "requestedBy": req_canon or "Self",
+                "requestedByUserId": req_uid,
                 "assignedTo": body.get("assignedTo", target_fullname),
                 "workstream": body.get("workstream", "Office Operations"),
                 "type": body.get("type", "Operational Task"),
@@ -3780,6 +3924,7 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                 self.send_json({"error": "User not found"}, 404)
                 return
 
+            old_full_name = target.get("fullName")
             if "role" in body: target["role"] = body["role"]
             if "fullName" in body: target["fullName"] = body["fullName"]
             if "title" in body: target["title"] = body["title"]
@@ -3792,6 +3937,18 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             if "password" in body and body["password"]: target["password"] = body["password"]
 
             save_json_file("users.json", USERS)
+
+            # Keep linked operations tasks synchronized when a created user's display name changes
+            if "fullName" in body and body["fullName"] and body["fullName"] != old_full_name:
+                sync_operations_from_disk()
+                new_req_canon, _ = normalize_requester_info(target.get("fullName"), USERS)
+                ops_updated = False
+                for t in OPERATIONS:
+                    if t.get("requestedByUserId") == user_id and new_req_canon and t.get("requestedBy") != new_req_canon:
+                        t["requestedBy"] = new_req_canon
+                        ops_updated = True
+                if ops_updated:
+                    save_json_file("operations.json", OPERATIONS)
             safe = dict(target)
             safe.pop("password", None)
             self.send_json({"success": True, "user": safe})
@@ -3831,6 +3988,9 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             for key in ["title", "requestedBy", "assignedTo", "workstream", "type", "taskedDate", "completedDate", "status", "priority", "estimatedCost", "notes"]:
                 if key in body:
                     target[key] = body[key]
+            if "requestedBy" in body:
+                sync_users_from_disk()
+                apply_canonical_requester_to_task(target, USERS)
 
             save_json_file("operations.json", OPERATIONS)
             self.send_json({"success": True, "task": target})

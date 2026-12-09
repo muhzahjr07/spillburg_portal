@@ -229,7 +229,8 @@
       "status": "On Hold",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Research and learn marketing on socials with the material provided"
+      "notes": "Research and learn marketing on socials with the material provided",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_002",
@@ -245,7 +246,8 @@
       "status": "On Hold",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Corporate website content updates, SEO & landing pages"
+      "notes": "Corporate website content updates, SEO & landing pages",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_003",
@@ -261,7 +263,8 @@
       "status": "On Hold",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Brand page management, campaign creative, and scheduling"
+      "notes": "Brand page management, campaign creative, and scheduling",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_004",
@@ -277,7 +280,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Corporate LinkedIn profile management, updates & outreach"
+      "notes": "Corporate LinkedIn profile management, updates & outreach",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_005",
@@ -293,7 +297,8 @@
       "status": "Completed",
       "priority": "Low",
       "estimatedCost": "Rs. 1,520.00",
-      "notes": "Flexible hose for cable management"
+      "notes": "Flexible hose for cable management",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_006",
@@ -325,7 +330,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "Rs. 6,500.00",
-      "notes": "Replacement battery unit for HP laptop (HS04 4-cell)"
+      "notes": "Replacement battery unit for HP laptop (HS04 4-cell)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_008",
@@ -341,7 +347,8 @@
       "status": "On Hold",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Understand the role and scope of a management trainee"
+      "notes": "Understand the role and scope of a management trainee",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_009",
@@ -357,7 +364,8 @@
       "status": "Completed",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Workspace cable routing and organization"
+      "notes": "Workspace cable routing and organization",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_010",
@@ -373,7 +381,8 @@
       "status": "On Hold",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Electronic Registrar of Companies filing & submission study"
+      "notes": "Electronic Registrar of Companies filing & submission study",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_011",
@@ -405,7 +414,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Preparation of bilateral trade council presentation deck"
+      "notes": "Preparation of bilateral trade council presentation deck",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_013",
@@ -429,7 +439,7 @@
       "userId": "usr_admin_zaharan",
       "ownerUsername": "zaharan",
       "title": "SLT Web Portal Setup",
-      "requestedBy": "Miss. Hemanthi",
+      "requestedBy": "Miss Hemanthi",
       "assignedTo": "Muhammad Zaharan",
       "workstream": "Operational Task",
       "taskedDate": "14-Sep-2026",
@@ -437,7 +447,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Setup Web Portal for SLT Fibre Connection, Sent E-mail in company letterhead"
+      "notes": "Setup Web Portal for SLT Fibre Connection, Sent E-mail in company letterhead",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_015",
@@ -453,7 +464,8 @@
       "status": "Completed",
       "priority": "Low",
       "estimatedCost": "Rs. 4,500.00",
-      "notes": "High-gain dual-band USB WiFi network adapter (Quote pending)"
+      "notes": "High-gain dual-band USB WiFi network adapter (Quote pending)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_016",
@@ -469,7 +481,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Compare with frontier website and prepare a report with shortcomings"
+      "notes": "Compare with frontier website and prepare a report with shortcomings",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_017",
@@ -485,7 +498,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Collab with Insaaf and complete the customer file db"
+      "notes": "Collab with Insaaf and complete the customer file db",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_018",
@@ -501,7 +515,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a linkedin and fb page for sri lanka Japan Business Council, Info Needed"
+      "notes": "Create a linkedin and fb page for sri lanka Japan Business Council, Info Needed",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_019",
@@ -533,7 +548,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Review the new website and find out shortcomings and suggestions"
+      "notes": "Review the new website and find out shortcomings and suggestions",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_021",
@@ -549,7 +565,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Review the new company profile and find out shortcomings and suggestions"
+      "notes": "Review the new company profile and find out shortcomings and suggestions",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_022",
@@ -565,7 +582,8 @@
       "status": "On Hold",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Quote and purchase a monitor stand for MSI Monitor"
+      "notes": "Quote and purchase a monitor stand for MSI Monitor",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_023",
@@ -573,7 +591,7 @@
       "userId": "usr_admin_zaharan",
       "ownerUsername": "zaharan",
       "title": "Financial Files Db",
-      "requestedBy": "Miss. Hemanthi",
+      "requestedBy": "Miss Hemanthi",
       "assignedTo": "Muhammad Zaharan",
       "workstream": "Operational Task",
       "taskedDate": "21-Sep-2026",
@@ -581,7 +599,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a web portal financial files database"
+      "notes": "Create a web portal financial files database",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_024",
@@ -613,7 +632,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Get Access for destination email domain service"
+      "notes": "Get Access for destination email domain service",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_026",
@@ -645,7 +665,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Find options to get responders on this questionaire"
+      "notes": "Find options to get responders on this questionaire",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_028",
@@ -661,7 +682,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Create a company profile for Spillburg Corporate Services"
+      "notes": "Create a company profile for Spillburg Corporate Services",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_029",
@@ -677,7 +699,8 @@
       "status": "On Hold",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Research on Beneficary Ownership Gazette"
+      "notes": "Research on Beneficary Ownership Gazette",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_030",
@@ -693,7 +716,8 @@
       "status": "In Progress",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Fill the indemnity form for all clients"
+      "notes": "Fill the indemnity form for all clients",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_031",
@@ -709,7 +733,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Review the website and find out shortcomings and suggestions"
+      "notes": "Review the website and find out shortcomings and suggestions",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_032",
@@ -725,7 +750,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Review the website and find out shortcomings and suggestions"
+      "notes": "Review the website and find out shortcomings and suggestions",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_033",
@@ -741,7 +767,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "Rs. 240,000.00",
-      "notes": "Quote and purchase a work laptop for director"
+      "notes": "Quote and purchase a work laptop for director",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_034",
@@ -757,7 +784,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Review the website and find out shortcomings and suggestions"
+      "notes": "Review the website and find out shortcomings and suggestions",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_035",
@@ -773,7 +801,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Research and create a list of top 50 firm in legal and secretarial"
+      "notes": "Research and create a list of top 50 firm in legal and secretarial",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_036",
@@ -789,7 +818,8 @@
       "status": "On Hold",
       "priority": "Medium",
       "estimatedCost": "Rs. 54,000.00",
-      "notes": "Quote and purchase a canon printer for director"
+      "notes": "Quote and purchase a canon printer for director",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_037",
@@ -805,7 +835,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "USD 10.46",
-      "notes": "Purchase a domain and deploy corporate services website"
+      "notes": "Purchase a domain and deploy corporate services website",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_038",
@@ -821,7 +852,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Get Access for destination domain nameserver and transfer website"
+      "notes": "Get Access for destination domain nameserver and transfer website",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a42b4e",
@@ -838,7 +870,8 @@
       "status": "On Hold",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Transfer all domains and hostings from firzan to company email.\nUpdate - all except vacations hosting transfered"
+      "notes": "Transfer all domains and hostings from firzan to company email.\nUpdate - all except vacations hosting transfered",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7986ba",
@@ -855,7 +888,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "USD 17.99",
-      "notes": "Renew Spillburg Vacation Domain from onlydomains.com"
+      "notes": "Renew Spillburg Vacation Domain from onlydomains.com",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_24c231",
@@ -872,7 +906,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Integrate the payroll system program into the portal"
+      "notes": "Integrate the payroll system program into the portal",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_4a60c0",
@@ -889,7 +924,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Research and develop a AI Integration into the portal, - rebranded as spillburgAI"
+      "notes": "Research and develop a AI Integration into the portal, - rebranded as spillburgAI",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_a012dd",
@@ -906,7 +942,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Find suitable hosting providers and purchase Hosting for Domain Sites"
+      "notes": "Find suitable hosting providers and purchase Hosting for Domain Sites",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_ecada4",
@@ -923,7 +960,8 @@
       "status": "In Progress",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Create a slideshow video for Spillburg Holdings, based on Mr. Shameel and Mr. Hameez LinkedIn Profiles"
+      "notes": "Create a slideshow video for Spillburg Holdings, based on Mr. Shameel and Mr. Hameez LinkedIn Profiles",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_263196",
@@ -940,7 +978,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create an Ad video based on Overseas Company Ad Video on Instagram\nLocalization - French and German\nAdd QR Code\nmail, two personal numbers"
+      "notes": "Create an Ad video based on Overseas Company Ad Video on Instagram\nLocalization - French and German\nAdd QR Code\nmail, two personal numbers",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_51871b",
@@ -957,7 +996,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Review the website and find out shortcomings and suggestions"
+      "notes": "Review the website and find out shortcomings and suggestions",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_627bf3",
@@ -991,7 +1031,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Research for Diploma Course in Arbitration in BASL, ICLP, details, accreditation comparison"
+      "notes": "Research for Diploma Course in Arbitration in BASL, ICLP, details, accreditation comparison",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_b0f5b0",
@@ -1008,7 +1049,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a Facebook and LinkedIn Page for Spillburg Corporate Services and send link to spytLabs"
+      "notes": "Create a Facebook and LinkedIn Page for Spillburg Corporate Services and send link to spytLabs",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_099654",
@@ -1025,7 +1067,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a website Spillburg Logistics 1"
+      "notes": "Create a website Spillburg Logistics 1",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_378b5f",
@@ -1042,7 +1085,8 @@
       "status": "Completed",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "cordinate with haritha to create new 3 emails, bilal@spillburg.com, insaaf@spillburg.com, zaharan@spillburg.com"
+      "notes": "cordinate with haritha to create new 3 emails, bilal@spillburg.com, insaaf@spillburg.com, zaharan@spillburg.com",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_57c269",
@@ -1059,7 +1103,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a Facebook and LinkedIn Page for Spillburg Logistics 1"
+      "notes": "Create a Facebook and LinkedIn Page for Spillburg Logistics 1",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_ce8afc",
@@ -1076,7 +1121,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create an Spillburg Vacation 7th Anniversary Post 18th"
+      "notes": "Create an Spillburg Vacation 7th Anniversary Post 18th",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f854bf",
@@ -1093,7 +1139,8 @@
       "status": "In Progress",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Create logo for Spillburg Corporate Services & Spillburg Logistics 1"
+      "notes": "Create logo for Spillburg Corporate Services & Spillburg Logistics 1",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_face31",
@@ -1110,7 +1157,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "On the EDB database please check companies dealing with Singapore market . Send me the details"
+      "notes": "On the EDB database please check companies dealing with Singapore market . Send me the details",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1e2bde",
@@ -1127,7 +1175,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Design business card for Maneesha Kannangara  - destination"
+      "notes": "Design business card for Maneesha Kannangara  - destination",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c84e11",
@@ -1144,7 +1193,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Cordinate with Anisa and create a website for slfbc\nNotes - SL FR - Localization\nwhen doing the srii lanka france business council website check MEDEF International,  Business France India, Sri Lanka embassy in France,  IFCCI websited"
+      "notes": "Cordinate with Anisa and create a website for slfbc\nNotes - SL FR - Localization\nwhen doing the srii lanka france business council website check MEDEF International,  Business France India, Sri Lanka embassy in France,  IFCCI websited",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_af7402",
@@ -1161,7 +1211,8 @@
       "status": "Pending",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create and publish Welcome and Featured posts for spillburg corporate and logistics socials\nNotes - Need to create only after creation of logos"
+      "notes": "Create and publish Welcome and Featured posts for spillburg corporate and logistics socials\nNotes - Need to create only after creation of logos",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_51d7fb",
@@ -1178,7 +1229,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "create a unique Company Profile For Spillburg Logistics 1"
+      "notes": "create a unique Company Profile For Spillburg Logistics 1",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c73757",
@@ -1195,7 +1247,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Apply for Director & Corporate Leadership Programme with CA\nNotes - Registered, payment to be made after 29th of October"
+      "notes": "Apply for Director & Corporate Leadership Programme with CA\nNotes - Registered, payment to be made after 29th of October",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_06d51c",
@@ -1212,7 +1265,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Apply to Workshop on Recent Changes to Taxation on 23rd October 2026 and send a google calendar invite"
+      "notes": "Apply to Workshop on Recent Changes to Taxation on 23rd October 2026 and send a google calendar invite",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3b37f1",
@@ -1229,7 +1283,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Review & Update Mr. Shaameel Personal Profile with detailed provided"
+      "notes": "Review & Update Mr. Shaameel Personal Profile with detailed provided",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5000bd",
@@ -1246,7 +1301,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a shared calendar with Mr. Shaameel to schedule events and appointments"
+      "notes": "Create a shared calendar with Mr. Shaameel to schedule events and appointments",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_35f1a6",
@@ -1254,7 +1310,7 @@
       "userId": "usr_admin_zaharan",
       "ownerUsername": "zaharan",
       "title": "EPF, ETF Letter and Client Cost Letter Generation in Spillburg Portal",
-      "requestedBy": "Miss. Hemanthi",
+      "requestedBy": "Miss Hemanthi",
       "assignedTo": "Muhammad Zaharan",
       "workstream": "Designing & Editing",
       "type": "Operational Task",
@@ -1263,7 +1319,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create EPF, ETF Letter and Client Cost Letter generation in Spillburg Portal"
+      "notes": "Create EPF, ETF Letter and Client Cost Letter generation in Spillburg Portal",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_7722a7",
@@ -1297,7 +1354,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Review and audit 3 company laptops and prepare to send off-company"
+      "notes": "Review and audit 3 company laptops and prepare to send off-company",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_48acb4",
@@ -1305,7 +1363,7 @@
       "userId": "usr_admin_zaharan",
       "ownerUsername": "zaharan",
       "title": "Add Spillburg Holdings And Vacation to Payroll System",
-      "requestedBy": "Miss. Hemanthi",
+      "requestedBy": "Miss Hemanthi",
       "assignedTo": "Muhammad Zaharan",
       "workstream": "Office Operations",
       "type": "Operational Task",
@@ -1314,7 +1372,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Configured the new entity Spillburg Holdings and Vacation in the payroll system, verified staff allocations with HR, and updated employee tax profiles for IRD compliance. Successfully generated the maiden payroll run report and submitted the summary to Miss. Hemanthi for final finance sign-off."
+      "notes": "Configured the new entity Spillburg Holdings and Vacation in the payroll system, verified staff allocations with HR, and updated employee tax profiles for IRD compliance. Successfully generated the maiden payroll run report and submitted the summary to Miss. Hemanthi for final finance sign-off.",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_6f2227",
@@ -1331,7 +1390,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Integrate all 17 sponsor categories from the provided document into a structured, categorized directory with contact details, partnership roles, pipeline status tracking, and executive summary metrics."
+      "notes": "Integrate all 17 sponsor categories from the provided document into a structured, categorized directory with contact details, partnership roles, pipeline status tracking, and executive summary metrics.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_917af8",
@@ -1348,7 +1408,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Attached all payment vouchers to the relevant company files they belong to (reported on 17/09/2026 & confirmed completed on 18/09/2026)."
+      "notes": "Attached all payment vouchers to the relevant company files they belong to (reported on 17/09/2026 & confirmed completed on 18/09/2026).",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d86c1f",
@@ -1365,7 +1426,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Completed petty cash reimbursement preparation and reconciliation."
+      "notes": "Completed petty cash reimbursement preparation and reconciliation.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_190424",
@@ -1382,7 +1444,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Scanned and emailed all completed payment vouchers (reported finished on 18/09/2026)."
+      "notes": "Scanned and emailed all completed payment vouchers (reported finished on 18/09/2026).",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9b28b7",
@@ -1399,7 +1462,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Sent the updated company/customer database file system to Muhammad Zaharan."
+      "notes": "Sent the updated company/customer database file system to Muhammad Zaharan.",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_da4d68",
@@ -1416,7 +1480,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited Commercial Bank and Ceylon Chamber of Commerce for banking and chamber tasks."
+      "notes": "Visited Commercial Bank and Ceylon Chamber of Commerce for banking and chamber tasks.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_86c990",
@@ -1433,7 +1498,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Visited Registrar of Companies (ROC) with Ravi (Royalty MSB Serendib Form 20 approval), Commercial Bank, and NTB Bank."
+      "notes": "Visited Registrar of Companies (ROC) with Ravi (Royalty MSB Serendib Form 20 approval), Commercial Bank, and NTB Bank.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_24d72c",
@@ -1450,7 +1516,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Arranged all company seals in numerical order (1–20, 21–40) and stored them in separate plastic bags."
+      "notes": "Arranged all company seals in numerical order (1–20, 21–40) and stored them in separate plastic bags.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9ecce4",
@@ -1467,7 +1534,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Assisted Muhammad Zaharan to locate and check Form 15 across company files."
+      "notes": "Assisted Muhammad Zaharan to locate and check Form 15 across company files.",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_ca74ed",
@@ -1484,7 +1552,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited NTB Bank to encash company cheque."
+      "notes": "Visited NTB Bank to encash company cheque.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3e29b9",
@@ -1501,7 +1570,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited Ceylon Chamber of Commerce and handed over payment receipt to Ms. Kiyara."
+      "notes": "Visited Ceylon Chamber of Commerce and handed over payment receipt to Ms. Kiyara.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_edbe51",
@@ -1518,7 +1588,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Accompanied Ravi to Mr. Shameel's residence in Dehiwala and visited hardware shop."
+      "notes": "Accompanied Ravi to Mr. Shameel's residence in Dehiwala and visited hardware shop.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a42d7d",
@@ -1535,7 +1606,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited Commercial Bank WTC and DFCC Bank alongside Muhammad Zaharan."
+      "notes": "Visited Commercial Bank WTC and DFCC Bank alongside Muhammad Zaharan.",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_ca58c0",
@@ -1552,7 +1624,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited Commercial Bank and NTB Bank at World Trade Center (WTC) for company banking."
+      "notes": "Visited Commercial Bank and NTB Bank at World Trade Center (WTC) for company banking.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_2ca1fc",
@@ -1569,7 +1642,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited communication center to bind company files and purchase black binding tape."
+      "notes": "Visited communication center to bind company files and purchase black binding tape.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_58aeac",
@@ -1586,7 +1660,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited NDB Bank and Commercial Bank for banking transactions."
+      "notes": "Visited NDB Bank and Commercial Bank for banking transactions.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d3ece1",
@@ -1603,7 +1678,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited Hilton Union Place for company delivery/coordination."
+      "notes": "Visited Hilton Union Place for company delivery/coordination.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_129772",
@@ -1620,7 +1696,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Checked company documents to verify whether files are present and marked status on the Company Document Checklist."
+      "notes": "Checked company documents to verify whether files are present and marked status on the Company Document Checklist.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_dd3bc9",
@@ -1637,7 +1714,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Pasted Company Document Checklist sheets onto company files that did not have them and made extra checklist copies for future use."
+      "notes": "Pasted Company Document Checklist sheets onto company files that did not have them and made extra checklist copies for future use.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_80eb15",
@@ -1654,7 +1732,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Sorted and placed loose corporate documents into their respective company files."
+      "notes": "Sorted and placed loose corporate documents into their respective company files.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_458790",
@@ -1671,7 +1750,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Handled daily petty cash payments and got petty cash payment vouchers signed."
+      "notes": "Handled daily petty cash payments and got petty cash payment vouchers signed.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_07cf94",
@@ -1688,7 +1768,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Placed files into boxes brought by Ravi, pasted document inventory lists onto respective boxes, and arranged boxes in the office cupboards."
+      "notes": "Placed files into boxes brought by Ravi, pasted document inventory lists onto respective boxes, and arranged boxes in the office cupboards.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e1bc19",
@@ -1705,7 +1786,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Checked archival files and discarded unwanted documents and broken files."
+      "notes": "Checked archival files and discarded unwanted documents and broken files.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0d4f4c",
@@ -1722,7 +1804,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Updated the master Registered Companies database with current file and checklist records."
+      "notes": "Updated the master Registered Companies database with current file and checklist records.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7b03b7",
@@ -1739,7 +1822,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Updated the Petty Cash database and obtained signatures on petty cash payment vouchers."
+      "notes": "Updated the Petty Cash database and obtained signatures on petty cash payment vouchers.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c4a0c0",
@@ -1773,7 +1857,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited WTC Commercial Bank and NTB Bank with Muhammad Zaharan."
+      "notes": "Visited WTC Commercial Bank and NTB Bank with Muhammad Zaharan.",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_42f6cc",
@@ -1790,7 +1875,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Processed office petty cash payments for October 24, 2026."
+      "notes": "Processed office petty cash payments for October 24, 2026.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6d3f1a",
@@ -1807,7 +1893,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Prepared and updated the ROC and Apadmi monthly operational reports."
+      "notes": "Prepared and updated the ROC and Apadmi monthly operational reports.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_417821",
@@ -1824,7 +1911,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Arranged and stamped financial statements for Holistic Therapeutic Corework, Zhong Hui Lanka, and Hualan Inspection and Technical Service Corporation."
+      "notes": "Arranged and stamped financial statements for Holistic Therapeutic Corework, Zhong Hui Lanka, and Hualan Inspection and Technical Service Corporation.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_47e09b",
@@ -1841,7 +1929,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Received Sinhala, English, and Tamil paper advertisement images via WhatsApp from Ravi for Amit Marine Services and Royalty MSB Star to print."
+      "notes": "Received Sinhala, English, and Tamil paper advertisement images via WhatsApp from Ravi for Amit Marine Services and Royalty MSB Star to print.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_835b85",
@@ -1858,7 +1947,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Compiled and shared daily morning and evening attendance PDF reports for September 17–23, 2026."
+      "notes": "Compiled and shared daily morning and evening attendance PDF reports for September 17–23, 2026.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_145081",
@@ -1875,7 +1965,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Compiled and shared daily morning and evening attendance PDF reports for late September and early October 2026."
+      "notes": "Compiled and shared daily morning and evening attendance PDF reports for late September and early October 2026.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_54636a",
@@ -1892,7 +1983,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Visited IRD and Sri Lanka Tourism Development Authority (Tourist Board) for tax and licensing matters."
+      "notes": "Visited IRD and Sri Lanka Tourism Development Authority (Tourist Board) for tax and licensing matters.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9cd075",
@@ -1909,7 +2001,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Uploaded daily attendance PDF records (12.10 to 16.10.2026) to the team group."
+      "notes": "Uploaded daily attendance PDF records (12.10 to 16.10.2026) to the team group.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a128c0",
@@ -1926,7 +2019,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited the Tourist Board (SLTDA) for guest house/tourism licensing follow-up."
+      "notes": "Visited the Tourist Board (SLTDA) for guest house/tourism licensing follow-up.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_45c1d7",
@@ -1943,7 +2037,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Uploaded morning and evening attendance PDF records for October 19–23, 2026."
+      "notes": "Uploaded morning and evening attendance PDF records for October 19–23, 2026.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_594027",
@@ -1960,7 +2055,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Assigned by Mr. Shaameel Mohideen to ensure the daily morning call is conducted between 9:00 AM and 9:30 AM and daily work statuses are updated."
+      "notes": "Assigned by Mr. Shaameel Mohideen to ensure the daily morning call is conducted between 9:00 AM and 9:30 AM and daily work statuses are updated.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_72a5da",
@@ -1977,7 +2073,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Completed accounting and statement reconciliation works for Qunli, Wanli Lanka, and Manhan after receiving bank statements."
+      "notes": "Completed accounting and statement reconciliation works for Qunli, Wanli Lanka, and Manhan after receiving bank statements.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0e801e",
@@ -1994,7 +2091,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Prepared and submitted Tourism Development Levy (TDL) return for Spillburg Vacation (scheduled across Oct 24–27, 2026)."
+      "notes": "Prepared and submitted Tourism Development Levy (TDL) return for Spillburg Vacation (scheduled across Oct 24–27, 2026).",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c61d51",
@@ -2011,7 +2109,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Prepared draft accounts for ALP Consulting (worked on Oct 24, 26, 27 & completed remaining works on Oct 28)."
+      "notes": "Prepared draft accounts for ALP Consulting (worked on Oct 24, 26, 27 & completed remaining works on Oct 28).",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d429cc",
@@ -2028,7 +2127,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Updated banking entries and reconciliations into the accounting system (Oct 26–28, 2026)."
+      "notes": "Updated banking entries and reconciliations into the accounting system (Oct 26–28, 2026).",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_021657",
@@ -2045,7 +2145,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Initiated Apadmi salary calculation on Oct 26 and scheduled final processing on Oct 29, 2026 ('APADMI Salary will do')."
+      "notes": "Initiated Apadmi salary calculation on Oct 26 and scheduled final processing on Oct 29, 2026 ('APADMI Salary will do').",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_235bb8",
@@ -2062,7 +2163,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Scheduled on 29/10/2026: 'Gaia ella accounts will do'."
+      "notes": "Scheduled on 29/10/2026: 'Gaia ella accounts will do'.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_dc4883",
@@ -2079,7 +2181,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Scheduled on 29/10/2026: 'The center HMK will do'."
+      "notes": "Scheduled on 29/10/2026: 'The center HMK will do'.",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_ecc40b",
@@ -2096,7 +2199,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed a cheque for Spillburg Holdings petty cash handed over to Hemanthi"
+      "notes": "Went to NTB bank N/cashed a cheque for Spillburg Holdings petty cash handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_4209f6",
@@ -2113,7 +2217,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank N/cashed a cheque deposited to Sampath Bank Hemanthi's Account"
+      "notes": "Went to Comm Bank N/cashed a cheque deposited to Sampath Bank Hemanthi's Account",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_1436c0",
@@ -2130,7 +2235,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Dialog put a re load SH"
+      "notes": "Went to Dialog put a re load SH",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_589555",
@@ -2147,7 +2253,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to University of Law Faculty Public Law Dept. Met registrar, got information for referred 2 subjects & made a cash payment to People's Bank for re-exam fee. Scanned & WhatsApp to Mr. Shameel"
+      "notes": "Went to University of Law Faculty Public Law Dept. Met registrar, got information for referred 2 subjects & made a cash payment to People's Bank for re-exam fee. Scanned & WhatsApp to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_384640",
@@ -2164,7 +2271,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Sampath Bank deposited cash by machine for Rafis Account"
+      "notes": "Went to Sampath Bank deposited cash by machine for Rafis Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_75257e",
@@ -2181,7 +2289,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank deposited cash by machine blk Amex CR card HM"
+      "notes": "Went to NTB bank deposited cash by machine blk Amex CR card HM",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_7b8135",
@@ -2198,7 +2307,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash by machine HM"
+      "notes": "Went to Comm Bank deposited cash by machine HM",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_d6fcae",
@@ -2215,7 +2325,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank N/cashed 2 Comm cheques & deposited cash at Sampath Bank to Farook Account"
+      "notes": "Went to Comm Bank N/cashed 2 Comm cheques & deposited cash at Sampath Bank to Farook Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3eb613",
@@ -2232,7 +2343,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB WTC branch, met Deputy Manager Mr. Gavin and discussed Islamic Bank Client Account (awaiting top-level advice)"
+      "notes": "Went to HNB WTC branch, met Deputy Manager Mr. Gavin and discussed Islamic Bank Client Account (awaiting top-level advice)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b66f51",
@@ -2249,7 +2361,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive, met Deputy Manager Hilmi regarding Islamic Bank Client Account and collected bank mandates, handed over to Hemanthi"
+      "notes": "Went to HNB Marine Drive, met Deputy Manager Hilmi regarding Islamic Bank Client Account and collected bank mandates, handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_d3bd3b",
@@ -2266,7 +2379,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maliban Street purchased 4 Large L-shape Box files, handed over to Bilal"
+      "notes": "Went to Maliban Street purchased 4 Large L-shape Box files, handed over to Bilal",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5d4339",
@@ -2283,7 +2397,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Cargills Food City purchased 500ml water bottles for office use"
+      "notes": "Went to Cargills Food City purchased 500ml water bottles for office use",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1380f9",
@@ -2300,7 +2415,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank N/cashed a cheque blk and deposited to NTB Bank Spillburg Holdings Account"
+      "notes": "Went to Comm Bank N/cashed a cheque blk and deposited to NTB Bank Spillburg Holdings Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_39cfc2",
@@ -2317,7 +2433,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Followed up with Ms. Chrishanthi to hand over 4 Powers of Attorney with cheque"
+      "notes": "Followed up with Ms. Chrishanthi to hand over 4 Powers of Attorney with cheque",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3e4e45",
@@ -2334,7 +2451,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank deposited cash to Amex card HM"
+      "notes": "Went to NTB bank deposited cash to Amex card HM",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_8e3b34",
@@ -2351,7 +2469,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street collected 2 cheque books (CanCham & Spillburg Vacation), handed over to Mr. Hameez & Hemanthi"
+      "notes": "Went to Comm Bank Keyzer Street collected 2 cheque books (CanCham & Spillburg Vacation), handed over to Mr. Hameez & Hemanthi",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_fd782e",
@@ -2368,7 +2487,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Central Road purchased 3 corrugated boxes for packing company old files"
+      "notes": "Went to Central Road purchased 3 corrugated boxes for packing company old files",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_23221e",
@@ -2385,7 +2505,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Took inventory of short stationery items to be purchased"
+      "notes": "Took inventory of short stationery items to be purchased",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_95d2ad",
@@ -2402,7 +2523,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC with Insaaf, met Mrs. Dananjaya & got approvals for Royalty MSB Serendib Form 20"
+      "notes": "Went to ROC with Insaaf, met Mrs. Dananjaya & got approvals for Royalty MSB Serendib Form 20",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b11e2c",
@@ -2419,7 +2541,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street and handed over Bank Mandate 'Abul Azeez Abdullah' to officer Kaveen"
+      "notes": "Went to Comm Bank Keyzer Street and handed over Bank Mandate 'Abul Azeez Abdullah' to officer Kaveen",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_689e71",
@@ -2436,7 +2559,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed a cheque and handed over to Zaharan"
+      "notes": "Went to NTB bank N/cashed a cheque and handed over to Zaharan",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_ff4091",
@@ -2453,7 +2577,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank WTC deposited cash to Spillburg Vacation Account 'Clifford Sathish'"
+      "notes": "Went to Comm Bank WTC deposited cash to Spillburg Vacation Account 'Clifford Sathish'",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7ee250",
@@ -2470,7 +2595,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chamber of Commerce made payment by cheque for Event Registration SLGBC BF MTG Dr. Hans Spillburg Holdings & Sponsorship SLAJBC AGM 2026"
+      "notes": "Went to Chamber of Commerce made payment by cheque for Event Registration SLGBC BF MTG Dr. Hans Spillburg Holdings & Sponsorship SLAJBC AGM 2026",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_32f232",
@@ -2487,7 +2613,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Indian Bank Kollupitiya collected Mr. Rahul's bank statements to be submitted to EPF"
+      "notes": "Went to Indian Bank Kollupitiya collected Mr. Rahul's bank statements to be submitted to EPF",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b5fa41",
@@ -2504,7 +2631,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Ms. Chrishanthi's office got Secretary signature for HNB Marine Drive bank mandates and collected 4 postal articles for registered post"
+      "notes": "Went to Ms. Chrishanthi's office got Secretary signature for HNB Marine Drive bank mandates and collected 4 postal articles for registered post",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f1172d",
@@ -2521,7 +2649,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Slave Island Post Office and sent 4 Registered Post letters to 'Manhai Chen' Bailey Investments"
+      "notes": "Went to Slave Island Post Office and sent 4 Registered Post letters to 'Manhai Chen' Bailey Investments",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7411db",
@@ -2538,7 +2667,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Keells Super purchased office needs"
+      "notes": "Went to Keells Super purchased office needs",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c7c225",
@@ -2555,7 +2685,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Account (Amuthan / Saldeens Profit)"
+      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Account (Amuthan / Saldeens Profit)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_190f29",
@@ -2572,7 +2703,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Ms. Chrishanthi's office handed over 4 Registered Post receipts and obtained signature for HNB Marine Drive bank mandates"
+      "notes": "Went to Ms. Chrishanthi's office handed over 4 Registered Post receipts and obtained signature for HNB Marine Drive bank mandates",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_755068",
@@ -2589,7 +2721,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Prepared necessary EPF claim documents for Mr. Rahul after receiving pending documents from DHL"
+      "notes": "Prepared necessary EPF claim documents for Mr. Rahul after receiving pending documents from DHL",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7aabb4",
@@ -2606,7 +2739,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to EPF Dept Narahenpita to hand over Mr. Rahul's claim form; checked application status and confirmed money was credited on 22/09/2026 to Indian Bank; informed Mr. Rahul & Mr. Shameel"
+      "notes": "Went to EPF Dept Narahenpita to hand over Mr. Rahul's claim form; checked application status and confirmed money was credited on 22/09/2026 to Indian Bank; informed Mr. Rahul & Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_67c277",
@@ -2623,7 +2757,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank N/cashed a cheque blk and handed over to Hemanthi"
+      "notes": "Went to Comm Bank N/cashed a cheque blk and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_0f22fb",
@@ -2640,7 +2775,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive Branch and handed over bank statement to Miss Ashika for verification"
+      "notes": "Went to HNB Marine Drive Branch and handed over bank statement to Miss Ashika for verification",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e2be34",
@@ -2657,7 +2793,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Coordinated with Ms. Chrishanthi regarding pending witness details for Manhai Chen Power of Attorney and informed Mr. Hameez"
+      "notes": "Coordinated with Ms. Chrishanthi regarding pending witness details for Manhai Chen Power of Attorney and informed Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_5086a7",
@@ -2674,7 +2811,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to TRC Narahenpita, obtained import details for wireless radio & walkie-talkies for Amit Marine, and informed Mr. Shameel"
+      "notes": "Went to TRC Narahenpita, obtained import details for wireless radio & walkie-talkies for Amit Marine, and informed Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_298a67",
@@ -2691,7 +2829,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Handed over NTB cheque book request to WTC branch"
+      "notes": "Handed over NTB cheque book request to WTC branch",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_2721bb",
@@ -2708,7 +2847,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Mrs. Nazreen's sister's residence at Narahenpita and handed over title report with invoice collected from Ms. Chrishanthi's office"
+      "notes": "Went to Mrs. Nazreen's sister's residence at Narahenpita and handed over title report with invoice collected from Ms. Chrishanthi's office",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6d5fcc",
@@ -2725,7 +2865,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB deposited cash blk to Spillburg Vacation Account"
+      "notes": "Went to HNB deposited cash blk to Spillburg Vacation Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_177802",
@@ -2742,7 +2883,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited balance cash to Spillburg Vacation Account (USD exchange by HM)"
+      "notes": "Went to Comm Bank deposited balance cash to Spillburg Vacation Account (USD exchange by HM)",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_ed012f",
@@ -2759,7 +2901,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed 2 cheques, bought medicine, and handed over balance money to Mr. Shameel"
+      "notes": "Went to NTB bank N/cashed 2 cheques, bought medicine, and handed over balance money to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7cfc26",
@@ -2776,7 +2919,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Followed up with Ranga at NTB Kotahena regarding returned NTB (WTC) cheque book request (100 unused leaves record check)"
+      "notes": "Followed up with Ranga at NTB Kotahena regarding returned NTB (WTC) cheque book request (100 unused leaves record check)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b33bc7",
@@ -2793,7 +2937,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Collected TRC vendor license application and handed over to Mr. Shameel"
+      "notes": "Collected TRC vendor license application and handed over to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a44b32",
@@ -2810,7 +2955,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Account (Srikanth / Azeez / Saldeens Profit) and N/cashed a cheque blk for Hemanthi"
+      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Account (Srikanth / Azeez / Saldeens Profit) and N/cashed a cheque blk for Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_2298b0",
@@ -2827,7 +2973,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Citi Bank Darley Road regarding hotel cash payment; advised to make online payment / fund transfer as counter cash deposits are no longer accepted"
+      "notes": "Went to Citi Bank Darley Road regarding hotel cash payment; advised to make online payment / fund transfer as counter cash deposits are no longer accepted",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_fc5c3f",
@@ -2844,7 +2991,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Central Bank EPF Dept at Fort regarding Mr. Rahul's suspended transaction; obtained required rectification form and informed him via WhatsApp"
+      "notes": "Went to Central Bank EPF Dept at Fort regarding Mr. Rahul's suspended transaction; obtained required rectification form and informed him via WhatsApp",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_233561",
@@ -2861,7 +3009,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Slave Island to attend to Mr. Shameel's official work"
+      "notes": "Went to Slave Island to attend to Mr. Shameel's official work",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3c7be4",
@@ -2878,7 +3027,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Srikanthan Account and Yal Properties Account"
+      "notes": "Went to Comm Bank deposited cash to Srikanthan Account and Yal Properties Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_acce3f",
@@ -2895,7 +3045,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Sampath Bank deposited cash to Farook Account"
+      "notes": "Went to Sampath Bank deposited cash to Farook Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_fff508",
@@ -2912,7 +3063,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive Branch collected bank mandate for amendment and handed over to Hemanthi"
+      "notes": "Went to HNB Marine Drive Branch collected bank mandate for amendment and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_7ea467",
@@ -2929,7 +3081,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Institute of Chartered Accountants, met Pradeep (Tax Dept), status informed to Mr. Shameel"
+      "notes": "Went to Institute of Chartered Accountants, met Pradeep (Tax Dept), status informed to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_53cf86",
@@ -2946,7 +3099,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB & DFCC Bank deposited cash to Amex CR card and DFCC CR card (SH)"
+      "notes": "Went to NTB & DFCC Bank deposited cash to Amex CR card and DFCC CR card (SH)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_368bbf",
@@ -2963,7 +3117,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NDB bank N/cashed a cheque and handed over to Mr. Hameez"
+      "notes": "Went to NDB bank N/cashed a cheque and handed over to Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_b0ea9a",
@@ -2980,7 +3135,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank N/cashed 2 cheques and handed over to Azeez"
+      "notes": "Went to Comm Bank N/cashed 2 cheques and handed over to Azeez",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_83d71e",
@@ -2997,7 +3153,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Pharmacy and bought medicines for Mr. Hameez"
+      "notes": "Went to Pharmacy and bought medicines for Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_e0c709",
@@ -3014,7 +3171,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive Branch handed over Mudharaba term deposit mandate, collected term deposit certificate, scanned & emailed to both Directors, and handed over to Hemanthi"
+      "notes": "Went to HNB Marine Drive Branch handed over Mudharaba term deposit mandate, collected term deposit certificate, scanned & emailed to both Directors, and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_abb2d1",
@@ -3031,7 +3189,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB Kollupitiya deposited cash to Spillburg Vacation Account (Karthik USD)"
+      "notes": "Went to HNB Kollupitiya deposited cash to Spillburg Vacation Account (Karthik USD)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0b3ad1",
@@ -3048,7 +3207,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NDB Bank Kollupitiya deposited cash to NaBi account and sent receipt via WhatsApp to Mr. Hameez"
+      "notes": "Went to NDB Bank Kollupitiya deposited cash to NaBi account and sent receipt via WhatsApp to Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_eec7b6",
@@ -3065,7 +3225,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Frontier Advisory and obtained pending signatures from Mr. Azreen for HNB Marine Drive Branch"
+      "notes": "Went to Frontier Advisory and obtained pending signatures from Mr. Azreen for HNB Marine Drive Branch",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c3616e",
@@ -3082,7 +3243,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Keells Super Union Place purchased 2 Gift Vouchers and handed over to Mr. Shameel"
+      "notes": "Went to Keells Super Union Place purchased 2 Gift Vouchers and handed over to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1c15de",
@@ -3099,7 +3261,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC with Zaharan to check name reservation for Nova Vista (Pvt) Ltd (covering backlog from 23/09/2026)"
+      "notes": "Went to ROC with Zaharan to check name reservation for Nova Vista (Pvt) Ltd (covering backlog from 23/09/2026)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1ace2e",
@@ -3116,7 +3279,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to CanCham and got signatures for Apadmi Salary letter from Mr. Hameez"
+      "notes": "Went to CanCham and got signatures for Apadmi Salary letter from Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_9f515e",
@@ -3133,7 +3297,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Ms. Chrishanthi's office to get mandate signed for HNB Marine Drive and collected letters for Mr. Shameel"
+      "notes": "Went to Ms. Chrishanthi's office to get mandate signed for HNB Marine Drive and collected letters for Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_ae2a65",
@@ -3150,7 +3315,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB Kotahena, met Eranga, submitted 200-leaf cheque book request, and handed over Apadmi Salary letter to customer service"
+      "notes": "Went to NTB Kotahena, met Eranga, submitted 200-leaf cheque book request, and handed over Apadmi Salary letter to customer service",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_22436a",
@@ -3167,7 +3333,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chamber of Commerce and handed over SLFBC documents for Rashmi / Mr. Shanee"
+      "notes": "Went to Chamber of Commerce and handed over SLFBC documents for Rashmi / Mr. Shanee",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9f03ef",
@@ -3184,7 +3351,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NDB bank deposited cash to NB & NH accounts, updated passbooks, and N/cashed NDB CanCham cheque"
+      "notes": "Went to NDB bank deposited cash to NB & NH accounts, updated passbooks, and N/cashed NDB CanCham cheque",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_21b04d",
@@ -3201,7 +3369,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank deposited cash encashed from NDB along with cash from Mr. Hameez"
+      "notes": "Went to NTB bank deposited cash encashed from NDB along with cash from Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_3382ff",
@@ -3218,7 +3387,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive Branch submitted corrected mandate, collected HNB bank statements (HM), and handed over to Hemanthi"
+      "notes": "Went to HNB Marine Drive Branch submitted corrected mandate, collected HNB bank statements (HM), and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_b39023",
@@ -3235,7 +3405,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank WTC collected bank statement (HM) and delivered document set with bank statement to Basith at Frontier Advisory"
+      "notes": "Went to Comm Bank WTC collected bank statement (HM) and delivered document set with bank statement to Basith at Frontier Advisory",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_771a0f",
@@ -3252,7 +3423,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to IRD collected payment slips and handed over to Hemanthi"
+      "notes": "Went to IRD collected payment slips and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_1128dc",
@@ -3269,7 +3441,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Sampath Bank deposited cash blk to N. Farook Account"
+      "notes": "Went to Sampath Bank deposited cash blk to N. Farook Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_78c53a",
@@ -3286,7 +3459,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Mr. Shameel's residence in Dehiwala with Insaaf"
+      "notes": "Went to Mr. Shameel's residence in Dehiwala with Insaaf",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_97f71e",
@@ -3303,7 +3477,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC to check name approval for Nova Vista (Pvt) Ltd"
+      "notes": "Went to ROC to check name approval for Nova Vista (Pvt) Ltd",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e5781e",
@@ -3320,7 +3495,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NDB bank deposited cash to NB account (HM)"
+      "notes": "Went to NDB bank deposited cash to NB account (HM)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_983522",
@@ -3337,7 +3513,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive Branch submitted mandate, opened Savings & Current accounts, and handed over 3 reference cards to Hemanthi & both Directors"
+      "notes": "Went to HNB Marine Drive Branch submitted mandate, opened Savings & Current accounts, and handed over 3 reference cards to Hemanthi & both Directors",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_30eda0",
@@ -3354,7 +3531,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Frontier Advisory handed over 2 financial reports (Spillburg Holdings & Spillburg Vacation) to Mr. Ilham and HNB statements to Basith"
+      "notes": "Went to Frontier Advisory handed over 2 financial reports (Spillburg Holdings & Spillburg Vacation) to Mr. Ilham and HNB statements to Basith",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_4bcd31",
@@ -3371,7 +3549,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maliban WTC collected Nordic Business Council application and handed over to Mr. Shameel"
+      "notes": "Went to Maliban WTC collected Nordic Business Council application and handed over to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_25f4ca",
@@ -3388,7 +3567,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB Kotahena collected 100-leaf cheque book for Spillburg Holdings and handed over to Mr. Shameel"
+      "notes": "Went to NTB Kotahena collected 100-leaf cheque book for Spillburg Holdings and handed over to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5dd191",
@@ -3405,7 +3585,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB Bank Union Place deposited cash to Past Pupils' Association, Maryam Girls College Account"
+      "notes": "Went to NTB Bank Union Place deposited cash to Past Pupils' Association, Maryam Girls College Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_33335a",
@@ -3422,7 +3603,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maliban Street bought 2 packs of tissue paper bundles and handed over to Mr. Hameez"
+      "notes": "Went to Maliban Street bought 2 packs of tissue paper bundles and handed over to Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_cc6264",
@@ -3439,7 +3621,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB Bank Kotahena handed over letter regarding Apadmi staff underpayment by bank, obtained acknowledgement copy for Mr. Shameel & Hemanthi"
+      "notes": "Went to NTB Bank Kotahena handed over letter regarding Apadmi staff underpayment by bank, obtained acknowledgement copy for Mr. Shameel & Hemanthi",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f66b7a",
@@ -3456,7 +3639,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to EPF & ETF Department and made cheque payment for Apadmi Sri Lanka"
+      "notes": "Went to EPF & ETF Department and made cheque payment for Apadmi Sri Lanka",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_90cd8b",
@@ -3473,7 +3657,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed 3 cheques (Apadmi APIT, Spillburg Holdings petty cash, and Mr. Shameel)"
+      "notes": "Went to NTB bank N/cashed 3 cheques (Apadmi APIT, Spillburg Holdings petty cash, and Mr. Shameel)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7c4219",
@@ -3490,7 +3675,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to IRD BOC made Apadmi Staff Tax (APIT) payment for 10 employees and handed over petty cash to Hemanthi"
+      "notes": "Went to IRD BOC made Apadmi Staff Tax (APIT) payment for 10 employees and handed over petty cash to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_537bf7",
@@ -3507,7 +3693,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Buddima/Saldeen and Dennis Co. Azeez, and N/cashed Spillburg Vacation petty cash cheque for Hemanthi"
+      "notes": "Went to Comm Bank deposited cash to Buddima/Saldeen and Dennis Co. Azeez, and N/cashed Spillburg Vacation petty cash cheque for Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_b4fcf1",
@@ -3524,7 +3711,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chamber of Commerce made 3 cash payments for Subscriptions (Memphis Legacy – SLCBC/SLMBC/SLRBC 2025/26 & 2026/27) and cheque payment for SLRBC Participation Fee 2026"
+      "notes": "Went to Chamber of Commerce made 3 cash payments for Subscriptions (Memphis Legacy – SLCBC/SLMBC/SLRBC 2025/26 & 2026/27) and cheque payment for SLRBC Participation Fee 2026",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c7b06f",
@@ -3541,7 +3729,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Ink Shop Borella and refilled ink cartridge for Azeez's printer"
+      "notes": "Went to Ink Shop Borella and refilled ink cartridge for Azeez's printer",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0a69cf",
@@ -3558,7 +3747,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to SLT collected monthly bills and handed over to Hemanthi"
+      "notes": "Went to SLT collected monthly bills and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_37b0d6",
@@ -3575,7 +3765,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive Branch handed over Mudharaba term deposit mandate and collected FD Certificate for both Directors & Hemanthi"
+      "notes": "Went to HNB Marine Drive Branch handed over Mudharaba term deposit mandate and collected FD Certificate for both Directors & Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_515411",
@@ -3592,7 +3783,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to EMS collected ALP documents and handed over to Mr. Shameel"
+      "notes": "Went to EMS collected ALP documents and handed over to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1af985",
@@ -3609,7 +3801,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB Kotahena handed over Spillburg Holdings Salary letter and N/cashed NTB cheque for Mr. Shameel"
+      "notes": "Went to NTB Kotahena handed over Spillburg Holdings Salary letter and N/cashed NTB cheque for Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_2118f3",
@@ -3626,7 +3819,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street handed over Spillburg Vacation Salary letter"
+      "notes": "Went to Comm Bank Keyzer Street handed over Spillburg Vacation Salary letter",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_2af4a0",
@@ -3643,7 +3837,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB deposited cash to Mr. Buhar's Account"
+      "notes": "Went to HNB deposited cash to Mr. Buhar's Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_aab0fd",
@@ -3660,7 +3855,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to BOC / CEB / SLT / Dialog and paid utility bills (HM)"
+      "notes": "Went to BOC / CEB / SLT / Dialog and paid utility bills (HM)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a6642a",
@@ -3677,7 +3873,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Provincial Revenue Motor Traffic Maligawatta, obtained Vehicle Revenue Licence for Mr. Shameel's Jeep, and handed over to him"
+      "notes": "Went to Provincial Revenue Motor Traffic Maligawatta, obtained Vehicle Revenue Licence for Mr. Shameel's Jeep, and handed over to him",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_876b58",
@@ -3694,7 +3891,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chamber of Commerce and discussed 10,000/- subscription refund with cashier for SLBBC (Bangladesh Business Council); informed Hemanthi"
+      "notes": "Went to Chamber of Commerce and discussed 10,000/- subscription refund with cashier for SLBBC (Bangladesh Business Council); informed Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_91b0be",
@@ -3711,7 +3909,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited Book Shop / Textile Shop at Union Place & Pettah to source cross-stitch materials"
+      "notes": "Visited Book Shop / Textile Shop at Union Place & Pettah to source cross-stitch materials",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7d4972",
@@ -3728,7 +3927,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to CanCham and obtained signature for Comm Bank cheque from Mr. Hameez"
+      "notes": "Went to CanCham and obtained signature for Comm Bank cheque from Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_0ed703",
@@ -3745,7 +3945,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Borella N/cashed cheque and deposited cash to Spillburg Holdings Account at NTB Bank Borella"
+      "notes": "Went to Comm Bank Borella N/cashed cheque and deposited cash to Spillburg Holdings Account at NTB Bank Borella",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_4ae973",
@@ -3762,7 +3963,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Vision Care Wellawatta and collected 2 spectacles for Mr. Hameez"
+      "notes": "Went to Vision Care Wellawatta and collected 2 spectacles for Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_b342f4",
@@ -3779,7 +3981,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Collected 2 letters from Hotel Lobby Bell Desk, handed over to Mr. Shameel, and filed into relevant box files"
+      "notes": "Collected 2 letters from Hotel Lobby Bell Desk, handed over to Mr. Shameel, and filed into relevant box files",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a049e5",
@@ -3796,7 +3999,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street and handed over USD transfer letter"
+      "notes": "Went to Comm Bank Keyzer Street and handed over USD transfer letter",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f5f1b6",
@@ -3813,7 +4017,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB Bank & Comm Bank City Branch, N/cashed cheques, deposited to Comm Bank company CR card, and deposited cash to Spillburg Vacation Account (Mrs. Ganna Laveh)"
+      "notes": "Went to NTB Bank & Comm Bank City Branch, N/cashed cheques, deposited to Comm Bank company CR card, and deposited cash to Spillburg Vacation Account (Mrs. Ganna Laveh)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_424083",
@@ -3830,7 +4035,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive collected 50-leaf cheque book and handed over to Mr. Shameel"
+      "notes": "Went to HNB Marine Drive collected 50-leaf cheque book and handed over to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_298cce",
@@ -3847,7 +4053,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Labour Dept EPF Colombo North Division and handed over letter stating ALP Consulting was not operating from 2022–2025 to Labour Officer E.J.S. Jayasekara"
+      "notes": "Went to Labour Dept EPF Colombo North Division and handed over letter stating ALP Consulting was not operating from 2022–2025 to Labour Officer E.J.S. Jayasekara",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_54ffff",
@@ -3864,7 +4071,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Sea Beach Street for Mr. Shameel's official work"
+      "notes": "Went to Sea Beach Street for Mr. Shameel's official work",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b01657",
@@ -3881,7 +4089,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to EPF & ETF Department and made September cheque payments for Spillburg Holdings & Spillburg Vacation"
+      "notes": "Went to EPF & ETF Department and made September cheque payments for Spillburg Holdings & Spillburg Vacation",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3394e2",
@@ -3898,7 +4107,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed 4 cheques for APIT & WHT payments and handed over to Hemanthi"
+      "notes": "Went to NTB bank N/cashed 4 cheques for APIT & WHT payments and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_6c5278",
@@ -3915,7 +4125,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank & NTB N/cashed cheques and paid Dialog bills for Spillburg Vacation and Spillburg Holdings"
+      "notes": "Went to Comm Bank & NTB N/cashed cheques and paid Dialog bills for Spillburg Vacation and Spillburg Holdings",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_19a349",
@@ -3932,7 +4143,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to SLT and made September cheque payment for Spillburg Holdings & Spillburg Vacation"
+      "notes": "Went to SLT and made September cheque payment for Spillburg Holdings & Spillburg Vacation",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6c14b1",
@@ -3949,7 +4161,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chamber of Commerce and made cheque payment for SLUSABC AGM 2026 Participation Fee"
+      "notes": "Went to Chamber of Commerce and made cheque payment for SLUSABC AGM 2026 Participation Fee",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6bb8e9",
@@ -3966,7 +4179,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Alston and purchased 2 Pilot pens for Mr. Shameel"
+      "notes": "Went to Alston and purchased 2 Pilot pens for Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_73ae8b",
@@ -3983,7 +4197,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Ink Shop Borella and refilled black ink cartridge for Azard's printer"
+      "notes": "Went to Ink Shop Borella and refilled black ink cartridge for Azard's printer",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_30c0a8",
@@ -4000,7 +4215,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Mr. Shameel's residence and deposited cash at Commercial Bank"
+      "notes": "Went to Mr. Shameel's residence and deposited cash at Commercial Bank",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1f2d5f",
@@ -4017,7 +4233,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank & Comm Bank deposited cash to Amex card and CR card (HM)"
+      "notes": "Went to NTB bank & Comm Bank deposited cash to Amex card and CR card (HM)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_dfafbd",
@@ -4034,7 +4251,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Pharmacy and bought medicines for Mr. Hameez"
+      "notes": "Went to Pharmacy and bought medicines for Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_8a2086",
@@ -4051,7 +4269,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive submitted request letter to amend account title to 'Client Account' after company name, collected new mandate for Hemanthi"
+      "notes": "Went to HNB Marine Drive submitted request letter to amend account title to 'Client Account' after company name, collected new mandate for Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_47d99a",
@@ -4068,7 +4287,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Hutch and made September cheque payment for Spillburg Vacation"
+      "notes": "Went to Hutch and made September cheque payment for Spillburg Vacation",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6b3e4e",
@@ -4085,7 +4305,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to IRD and made cash payments for APIT (Mr. Hameez & Mr. Shameel) and WHT (Spillburg Holdings)"
+      "notes": "Went to IRD and made cash payments for APIT (Mr. Hameez & Mr. Shameel) and WHT (Spillburg Holdings)",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_41a8d4",
@@ -4102,7 +4323,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB N/cashed 3 cheques and deposited to Sampath Bank Mr. Alwis Account"
+      "notes": "Went to HNB N/cashed 3 cheques and deposited to Sampath Bank Mr. Alwis Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1b0b94",
@@ -4119,7 +4341,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street collected Manhan Corporation bank statement and handed over to Hemanthi"
+      "notes": "Went to Comm Bank Keyzer Street collected Manhan Corporation bank statement and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_cfb7d8",
@@ -4136,7 +4359,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to HNB Marine Drive and submitted amended mandate for 'Spillburg Holdings (Pvt) Ltd Client Account'"
+      "notes": "Went to HNB Marine Drive and submitted amended mandate for 'Spillburg Holdings (Pvt) Ltd Client Account'",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b56cc3",
@@ -4153,7 +4377,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maliban Street and purchased 6\"x12\" Large Box files for Accounts Dept"
+      "notes": "Went to Maliban Street and purchased 6\"x12\" Large Box files for Accounts Dept",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_8b4065",
@@ -4170,7 +4395,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Pharmacy for Mr. Shameel"
+      "notes": "Went to Pharmacy for Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1f6cb6",
@@ -4187,7 +4413,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC with Zaharan, submitted 4 PV Beneficial Ownership filings to subject clerk, and recorded in register book"
+      "notes": "Went to ROC with Zaharan, submitted 4 PV Beneficial Ownership filings to subject clerk, and recorded in register book",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5a4ee0",
@@ -4204,7 +4431,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to National Intellectual Property Office (NIPO) and inquired about Life Cosmetic Trademark with Mrs. Achini; informed status to Mr. Shameel"
+      "notes": "Went to National Intellectual Property Office (NIPO) and inquired about Life Cosmetic Trademark with Mrs. Achini; informed status to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5da076",
@@ -4221,7 +4449,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Attempted to contact Intellectual Property local agent at Union Place regarding trademark follow-up"
+      "notes": "Attempted to contact Intellectual Property local agent at Union Place regarding trademark follow-up",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_315e19",
@@ -4238,7 +4467,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Called ROC to check status of Company Beneficial Ownership filings and contacted Intellectual Property agent at Union Place (rain prevented field visit)"
+      "notes": "Called ROC to check status of Company Beneficial Ownership filings and contacted Intellectual Property agent at Union Place (rain prevented field visit)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e6f480",
@@ -4255,7 +4485,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Bilal's residence in Bambalapitiya and handed over cash (SH)"
+      "notes": "Went to Bilal's residence in Bambalapitiya and handed over cash (SH)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f6e225",
@@ -4272,7 +4503,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NDB Bank Maharagama and deposited cash to NB Account (HM)"
+      "notes": "Went to NDB Bank Maharagama and deposited cash to NB Account (HM)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d834ef",
@@ -4289,7 +4521,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB Bank & Comm Bank, N/cashed 4 cheques, deposited to Comm Bank company CR card, and handed over Mr. Shameel's cash to Hemanthi"
+      "notes": "Went to NTB Bank & Comm Bank, N/cashed 4 cheques, deposited to Comm Bank company CR card, and handed over Mr. Shameel's cash to Hemanthi",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_42a13a",
@@ -4306,7 +4539,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Ms. Chrishanthi's office, collected IRD letters, showed to Mr. Shameel, and reposted to IRD marked Urgent"
+      "notes": "Went to Ms. Chrishanthi's office, collected IRD letters, showed to Mr. Shameel, and reposted to IRD marked Urgent",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1b8b1e",
@@ -4323,7 +4557,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC and checked Beneficial Ownership PV filings submitted on Wednesday; informed status to Mr. Shameel"
+      "notes": "Went to ROC and checked Beneficial Ownership PV filings submitted on Wednesday; informed status to Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_373abd",
@@ -4340,7 +4575,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Intellectual Property Agent at Hunupitiya Lake Drive (scheduled follow-up for Monday)"
+      "notes": "Went to Intellectual Property Agent at Hunupitiya Lake Drive (scheduled follow-up for Monday)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b274cd",
@@ -4357,7 +4593,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Queens Mobile Bambalapitiya and purchased new charging cable with 6 months warranty"
+      "notes": "Went to Queens Mobile Bambalapitiya and purchased new charging cable with 6 months warranty",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_db4ccb",
@@ -4374,7 +4611,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Ink Shop Borella and refilled 63 Black ink cartridge for Mr. Shameel's printer"
+      "notes": "Went to Ink Shop Borella and refilled 63 Black ink cartridge for Mr. Shameel's printer",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9734ce",
@@ -4391,7 +4629,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NDB Bank & Dialog to make payment for Mr. Hameez"
+      "notes": "Went to NDB Bank & Dialog to make payment for Mr. Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_89abb6",
@@ -4408,7 +4647,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC to check Beneficial Ownership status; met subject clerk and registered 8 PVs to upload to dashboard"
+      "notes": "Went to ROC to check Beneficial Ownership status; met subject clerk and registered 8 PVs to upload to dashboard",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_aab2a9",
@@ -4425,7 +4665,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to UTPS Lanka (Hunupitiya Lake Drive, Intellectual Property Agent), met Admin Officer Devmini regarding Life Cosmetic Trademark Pending, and informed Mr. Shameel"
+      "notes": "Went to UTPS Lanka (Hunupitiya Lake Drive, Intellectual Property Agent), met Admin Officer Devmini regarding Life Cosmetic Trademark Pending, and informed Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b574c9",
@@ -4442,7 +4683,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Cargills Food City and purchased office supplies"
+      "notes": "Went to Cargills Food City and purchased office supplies",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_ee9d88",
@@ -4459,7 +4701,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed a cheque & deposited to DFCC Bank SH CR card"
+      "notes": "Went to NTB bank N/cashed a cheque & deposited to DFCC Bank SH CR card",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0d2e09",
@@ -4476,7 +4719,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Labour Dept to check ALP Consulting status with Subject Clerk Tharushi (awaiting Labour Officer Mr. Jayasekara's approval on Colombo 15 location)"
+      "notes": "Went to Labour Dept to check ALP Consulting status with Subject Clerk Tharushi (awaiting Labour Officer Mr. Jayasekara's approval on Colombo 15 location)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_99a170",
@@ -4493,7 +4737,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Sea Beach Street Colombo 11 and attended to Mr. Shameel's bracelet repair / needful"
+      "notes": "Went to Sea Beach Street Colombo 11 and attended to Mr. Shameel's bracelet repair / needful",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f6d515",
@@ -4510,7 +4755,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank deposited bulk cash to Spillburg Holdings Account (Wanli / Qunli / Manhan)"
+      "notes": "Went to NTB bank deposited bulk cash to Spillburg Holdings Account (Wanli / Qunli / Manhan)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_fd20da",
@@ -4527,7 +4773,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC and checked Beneficial Ownership status for 10 PV numbers (5 Approved, 3 in 2nd level, 2 resubmitted); informed Mr. Shameel"
+      "notes": "Went to ROC and checked Beneficial Ownership status for 10 PV numbers (5 Approved, 3 in 2nd level, 2 resubmitted); informed Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_37120b",
@@ -4544,7 +4791,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB Kotahena & Comm Bank Keyzer Street and submitted bank statement request letters for Wanli Lanka, Qunli, Manhai Chen, and Uni Sri Lanka"
+      "notes": "Went to NTB Kotahena & Comm Bank Keyzer Street and submitted bank statement request letters for Wanli Lanka, Qunli, Manhai Chen, and Uni Sri Lanka",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_918367",
@@ -4561,7 +4809,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Pronto Lanka courier service and couriered SLTDA Guest House Licence certificate for Baldock / Nook"
+      "notes": "Went to Pronto Lanka courier service and couriered SLTDA Guest House Licence certificate for Baldock / Nook",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_01e45d",
@@ -4578,7 +4827,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Shehan's office at Rajagiriya and handed over 3 sets of Audit Reports (Zhonghui Lanka, Hualan Inspection & Holistic Therapeutic)"
+      "notes": "Went to Shehan's office at Rajagiriya and handed over 3 sets of Audit Reports (Zhonghui Lanka, Hualan Inspection & Holistic Therapeutic)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_beb548",
@@ -4595,7 +4845,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed Spillburg Holdings petty cash cheque and handed over to Hemanthi"
+      "notes": "Went to NTB bank N/cashed Spillburg Holdings petty cash cheque and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_6c0b40",
@@ -4612,7 +4863,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street, paid activation charges (Rs. 1,000 Wanli Lanka, Rs. 500 Manhai Chen, Rs. 500 Qunli), collected 3 bank statements, and handed over to Hemanthi"
+      "notes": "Went to Comm Bank Keyzer Street, paid activation charges (Rs. 1,000 Wanli Lanka, Rs. 500 Manhai Chen, Rs. 500 Qunli), collected 3 bank statements, and handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_6e1a53",
@@ -4629,7 +4881,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Called Labour Dept Officer Mr. Jayasekara regarding ALP Consulting EPF registration (matter being submitted to Labour Commissioner; follow up on 29/10/2026)"
+      "notes": "Called Labour Dept Officer Mr. Jayasekara regarding ALP Consulting EPF registration (matter being submitted to Labour Commissioner; follow up on 29/10/2026)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_92e0e6",
@@ -4646,7 +4899,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB and made cash deposit to Mr. Hameez's Account"
+      "notes": "Went to HNB and made cash deposit to Mr. Hameez's Account",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_a14a92",
@@ -4663,7 +4917,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Ink Shop Borella and refilled 63 Colour ink cartridge for Mr. Shameel's printer"
+      "notes": "Went to Ink Shop Borella and refilled 63 Colour ink cartridge for Mr. Shameel's printer",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_16b844",
@@ -4680,7 +4935,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Rahul's office (Colombo 13) and collected pending documents to be submitted to EPF Narahenpita"
+      "notes": "Went to Rahul's office (Colombo 13) and collected pending documents to be submitted to EPF Narahenpita",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9e1684",
@@ -4697,7 +4953,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Central Road and bought bird food (SH)"
+      "notes": "Went to Central Road and bought bird food (SH)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7decb6",
@@ -4714,7 +4971,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed a cheque, made cash payment to Evoron, and deposited cash to Ashraf Account"
+      "notes": "Went to NTB bank N/cashed a cheque, made cash payment to Evoron, and deposited cash to Ashraf Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e5c3f1",
@@ -4731,7 +4989,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB bank & NDB bank and made cash deposits to credit cards"
+      "notes": "Went to NTB bank & NDB bank and made cash deposits to credit cards",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d795bf",
@@ -4748,7 +5007,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Shehan's office at Rajagiriya, collected 3 signed Audit Reports (Hualan Inspection, Zhonghui Lanka & Holistic Therapeutic), and handed over to Hemanthi"
+      "notes": "Went to Shehan's office at Rajagiriya, collected 3 signed Audit Reports (Hualan Inspection, Zhonghui Lanka & Holistic Therapeutic), and handed over to Hemanthi",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9dfc6a",
@@ -4765,7 +5025,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Met Hotel Admin Secretary Mrs. Nilanthi regarding fixing office water sink (requested email letter to Director Finance Mr. Ruvindra); informed Mr. Shameel & Hemanthi"
+      "notes": "Met Hotel Admin Secretary Mrs. Nilanthi regarding fixing office water sink (requested email letter to Director Finance Mr. Ruvindra); informed Mr. Shameel & Hemanthi",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_08897a",
@@ -4782,7 +5043,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC to follow up on Beneficial Ownership Level 1, 2 & 3 approvals (waited till 3 PM for Assistant Registrar Mrs. Harshanee)"
+      "notes": "Went to ROC to follow up on Beneficial Ownership Level 1, 2 & 3 approvals (waited till 3 PM for Assistant Registrar Mrs. Harshanee)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f7dd4e",
@@ -4799,7 +5061,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Obtained ROC Paper Advertisements (Sinhala, English & Tamil) for Amit Marine Services and Royalty MSB Star and sent via WhatsApp to Bilal for printing"
+      "notes": "Obtained ROC Paper Advertisements (Sinhala, English & Tamil) for Amit Marine Services and Royalty MSB Star and sent via WhatsApp to Bilal for printing",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_36224b",
@@ -4816,7 +5079,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Labour Dept Narahenpita, handed over Mr. Rahul Kashyap's EPF claim file, collected reference letter, and sent image via WhatsApp to Mr. Rahul & Mr. Shameel"
+      "notes": "Went to Labour Dept Narahenpita, handed over Mr. Rahul Kashyap's EPF claim file, collected reference letter, and sent image via WhatsApp to Mr. Rahul & Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_83de0b",
@@ -4833,7 +5097,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank and deposited cash to Spillburg Vacation Account (Godagedara / Mahathantrige)"
+      "notes": "Went to Comm Bank and deposited cash to Spillburg Vacation Account (Godagedara / Mahathantrige)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b42140",
@@ -4850,7 +5115,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chamber of Commerce, paid SLITBC Event Registration Fee by cheque, and inquired about Rs. 10,000 Bangladesh Business Council subscription refund (to contact Mr. Dewmin)"
+      "notes": "Went to Chamber of Commerce, paid SLITBC Event Registration Fee by cheque, and inquired about Rs. 10,000 Bangladesh Business Council subscription refund (to contact Mr. Dewmin)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0bf881",
@@ -4867,7 +5133,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Ink Shop Borella and refilled 682 Black ink cartridge for Bilal's printer"
+      "notes": "Went to Ink Shop Borella and refilled 682 Black ink cartridge for Bilal's printer",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_091815",
@@ -4884,7 +5151,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC and got approvals for 5 companies from Level 2 to Level 3 (5 more companies forwarded to Level 3 awaiting final approval from Assistant Registrar Mrs. Harshanee)"
+      "notes": "Went to ROC and got approvals for 5 companies from Level 2 to Level 3 (5 more companies forwarded to Level 3 awaiting final approval from Assistant Registrar Mrs. Harshanee)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_19c09b",
@@ -4901,7 +5169,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Resolved ROC BO 2 system error for customer Coconut Hut at ROC"
+      "notes": "Resolved ROC BO 2 system error for customer Coconut Hut at ROC",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_be75f0",
@@ -4918,7 +5187,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street, met Assistant Manager, and got ALP fund transfer approved"
+      "notes": "Went to Comm Bank Keyzer Street, met Assistant Manager, and got ALP fund transfer approved",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e1818c",
@@ -4935,7 +5205,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to People's Park Pettah and completed Mr. Shameel's needful"
+      "notes": "Went to People's Park Pettah and completed Mr. Shameel's needful",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7f9070",
@@ -4952,7 +5223,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "10 companies at Level 3 (5 approved from Level 2 on Monday + 5 on 28/10/2026) awaiting final approval from Assistant Registrar Mrs. Harshanee."
+      "notes": "10 companies at Level 3 (5 approved from Level 2 on Monday + 5 on 28/10/2026) awaiting final approval from Assistant Registrar Mrs. Harshanee.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_205d05",
@@ -4969,7 +5241,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Contact Labour Dept EPF Division to sort out APL consulting matter,at the time Labour officer Jayasekara on leave,Labour commissioner gone for a meeting. To be follow up"
+      "notes": "Contact Labour Dept EPF Division to sort out APL consulting matter,at the time Labour officer Jayasekara on leave,Labour commissioner gone for a meeting. To be follow up",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_88ef74",
@@ -4986,7 +5259,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Inquired at Ceylon Chamber of Commerce on 06/10/2026 and 27/10/2026; need to contact Mr. Dewmin who handles the Bangladesh Business Council."
+      "notes": "Inquired at Ceylon Chamber of Commerce on 06/10/2026 and 27/10/2026; need to contact Mr. Dewmin who handles the Bangladesh Business Council.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9f3ed9",
@@ -5003,7 +5277,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Field visit reported at 11:25 AM on 29/10/2026: 'Going to Comm bank Keyzer street'."
+      "notes": "Field visit reported at 11:25 AM on 29/10/2026: 'Going to Comm bank Keyzer street'.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_eab628",
@@ -5020,7 +5295,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Intergrate tasks for company staff in trackers, for bilal, ravi, hemanthi and insaaf"
+      "notes": "Intergrate tasks for company staff in trackers, for bilal, ravi, hemanthi and insaaf",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_e5a393",
@@ -5037,7 +5313,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Acc (Sivarajan)"
+      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Acc (Sivarajan)",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_cff109",
@@ -5054,7 +5331,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Contact Piumi Collect account statement for Spillburg Holdings handed over to Mr.Shameel"
+      "notes": "Contact Piumi Collect account statement for Spillburg Holdings handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_af0fa1",
@@ -5071,7 +5349,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Call Labour Dept EPF Division to get the status of APL consulting, at the time Labour officer  Mr.        Jayasekara had not come To be follow up on Monday"
+      "notes": "Call Labour Dept EPF Division to get the status of APL consulting, at the time Labour officer  Mr.        Jayasekara had not come To be follow up on Monday",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_146ead",
@@ -5088,7 +5367,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Trigital World collected 100 visiting for Manisha Kannangara (Destination Consultancy handed over to Mr.Shameel"
+      "notes": "Went to Trigital World collected 100 visiting for Manisha Kannangara (Destination Consultancy handed over to Mr.Shameel",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_b28227",
@@ -5105,7 +5385,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Handed over the Hand wash can to Mr.Hameez Residence at Dehiwala"
+      "notes": "Handed over the Hand wash can to Mr.Hameez Residence at Dehiwala",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_d7addb",
@@ -5122,7 +5403,8 @@
       "status": "On Hold",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Contact CSM Business Solutions via email to request complete course materials, the official session recording, and the final certificate for Mr. Shaameel. Additionally, request their upcoming programmes."
+      "notes": "Contact CSM Business Solutions via email to request complete course materials, the official session recording, and the final certificate for Mr. Shaameel. Additionally, request their upcoming programmes.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a9d3a2",
@@ -5139,7 +5421,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to chamber of commerce handed new application USA Business council/Canada Business council with 3 cheques with Senara.At the time Dinithi was not there Copies acknowledged"
+      "notes": "Went to chamber of commerce handed new application USA Business council/Canada Business council with 3 cheques with Senara.At the time Dinithi was not there Copies acknowledged",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0866bc",
@@ -5156,7 +5439,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Cargills Food City purchased ossie needs"
+      "notes": "Went to Cargills Food City purchased ossie needs",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_cb6fa9",
@@ -5173,7 +5457,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank Kotahena handed over the Salary letter Apadmi & acknowledged"
+      "notes": "Went to NTB bank Kotahena handed over the Salary letter Apadmi & acknowledged",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_fc9102",
@@ -5190,7 +5475,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Auto-detected follow-up from work log: Call Labour Dept EPF Division to get the status of APL consulting, at the time Labour officer  Mr.        Jayasekara had not come To be follow up on Monday"
+      "notes": "Auto-detected follow-up from work log: Call Labour Dept EPF Division to get the status of APL consulting, at the time Labour officer  Mr.        Jayasekara had not come To be follow up on Monday",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_8f5073",
@@ -5207,7 +5493,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Collected Paper Advertisements from ROC Amit Marine/ Royalty MSB Star, after highlighting PV s & all put into relevant box files"
+      "notes": "Collected Paper Advertisements from ROC Amit Marine/ Royalty MSB Star, after highlighting PV s & all put into relevant box files",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_54a79a",
@@ -5224,7 +5511,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Safco Holdings cheque book put into the new file & kept customer file cupboard box no 10"
+      "notes": "Safco Holdings cheque book put into the new file & kept customer file cupboard box no 10",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6d6bcb",
@@ -5232,7 +5520,7 @@
       "userId": "usr_staff_hemanthi",
       "ownerUsername": "staff_hemanthi",
       "title": "ALP financial will do",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Miss Hemanthi",
       "workstream": "Banking & Treasury",
       "type": "Banking & Fund Transfer",
@@ -5241,7 +5529,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "ALP financial  will do"
+      "notes": "ALP financial  will do",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_2848a2",
@@ -5249,7 +5538,7 @@
       "userId": "usr_staff_hemanthi",
       "ownerUsername": "staff_hemanthi",
       "title": "Banking update and filling works will do",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Miss Hemanthi",
       "workstream": "Banking & Treasury",
       "type": "Banking & Fund Transfer",
@@ -5258,7 +5547,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Banking update and filling works will do"
+      "notes": "Banking update and filling works will do",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5d765a",
@@ -5275,7 +5565,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "Rs. 16,600.00",
-      "notes": "Purchase Laptop Batteries and Keyboard for Toshiba and Samsung Laptops"
+      "notes": "Purchase Laptop Batteries and Keyboard for Toshiba and Samsung Laptops",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_bcc7d8",
@@ -5292,7 +5583,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to IRD BOC to make a Apiit payments for Apadmi unable to make payment due to system downing in IRD temporarily stop accepting payments by BOC related IRD"
+      "notes": "Went to IRD BOC to make a Apiit payments for Apadmi unable to make payment due to system downing in IRD temporarily stop accepting payments by BOC related IRD",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9f3154",
@@ -5309,7 +5601,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to EPF/ETF made a payment by cheques for Apadmi SL (Pvt) Ltd staff members contribution for said funds"
+      "notes": "Went to EPF/ETF made a payment by cheques for Apadmi SL (Pvt) Ltd staff members contribution for said funds",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_549411",
@@ -5326,7 +5619,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Going to chamber of commerce"
+      "notes": "Going to chamber of commerce",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5b847c",
@@ -5343,7 +5637,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Labour Dept to sort out ALP Consulting Matter. Labour officer Mr.Jayasekara/Mrs Dammi Assistance Commissioner of Labour Dept EPF said to do the needful Informed to Mr.Shameel"
+      "notes": "Went to Labour Dept to sort out ALP Consulting Matter. Labour officer Mr.Jayasekara/Mrs Dammi Assistance Commissioner of Labour Dept EPF said to do the needful Informed to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_763bd2",
@@ -5360,7 +5655,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Prepare Staff Appraisal File based on staff performance"
+      "notes": "Prepare Staff Appraisal File based on staff performance",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_fc9892",
@@ -5377,7 +5673,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC contact the officer IT division discussed about share dividends informed to Mr.Shameel"
+      "notes": "Went to ROC contact the officer IT division discussed about share dividends informed to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_47c67a",
@@ -5394,7 +5691,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC Assistant Registrar Mrs Harshanee gone for a meeting unable to get the approvals for BO level 3 Form 6 Coconut Hut still in our side untill submitting form 6 again"
+      "notes": "Went to ROC Assistant Registrar Mrs Harshanee gone for a meeting unable to get the approvals for BO level 3 Form 6 Coconut Hut still in our side untill submitting form 6 again",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_4a3fe9",
@@ -5411,7 +5709,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Acc (Shah Shan /CDK Lanka)"
+      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Acc (Shah Shan /CDK Lanka)",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_ac9cef",
@@ -5428,7 +5727,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Book Shop purchased colour A4 sheets for Accounts Dept"
+      "notes": "Went to Book Shop purchased colour A4 sheets for Accounts Dept",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_92326e",
@@ -5445,7 +5745,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went NTB bank N/cashed a cheque make a Apiit payments for Apadmi"
+      "notes": "Went NTB bank N/cashed a cheque make a Apiit payments for Apadmi",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5de853",
@@ -5462,7 +5763,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "N/cashed Apiit money blk, handed over to Mr.Shameel"
+      "notes": "N/cashed Apiit money blk, handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_590646",
@@ -5479,7 +5781,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Hotel Admin dpt Met Mrs Nilanthi/Finance Manager Ramgi, reminded to them to do fixing the sink"
+      "notes": "Went to Hotel Admin dpt Met Mrs Nilanthi/Finance Manager Ramgi, reminded to them to do fixing the sink",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_fb261a",
@@ -5496,7 +5799,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Hotel Lobby collect some letters & handed over to Mr.Shameel"
+      "notes": "Went to Hotel Lobby collect some letters & handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_acd381",
@@ -5513,7 +5817,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Shehans office Rajagiriya handed over his previous payment 50,000/ by cheque & Handed over 6 financial reports to get it sign. At the same time got the signatures for all & handed over to Hemanthi"
+      "notes": "Went to Shehans office Rajagiriya handed over his previous payment 50,000/ by cheque & Handed over 6 financial reports to get it sign. At the same time got the signatures for all & handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_c3dd8d",
@@ -5530,7 +5835,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to People's Optics Prince Street/ People's Park for Mr.Shameel's needful"
+      "notes": "Went to People's Optics Prince Street/ People's Park for Mr.Shameel's needful",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_1a63db",
@@ -5547,7 +5853,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Execute deliverables for Spillburg Vacation Strategic Business Plan as instructed by Mr. Shameel, coordinate with relevant team members"
+      "notes": "Execute deliverables for Spillburg Vacation Strategic Business Plan as instructed by Mr. Shameel, coordinate with relevant team members",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9318ab",
@@ -5564,7 +5871,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Post Accounts Executive Vacancy in LinkedIn"
+      "notes": "Post Accounts Executive Vacancy in LinkedIn",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d0ef29",
@@ -5581,7 +5889,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a sheet on Business Chambers and Investors to visit by delegation who will setup on port city. Saudi, Qatar, Kuwait, Oman, Bahrain"
+      "notes": "Create a sheet on Business Chambers and Investors to visit by delegation who will setup on port city. Saudi, Qatar, Kuwait, Oman, Bahrain",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_aeef72",
@@ -5598,7 +5907,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Zaf lanka did Spiral Binding for Mr.Shameel's document (Chartered Corporate Secretary) Handed over to Mr.Shameel"
+      "notes": "Went to Zaf lanka did Spiral Binding for Mr.Shameel's document (Chartered Corporate Secretary) Handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_53582e",
@@ -5615,7 +5925,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Reloaded 4 mobile nos which I collected from Mr.Shameel 1000/ each"
+      "notes": "Reloaded 4 mobile nos which I collected from Mr.Shameel 1000/ each",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_5f3138",
@@ -5632,7 +5943,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to IRD BOC made a payment by cash for Apiit tax Apadmi (SL) Pvt Ltd 10 staff members,Slips handed over to Bilal to scan & email to Mr.Shameel"
+      "notes": "Went to IRD BOC made a payment by cash for Apiit tax Apadmi (SL) Pvt Ltd 10 staff members,Slips handed over to Bilal to scan & email to Mr.Shameel",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_d9ec6f",
@@ -5649,7 +5961,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to HNB made a cash deposit to Mr.Hameez account (Visa payment"
+      "notes": "Went to HNB made a cash deposit to Mr.Hameez account (Visa payment",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_9784d7",
@@ -5666,7 +5979,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to DFCC Bank deposited cash to Mr.Shameel's CR card"
+      "notes": "Went to DFCC Bank deposited cash to Mr.Shameel's CR card",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_618cd9",
@@ -5683,7 +5997,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chartered Corporate Secretary Co.3 handed over Mr.Shameel's document to Reception Informed to. Mr.Shameel"
+      "notes": "Went to Chartered Corporate Secretary Co.3 handed over Mr.Shameel's document to Reception Informed to. Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_4f20c5",
@@ -5700,7 +6015,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maliban Street purchased 1 box of A4 for Spillburg Vacation Mr. Hameez reqarment"
+      "notes": "Went to Maliban Street purchased 1 box of A4 for Spillburg Vacation Mr. Hameez reqarment",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_7558ac",
@@ -5717,7 +6033,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Design SL-Nordic Socials Banner with QR, verify public responsiveness, and report completion status to management."
+      "notes": "Design SL-Nordic Socials Banner with QR, verify public responsiveness, and report completion status to management.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_612155",
@@ -5734,7 +6051,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Prepare and complete WhatsApp SLFBC Flyers to Members, Tag Sponsors on LinkedIn FB (Digital Marketing)\nNotes - WhatsApp the flyer to all the members companies on the excel sheet today"
+      "notes": "Prepare and complete WhatsApp SLFBC Flyers to Members, Tag Sponsors on LinkedIn FB (Digital Marketing)\nNotes - WhatsApp the flyer to all the members companies on the excel sheet today",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6806fa",
@@ -5742,7 +6060,7 @@
       "userId": "usr_staff_hemanthi",
       "ownerUsername": "staff_hemanthi",
       "title": "Prepare Monthly Sales Report – Spillburg Vacation (SV)",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Miss Hemanthi",
       "workstream": "Accounting & Audit",
       "type": "Accounting & Tax Compliance",
@@ -5751,7 +6069,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Monthly. Sales prepare SV"
+      "notes": "Monthly. Sales prepare SV",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_192479",
@@ -5759,7 +6078,7 @@
       "userId": "usr_staff_hemanthi",
       "ownerUsername": "staff_hemanthi",
       "title": "Update Banking Transactions – Both Companies (Spillburg Holdings & Vacation)",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Miss Hemanthi",
       "workstream": "Banking & Treasury",
       "type": "Banking & Fund Transfer",
@@ -5768,7 +6087,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Bank update both company"
+      "notes": "Bank update both company",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_59791f",
@@ -5776,7 +6096,7 @@
       "userId": "usr_staff_hemanthi",
       "ownerUsername": "staff_hemanthi",
       "title": "Complete Financial Accounts (FA) – Diziko",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Miss Hemanthi",
       "workstream": "Accounting & Audit",
       "type": "Accounting & Tax Compliance",
@@ -5785,7 +6105,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Diziko FA will finish"
+      "notes": "Diziko FA will finish",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_eb75c6",
@@ -5793,7 +6114,7 @@
       "userId": "usr_staff_hemanthi",
       "ownerUsername": "staff_hemanthi",
       "title": "Complete Financial Accounts (FA) – Life Cosmetics Lanka",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Miss Hemanthi",
       "workstream": "Accounting & Audit",
       "type": "Accounting & Tax Compliance",
@@ -5802,7 +6123,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Life cosmetics F A will finish"
+      "notes": "Life cosmetics F A will finish",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_dee737",
@@ -5810,7 +6132,7 @@
       "userId": "usr_staff_hemanthi",
       "ownerUsername": "staff_hemanthi",
       "title": "Prepare & Process Monthly Staff Salaries",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Miss Hemanthi",
       "workstream": "Payroll & Statutory",
       "type": "EPF / ETF / Payroll",
@@ -5819,7 +6141,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Salaries will do"
+      "notes": "Salaries will do",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3d69e9",
@@ -5836,7 +6159,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Diagnose and resolve the blue screen errors on Mr. Hameez's laptop. Need to install windows and add file backups."
+      "notes": "Diagnose and resolve the blue screen errors on Mr. Hameez's laptop. Need to install windows and add file backups.",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_3f0c1b",
@@ -5853,7 +6177,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank with Insaff N/cashed a cheque blk deposited as below"
+      "notes": "Went to Comm Bank with Insaff N/cashed a cheque blk deposited as below",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_2ecf0e",
@@ -5870,7 +6195,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank deposited cash to SH Acc"
+      "notes": "Went to NTB bank deposited cash to SH Acc",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_8e5bd7",
@@ -5887,7 +6213,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Deposited cash to BOC HM Acc"
+      "notes": "Deposited cash to BOC HM Acc",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3df64a",
@@ -5904,7 +6231,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NDB deposited cash to HM Acc"
+      "notes": "Went to NDB deposited cash to HM Acc",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_100cd4",
@@ -5921,7 +6249,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to DFCC Bank deposit cash to SH CR card"
+      "notes": "Went to DFCC Bank deposit cash to SH CR card",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c122b9",
@@ -5938,7 +6267,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Balance money blk handed over to Mr.Shameel"
+      "notes": "Balance money blk handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_34622f",
@@ -5955,7 +6285,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank Kotahena & Comm Bank Keyzer Street handed over the Salary letters & acknowledged the copy"
+      "notes": "Went to NTB bank Kotahena & Comm Bank Keyzer Street handed over the Salary letters & acknowledged the copy",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a839cf",
@@ -5963,7 +6294,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Comm Bank Keyzer Street handed over the Board Resolution to one of the officer",
-      "requestedBy": "Mohamed Shaameel Mohideen",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Banking & Treasury",
       "type": "Banking & Fund Transfer",
@@ -5972,7 +6303,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street handed over the Board Resolution to one of the officer"
+      "notes": "Went to Comm Bank Keyzer Street handed over the Board Resolution to one of the officer",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c1f5d7",
@@ -5980,7 +6312,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Chartered Secretary's office at Bambalapitiya handed over the payment receipt to Mr.Wasantha",
-      "requestedBy": "Mohamed Shaameel Mohideen",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Office Operations",
       "type": "Field / Office Operations",
@@ -5989,7 +6321,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chartered Secretary's office at Bambalapitiya handed over the payment receipt to Mr.Wasantha"
+      "notes": "Went to Chartered Secretary's office at Bambalapitiya handed over the payment receipt to Mr.Wasantha",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_32b17b",
@@ -5997,7 +6330,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Mrs.Nazreen's Sisters place at Polhengoda, handed over the Audit report",
-      "requestedBy": "Mohamed Shaameel Mohideen",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Accounting & Audit",
       "type": "Accounting & Tax Compliance",
@@ -6006,7 +6339,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Mrs.Nazreen's Sisters place at Polhengoda,handed over the Audit report"
+      "notes": "Went to Mrs.Nazreen's Sisters place at Polhengoda,handed over the Audit report",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9b2784",
@@ -6023,7 +6357,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC met Ayesha she hasn't submitted the forms which was sent by SH she said forward the form to person who handling the subject on 10/11/2026 In the meantime, I met subject clerk Sanka, who handling BO. he said come on 11/11/2026 due to not checking rest of Public days"
+      "notes": "Went to ROC met Ayesha she hasn't submitted the forms which was sent by SH she said forward the form to person who handling the subject on 10/11/2026 In the meantime, I met subject clerk Sanka, who handling BO. he said come on 11/11/2026 due to not checking rest of Public days",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_44e47f",
@@ -6040,7 +6375,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Citi Traffic Colombo met Morawak status informed to Mr.Shameel/Emad"
+      "notes": "Went to Citi Traffic Colombo met Morawak status informed to Mr.Shameel/Emad",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_165cdd",
@@ -6057,7 +6393,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank with Bilal N/cashed 2 cheques blk I Global/Makancy Constructions handed over to Mr.Shameel"
+      "notes": "Went to NTB bank with Bilal N/cashed 2 cheques blk I Global/Makancy Constructions handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e041f2",
@@ -6074,7 +6411,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maradana collected the driving licence from Morawaka,handed over to Mr.Shameel"
+      "notes": "Went to Maradana collected the driving licence from Morawaka,handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_bc45dd",
@@ -6091,7 +6429,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Dehiwala Municipality did Mr.Hameez needful"
+      "notes": "Went to Dehiwala Municipality did Mr.Hameez needful",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_a2a656",
@@ -6099,7 +6438,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Water Board/CEB/Dialog/SLT made a payment by cash HM",
-      "requestedBy": "Hameez",
+      "requestedBy": "Mr. Hameez",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Office Operations",
       "type": "Field / Office Operations",
@@ -6108,7 +6447,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Water Board/CEB/Dialog/SLT made a payment by cash HM At the same time collect SLT bills for the month of November Spillburg Holdings/Vacation handed over to Hemanthi"
+      "notes": "Went to Water Board/CEB/Dialog/SLT made a payment by cash HM At the same time collect SLT bills for the month of November Spillburg Holdings/Vacation handed over to Hemanthi",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_ae06d1",
@@ -6116,7 +6456,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Keels/Cargills purchase office needs",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Office Operations",
       "type": "Field / Office Operations",
@@ -6125,7 +6465,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Keels/Cargills purchase office needs"
+      "notes": "Went to Keels/Cargills purchase office needs",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_75ad04",
@@ -6142,7 +6483,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Got stationery inventory, mailed to Mr.Shameel to buy short items"
+      "notes": "Got stationery inventory, mailed to Mr.Shameel to buy short items",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_52d749",
@@ -6159,7 +6501,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Cut 2 keys for Spillburg Holdings New office (Door Keys )missing"
+      "notes": "Cut 2 keys for Spillburg Holdings New office (Door Keys )missing",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_2cbae6",
@@ -6176,7 +6519,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Design business card for Redesign Mr. Shaameel Business Card"
+      "notes": "Design business card for Redesign Mr. Shaameel Business Card",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f04e5b",
@@ -6193,7 +6537,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed 3 cheques"
+      "notes": "Went to NTB bank N/cashed 3 cheques",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_cd62e0",
@@ -6210,7 +6555,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to I R D Made a payment by cash Apit Mr.hameez and Mr.Shameel"
+      "notes": "Went to I R D Made a payment by cash Apit Mr.hameez and Mr.Shameel",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_7ea79e",
@@ -6227,7 +6573,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Made a payment by cash WHT to People's bank by Bilal"
+      "notes": "Made a payment by cash WHT to People's bank by Bilal",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_7e0966",
@@ -6244,7 +6591,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ETF made a payment by cheques for the month of October Spillburg Holdings & Vacation"
+      "notes": "Went to ETF made a payment by cheques for the month of October Spillburg Holdings & Vacation",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e0f002",
@@ -6261,7 +6609,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to EPF made payment by cheques for the month of October Spillburg Holdings/Vacation"
+      "notes": "Went to EPF made payment by cheques for the month of October Spillburg Holdings/Vacation",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_87ad78",
@@ -6278,7 +6627,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to SLT made a payment by cheques for the month of October Spillburg Holdings/Vacation"
+      "notes": "Went to SLT made a payment by cheques for the month of October Spillburg Holdings/Vacation",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_aa32f8",
@@ -6295,7 +6645,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Cargills Food City bought drinking water 500ml & 5lit 1 to offer use"
+      "notes": "Went to Cargills Food City bought drinking water 500ml & 5lit 1 to offer use",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a0bfde",
@@ -6303,7 +6654,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Cleaned the office furniture & inside the office",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Office Operations",
       "type": "Field / Office Operations",
@@ -6312,7 +6663,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Cleaned the office furniture & inside the office"
+      "notes": "Cleaned the office furniture & inside the office",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0e8cab",
@@ -6329,7 +6681,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Key cutter, cut 2 keys for office doors SH"
+      "notes": "Went to Key cutter, cut 2 keys for office doors SH",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_64690d",
@@ -6337,7 +6690,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Prepared the list of the customers, pending BO's to be submitted to ROC on Monday",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Corporate Secretarial & ROC",
       "type": "ROC / Statutory Filing",
@@ -6346,7 +6699,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Prepared the list of the customers, pending BO's to be submitted to ROC on Monday"
+      "notes": "Prepared the list of the customers, pending BO's to be submitted to ROC on Monday",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_dafef0",
@@ -6363,7 +6717,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "USD 19.49",
-      "notes": "Renew the Spillburg Logistics domain through the registrar."
+      "notes": "Renew the Spillburg Logistics domain through the registrar.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e60fce",
@@ -6380,7 +6735,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "USD 19.49",
-      "notes": "Renew the Weamirdeens domain through the registrar."
+      "notes": "Renew the Weamirdeens domain through the registrar.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a80845",
@@ -6397,7 +6753,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC with Bilal. Submitted PV s 13 to Cc level, among 12 of PV s could have get approvals from Assistant Registrar Mrs. Harshanee. PVs 5 of Recomende for the approvals, were re submitted, due to do some amendments, advice to me by the subject clerk.To be follow up"
+      "notes": "Went to ROC with Bilal. Submitted PV s 13 to Cc level, among 12 of PV s could have get approvals from Assistant Registrar Mrs. Harshanee. PVs 5 of Recomende for the approvals, were re submitted, due to do some amendments, advice to me by the subject clerk.To be follow up",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c30d49",
@@ -6414,7 +6771,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Auto-detected follow-up from work log: Went to ROC with Bilal. Submitted PV s 13 to Cc level, among 12 of PV s could have get approvals from Assistant Registrar Mrs. Harshanee. PVs 5 of Recomende for the approvals, were re submitted, due to do some amendments, advice to me by the subject clerk.To be follow up"
+      "notes": "Auto-detected follow-up from work log: Went to ROC with Bilal. Submitted PV s 13 to Cc level, among 12 of PV s could have get approvals from Assistant Registrar Mrs. Harshanee. PVs 5 of Recomende for the approvals, were re submitted, due to do some amendments, advice to me by the subject clerk.To be follow up",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_0f1ea4",
@@ -6431,7 +6789,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Ms.Chrishanthi's office collect some mails,handed over to Mr.Shameel"
+      "notes": "Went to Ms.Chrishanthi's office collect some mails,handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_edf549",
@@ -6448,7 +6807,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Shehans office handed over 3 reports of Year Assessment 2026 to get the signatures. After signing handed over to Hemanthi his previous payment 90,000/ handed over to Shehan"
+      "notes": "Went to Shehans office handed over 3 reports of Year Assessment 2026 to get the signatures. After signing handed over to Hemanthi his previous payment 90,000/ handed over to Shehan",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_e8ba57",
@@ -6465,7 +6825,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a sheet tracking all changes made to customer files, changes in director, address, etc"
+      "notes": "Create a sheet tracking all changes made to customer files, changes in director, address, etc",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_04397b",
@@ -6482,7 +6843,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank Kotahena to get, bank statement for Uni Sri Lanka Corporation. bank officer said account had been closed,after the year 2020, no any transaction has not been done by the customer.Therefor account had closed. due that not issuing the statement.Inform to Hemanthi"
+      "notes": "Went to NTB bank Kotahena to get, bank statement for Uni Sri Lanka Corporation. bank officer said account had been closed,after the year 2020, no any transaction has not been done by the customer.Therefor account had closed. due that not issuing the statement.Inform to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_9c6346",
@@ -6499,7 +6861,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street to get the bank statements for as below \nSpillburg Vacation\nShaameel Mohideen CR card"
+      "notes": "Went to Comm Bank Keyzer Street to get the bank statements for as below \nSpillburg Vacation\nShaameel Mohideen CR card",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_f1d851",
@@ -6516,7 +6879,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB Kotahena 2nd time get the bank statement for Spillburg Holdings account for the month of August. I was waiting there one & half hours, due to lack of professional staff to cater. Informed to the Manager of NTB & Hemanthi too."
+      "notes": "Went to NTB Kotahena 2nd time get the bank statement for Spillburg Holdings account for the month of August. I was waiting there one & half hours, due to lack of professional staff to cater. Informed to the Manager of NTB & Hemanthi too.",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_7132f8",
@@ -6533,7 +6897,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Interlectual property to check the status of client \"Glorious Investments\" Reference No. LK/T/1/ 283795, status, informed to Mr.Shameel by the mail"
+      "notes": "Went to Interlectual property to check the status of client \"Glorious Investments\" Reference No. LK/T/1/ 283795, status, informed to Mr.Shameel by the mail",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_462076",
@@ -6550,7 +6915,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Hutch Bambalapitiya made a bill payment by the cheque for the month of October"
+      "notes": "Went to Hutch Bambalapitiya made a bill payment by the cheque for the month of October",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_3a27a3",
@@ -6601,7 +6967,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC with Bilal Given the re submitted BO 7, after amending could have approved 3 of to Cc level, & refer to Cc record book to get approvals from Assistant Registrar. Among Gaia Ella was re submitted due to not submitting owner's Residence Visa. Coconut Hut again re submitted BO 2 on 16/11/2026 due to not entering 2nd share holders name in properly. & form 6 also re submitted again, entering un authorized director on board resolution.To be amended & re submitted Among could have got approved Bo 7, Royalty MSB Investments, & Quantract Holdings"
+      "notes": "Went to ROC with Bilal Given the re submitted BO 7, after amending could have approved 3 of to Cc level, & refer to Cc record book to get approvals from Assistant Registrar. Among Gaia Ella was re submitted due to not submitting owner's Residence Visa. Coconut Hut again re submitted BO 2 on 16/11/2026 due to not entering 2nd share holders name in properly. & form 6 also re submitted again, entering un authorized director on board resolution.To be amended & re submitted Among could have got approved Bo 7, Royalty MSB Investments, & Quantract Holdings",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e37a17",
@@ -6618,7 +6985,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Trigital World to check whether to collect visiting card,it is not ready, ask me to come on 21/11/2026 around 11.30am"
+      "notes": "Went to Trigital World to check whether to collect visiting card,it is not ready, ask me to come on 21/11/2026 around 11.30am",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_4dc181",
@@ -6635,7 +7003,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Cargills Food City purchased office needs"
+      "notes": "Went to Cargills Food City purchased office needs",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_da5f17",
@@ -6652,7 +7021,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Need to design a backdrop \nCheckered board\n10 x 8"
+      "notes": "Need to design a backdrop \nCheckered board\n10 x 8",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_2227a4",
@@ -6669,7 +7039,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create a database sheet for SLAITO membership details"
+      "notes": "Create a database sheet for SLAITO membership details",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_35cf4c",
@@ -6686,7 +7057,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank deposited cash to Amex CR card Mr.Hameez"
+      "notes": "Went to NTB bank deposited cash to Amex CR card Mr.Hameez",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_9b86ed",
@@ -6703,7 +7075,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Comm Bank CR card Mr.Hameez"
+      "notes": "Went to Comm Bank deposited cash to Comm Bank CR card Mr.Hameez",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_852ed9",
@@ -6720,7 +7093,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chartered Secretary Institute collect the certificate,handed over to Mr.Shameel"
+      "notes": "Went to Chartered Secretary Institute collect the certificate,handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f03eac",
@@ -6737,7 +7111,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Prepare and complete Goodman Laboratories — NMRA & Profitability Analysis (Spillburg Sri Lanka)"
+      "notes": "Prepare and complete Goodman Laboratories — NMRA & Profitability Analysis (Spillburg Sri Lanka)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_710ea9",
@@ -6754,7 +7129,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Research and Report on Doctorate Awarding Universities from UGC and compile key findings & comparison"
+      "notes": "Research and Report on Doctorate Awarding Universities from UGC and compile key findings & comparison",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e262ec",
@@ -6771,7 +7147,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Auto-detected follow-up from work log: Went to ROC with Bilal. After amending re- submitted BO 7, were approved 3. one was re- submitted (Gaia Ella) After amending re- submitted BO 2, one was re- submitted again (The Coconut Hut) due to not entering proper details, Among Royalty MSB Investments, submitted BO 2 & Form 6 were entered on subject clerks record book. To be follow up again on Wednesday In the meantime,contact the subject clerk who doing related registration of secatary in ROC. Status informed to Mr.Shameel with the path. To be follow up on Wednesday"
+      "notes": "Auto-detected follow-up from work log: Went to ROC with Bilal. After amending re- submitted BO 7, were approved 3. one was re- submitted (Gaia Ella) After amending re- submitted BO 2, one was re- submitted again (The Coconut Hut) due to not entering proper details, Among Royalty MSB Investments, submitted BO 2 & Form 6 were entered on subject clerks record book. To be follow up again on Wednesday In the meantime,contact the subject clerk who doing related registration of secatary in ROC. Status informed to Mr.Shameel with the path. To be follow up on Wednesday",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_ff301b",
@@ -6788,7 +7165,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank. N/cashed a cheque. deposited to NTB bank Spillburg Holdings Account. with balance cash"
+      "notes": "Went to Comm Bank. N/cashed a cheque. deposited to NTB bank Spillburg Holdings Account. with balance cash",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_18c64c",
@@ -6805,7 +7183,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Cash deposited to Comm Bank Spillburg Vacation Account (Saldeen 's Profit)"
+      "notes": "Cash deposited to Comm Bank Spillburg Vacation Account (Saldeen 's Profit)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_30468b",
@@ -6822,7 +7201,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to BOC deposited cash Mr.Rodrigo's Account"
+      "notes": "Went to BOC deposited cash Mr.Rodrigo's Account",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_3c0357",
@@ -6839,7 +7219,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Cargills Food City made a payment for water bill by cash Residence SH"
+      "notes": "Went to Cargills Food City made a payment for water bill by cash Residence SH",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_05de2a",
@@ -6856,7 +7237,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Visited NDB/NTB deposited cash to CR cards to Mr.Azad Accounts"
+      "notes": "Visited NDB/NTB deposited cash to CR cards to Mr.Azad Accounts",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_9f8139",
@@ -6873,7 +7255,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "After cleaning 3 Remote controls handed over to Mr.Shameel among top up new batteries for one."
+      "notes": "After cleaning 3 Remote controls handed over to Mr.Shameel among top up new batteries for one.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_93e969",
@@ -6890,7 +7273,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create job vacancy posts for Spillburg Vacation and share them across recruitment channels, travel executive and assistant manager - business development"
+      "notes": "Create job vacancy posts for Spillburg Vacation and share them across recruitment channels, travel executive and assistant manager - business development",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9863c8",
@@ -6907,7 +7291,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Need to design a slide for display\nCheckered board\n16:9"
+      "notes": "Need to design a slide for display\nCheckered board\n16:9",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e369d7",
@@ -6924,7 +7309,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Need to design a slide for display\n16:9"
+      "notes": "Need to design a slide for display\n16:9",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_8e9b02",
@@ -6932,7 +7318,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "ROC with Bilal pending PV s of 3 got approved 2 to Cc level among Apadmi was re submitted...",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Corporate Secretarial & ROC",
       "type": "ROC / Statutory Filing",
@@ -6941,7 +7327,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC with Bilal pending PV s of 3 got approved 2 to Cc level among Apadmi was re submitted due to entering passport code instead of passport no. Among Royalty MSB Investments form 6 & Coconut Hut BO 2 & Form 6 were registered on subject clerks record book.To be follow up Went to meet subject clerk who handling Secatary Registrations she was on leave. To be follow up Went to meet Ayesha got the informations for register the society in ROC as (Portcity Business Club Socity) got the format related to be filled & submitted on, on line Handed over to Mr Shameel"
+      "notes": "Went to ROC with Bilal pending PV s of 3 got approved 2 to Cc level among Apadmi was re submitted due to entering passport code instead of passport no. Among Royalty MSB Investments form 6 & Coconut Hut BO 2 & Form 6 were registered on subject clerks record book.To be follow up Went to meet subject clerk who handling Secatary Registrations she was on leave. To be follow up Went to meet Ayesha got the informations for register the society in ROC as (Portcity Business Club Socity) got the format related to be filled & submitted on, on line Handed over to Mr Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d46497",
@@ -6949,7 +7336,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "Called to Shehans office Rajagiriya ask me to come today morning to get signing audit reports",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Accounting & Audit",
       "type": "Accounting & Tax Compliance",
@@ -6958,7 +7345,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Called to Shehans office Rajagiriya ask me to come today morning to get signing audit reports"
+      "notes": "Called to Shehans office Rajagiriya ask me to come today morning to get signing audit reports",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_23b255",
@@ -6975,7 +7363,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Create QR codes for SLFBC LinkedIn and WhatsApp membership application forms"
+      "notes": "Create QR codes for SLFBC LinkedIn and WhatsApp membership application forms",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_46ac81",
@@ -6992,7 +7381,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed 4 cheques among 2 of handed over to Hemanthi 2 of deposited to Comm Bank, Company CR card N/cashed one cheque from Comm bank & deposited to company CR card Deposited cash to Spillburg Vacation Account (Priyantha Air Ticket )"
+      "notes": "Went to NTB bank N/cashed 4 cheques among 2 of handed over to Hemanthi 2 of deposited to Comm Bank, Company CR card N/cashed one cheque from Comm bank & deposited to company CR card Deposited cash to Spillburg Vacation Account (Priyantha Air Ticket )",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_ff0c60",
@@ -7009,7 +7399,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NDB bank NMw deposited cash NB HM"
+      "notes": "Went to NDB bank NMw deposited cash NB HM",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_00be08",
@@ -7026,7 +7417,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Auto Care Darly Road bought pkt of dust cap handed over to SH"
+      "notes": "Went to Auto Care Darly Road bought pkt of dust cap handed over to SH",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_378757",
@@ -7043,7 +7435,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Shehans office at Rajagiriya got the signatures for 2 financial reports, handed over to Hemanthi"
+      "notes": "Went to Shehans office at Rajagiriya got the signatures for 2 financial reports, handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_acb472",
@@ -7060,7 +7453,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chandima's office 34th Lane Bambalapitiya handed over 2 Financial reports after signing which I got it from Hemanthi handed over to Chandima"
+      "notes": "Went to Chandima's office 34th Lane Bambalapitiya handed over 2 Financial reports after signing which I got it from Hemanthi handed over to Chandima",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_0f429f",
@@ -7077,7 +7471,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Around 6.30pm one person came from Chandima's office and handed over 2 Financial reports after signing from directors I kept it on Hemanthi's table"
+      "notes": "Around 6.30pm one person came from Chandima's office and handed over 2 Financial reports after signing from directors I kept it on Hemanthi's table",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_d9ffe4",
@@ -7094,7 +7489,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to chamber of made a payment by cheque SLFBC 45,000/ for Wine Evening participation fee/25,000/ Sponsorship for Wine Evening invoice & receipts handed over to Hemanthi"
+      "notes": "Went to chamber of made a payment by cheque SLFBC 45,000/ for Wine Evening participation fee/25,000/ Sponsorship for Wine Evening invoice & receipts handed over to Hemanthi",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d4cd6b",
@@ -7111,7 +7507,8 @@
       "status": "Pending",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Interlectual property checked the status of (Glorious Investments )an application has been rejected Request extension by the client side,replied by the Interlectual & given grace period of 3 months,so far not replying yet. Ask refer to local agent"
+      "notes": "Went to Interlectual property checked the status of (Glorious Investments )an application has been rejected Request extension by the client side,replied by the Interlectual & given grace period of 3 months,so far not replying yet. Ask refer to local agent",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a2bc4e",
@@ -7128,7 +7525,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Zaf lanka binded 6 financial reports, handed over to Hemanthi"
+      "notes": "Went to Zaf lanka binded 6 financial reports, handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_ddac9e",
@@ -7136,7 +7534,7 @@
       "userId": "usr_6b04a953",
       "ownerUsername": "ravi",
       "title": "ROC with Bilal after amending re submitted The Coconut Hut, was approved by Assistant...",
-      "requestedBy": "Mr. Shaameel",
+      "requestedBy": "Mr. Shameel",
       "assignedTo": "Ravindralal Mahinda Wijeweera",
       "workstream": "Corporate Secretarial & ROC",
       "type": "ROC / Statutory Filing",
@@ -7145,7 +7543,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC with Bilal after amending re submitted The Coconut Hut, was approved by Assistant Registrar Mr.Panditharatna Apadmi Sri Lanka after final checking, refer to CC level. To be follow up"
+      "notes": "Went to ROC with Bilal after amending re submitted The Coconut Hut, was approved by Assistant Registrar Mr.Panditharatna Apadmi Sri Lanka after final checking, refer to CC level. To be follow up",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_dd144b",
@@ -7162,7 +7561,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Registration of company secretary met subject clerk refer to Mr.Shameel"
+      "notes": "Registration of company secretary met subject clerk refer to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c1502d",
@@ -7179,7 +7579,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed 3 cheques blk Handed over to Mr.Shameel"
+      "notes": "Went to NTB bank N/cashed 3 cheques blk Handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_210e09",
@@ -7196,7 +7597,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Register and apply for OPA Membership"
+      "notes": "Register and apply for OPA Membership",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d16dec",
@@ -7213,7 +7615,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Email footer images for spillburg, vacation and destination for mr. shameel"
+      "notes": "Email footer images for spillburg, vacation and destination for mr. shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_495571",
@@ -7230,7 +7633,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Prepare and complete Redesign Mr. Shaameel Linkedin Cover Image (Designing & Editing)"
+      "notes": "Prepare and complete Redesign Mr. Shaameel Linkedin Cover Image (Designing & Editing)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_13b4e9",
@@ -7247,7 +7651,8 @@
       "status": "Pending",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Coordinate and set up email accounts / domain access for Create or purchase domain and email for brooke consultancy pvt ltd"
+      "notes": "Coordinate and set up email accounts / domain access for Create or purchase domain and email for brooke consultancy pvt ltd",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0bdce5",
@@ -7264,7 +7669,8 @@
       "status": "Completed",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Account"
+      "notes": "Went to Comm Bank deposited cash to Spillburg Vacation Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b01038",
@@ -7281,7 +7687,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Ms.Chrishanthi's office collect the mails, At the same time collect company sub lease,handed over to Hemanthi"
+      "notes": "Went to Ms.Chrishanthi's office collect the mails, At the same time collect company sub lease,handed over to Hemanthi",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_e5e358",
@@ -7298,7 +7705,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Saif Estate handed over the document file 1st floor Indika Perera one of the officer at time all the directors had left informed to Mr.Shameel"
+      "notes": "Went to Saif Estate handed over the document file 1st floor Indika Perera one of the officer at time all the directors had left informed to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_088e7e",
@@ -7315,7 +7723,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chandima's office, handed over 2 invoices when the cheques are ready she will inform"
+      "notes": "Went to Chandima's office, handed over 2 invoices when the cheques are ready she will inform",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_d93f4b",
@@ -7332,7 +7741,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ROC met the subject clerk who handling Individual Secatarys Registrations. She said, submitted form which has been online approved by Assistant Registrar. Certificate should be collected by download In the meantime Went to meet CC, check status of Apadmi SL. at the time it had sent to 3rd level,at the same time met Assistant Registrar Mrs Harshanee said looking this matter. To be follow up through the dash board"
+      "notes": "Went to ROC met the subject clerk who handling Individual Secatarys Registrations. She said, submitted form which has been online approved by Assistant Registrar. Certificate should be collected by download In the meantime Went to meet CC, check status of Apadmi SL. at the time it had sent to 3rd level,at the same time met Assistant Registrar Mrs Harshanee said looking this matter. To be follow up through the dash board",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_933edf",
@@ -7349,7 +7759,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Pettah bought some Christmas decorations for office use"
+      "notes": "Went to Pettah bought some Christmas decorations for office use",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_e5bfb3",
@@ -7366,7 +7777,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to SLT made a cash payment SH"
+      "notes": "Went to SLT made a cash payment SH",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a1c37c",
@@ -7383,7 +7795,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank Nawam Mawatha N/cashed 3 cheques Among 2 cash bunch handed over to Hemanthi included Spillburg Holdings petty cash too"
+      "notes": "Went to NTB bank Nawam Mawatha N/cashed 3 cheques Among 2 cash bunch handed over to Hemanthi included Spillburg Holdings petty cash too",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_901c3f",
@@ -7400,7 +7813,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm bank deposited cash to company CR card which I withdrawn the cash from NTB"
+      "notes": "Went to Comm bank deposited cash to company CR card which I withdrawn the cash from NTB",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_1c9743",
@@ -7417,7 +7831,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Chamber of commerce made a payments by cheques for 2 B/ Councils SLANZBC Participatio fee SLCBC Participation fee Both receipt scan & WhatsApp to both Directors"
+      "notes": "Went to Chamber of commerce made a payments by cheques for 2 B/ Councils SLANZBC Participatio fee SLCBC Participation fee Both receipt scan & WhatsApp to both Directors",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_fce012",
@@ -7434,7 +7849,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to NTB Kotahena handed over Spillburg Holdings Cheque book request.To be follow up on Tuesday"
+      "notes": "Went to NTB Kotahena handed over Spillburg Holdings Cheque book request.To be follow up on Tuesday",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_868810",
@@ -7451,7 +7867,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Auto-detected follow-up from work log: Went to NTB Kotahena handed over Spillburg Holdings Cheque book request.To be follow up on Tuesday"
+      "notes": "Auto-detected follow-up from work log: Went to NTB Kotahena handed over Spillburg Holdings Cheque book request.To be follow up on Tuesday",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_d94f98",
@@ -7468,7 +7885,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to ETF dept made a payment by cheque for Apadmi SL for the month of October ,0u [7:06 pm, 03/12/2026] Ravi Spillburg: 6)Went to EPF dept made a payment by cheque Apadmi SL for the month of October bothg acknowledgement copies Scan & WhatsApp to Mr.shameel"
+      "notes": "Went to ETF dept made a payment by cheque for Apadmi SL for the month of October ,0u [7:06 pm, 03/12/2026] Ravi Spillburg: 6)Went to EPF dept made a payment by cheque Apadmi SL for the month of October bothg acknowledgement copies Scan & WhatsApp to Mr.shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6407b3",
@@ -7485,7 +7903,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to IRD collect payment slips for making payment Apadmi SL handed over to Hemanthi Ravi Today's work done"
+      "notes": "Went to IRD collect payment slips for making payment Apadmi SL handed over to Hemanthi Ravi Today's work done",
+      "requestedByUserId": "usr_staff_hemanthi"
     },
     {
       "id": "ops_16d900",
@@ -7502,7 +7921,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank N/cashed a cheque blk & made a payment for Apit IRD to BOC Apadmi SL (Pvt) Ltd 15 staff members for the month of October"
+      "notes": "Went to NTB bank N/cashed a cheque blk & made a payment for Apit IRD to BOC Apadmi SL (Pvt) Ltd 15 staff members for the month of October",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_8742f3",
@@ -7519,7 +7939,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Rajagiriya N/cashed a blk handed over to Mr.Shameel"
+      "notes": "Went to Comm Bank Rajagiriya N/cashed a blk handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_f2b7c5",
@@ -7536,7 +7957,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Shehans office Rajagiriya handed 3 Financial reports & got the sign & handed over 2 cheques for previous signings"
+      "notes": "Went to Shehans office Rajagiriya handed 3 Financial reports & got the sign & handed over 2 cheques for previous signings",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_ddf301",
@@ -7553,7 +7975,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maliban Street purchased 1 box of A4 & stationeries for office use"
+      "notes": "Went to Maliban Street purchased 1 box of A4 & stationeries for office use",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b20e99",
@@ -7570,7 +7993,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Follow up to fix the sink & reminded to Naleen it has ordered from purchasing dept Maintenance officer Roshan on leave. to be reminded again tomorrow"
+      "notes": "Follow up to fix the sink & reminded to Naleen it has ordered from purchasing dept Maintenance officer Roshan on leave. to be reminded again tomorrow",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_313b8c",
@@ -7587,7 +8011,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Amana bank Co 2. deposited cash to Mr.Hameez Account Ravi Yesterday on 07/12/2026 Done the works by Ravi"
+      "notes": "Went to Amana bank Co 2. deposited cash to Mr.Hameez Account Ravi Yesterday on 07/12/2026 Done the works by Ravi",
+      "requestedByUserId": "usr_dir_hameez"
     },
     {
       "id": "ops_296878",
@@ -7604,7 +8029,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Mr.Shameel's residence collect the cheque"
+      "notes": "Went to Mr.Shameel's residence collect the cheque",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_48984e",
@@ -7621,7 +8047,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "After signing the cheque went to comm bank, N/cashed a & deposited to NTB bank Spillburg Holdings Account"
+      "notes": "After signing the cheque went to comm bank, N/cashed a & deposited to NTB bank Spillburg Holdings Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_6becd8",
@@ -7638,7 +8065,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to NTB bank Kotahena handed over the Salary letter & acknowledged At the same time collect the cheque book 100 leaves handed over to Mr.Shameel"
+      "notes": "Went to NTB bank Kotahena handed over the Salary letter & acknowledged At the same time collect the cheque book 100 leaves handed over to Mr.Shameel",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a25ff6",
@@ -7655,7 +8083,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Went to Comm Bank Keyzer Street handed over the Salary letter Spillburg Vacation"
+      "notes": "Went to Comm Bank Keyzer Street handed over the Salary letter Spillburg Vacation",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_604b14",
@@ -7672,7 +8101,8 @@
       "status": "In Progress",
       "priority": "High",
       "estimatedCost": "",
-      "notes": "Comm Bank City Branch Fort N/ cashed Comm Bank cheque & deposited to Company CR card"
+      "notes": "Comm Bank City Branch Fort N/ cashed Comm Bank cheque & deposited to Company CR card",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_c59c51",
@@ -7689,7 +8119,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Maliban Street exchange the box file, which is lock faulty"
+      "notes": "Went to Maliban Street exchange the box file, which is lock faulty",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_fa3076",
@@ -7706,7 +8137,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Queens Mobile Bambalapitiya SH needful"
+      "notes": "Went to Queens Mobile Bambalapitiya SH needful",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_e75bda",
@@ -7723,7 +8155,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Hotel workshop met Roshan maintenance officer said order the sink hoping to install on this week"
+      "notes": "Went to Hotel workshop met Roshan maintenance officer said order the sink hoping to install on this week",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_a1b593",
@@ -7740,7 +8173,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Prepare and complete SLFBC Wine Evening News Updates (Digital Marketing)"
+      "notes": "Prepare and complete SLFBC Wine Evening News Updates (Digital Marketing)",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_b27596",
@@ -7757,7 +8191,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Coordinate banking / payment transaction for Reactivate Brooke Consultancy Bank Account"
+      "notes": "Coordinate banking / payment transaction for Reactivate Brooke Consultancy Bank Account",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_0b3124",
@@ -7774,7 +8209,8 @@
       "status": "Completed",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Went to Trigital World collected 100 nos visiting cards (Destination Consultancy)For Azard & re order nother 100 nos"
+      "notes": "Went to Trigital World collected 100 nos visiting cards (Destination Consultancy)For Azard & re order nother 100 nos",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_a03515",
@@ -7791,7 +8227,8 @@
       "status": "Pending",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Update and publish older news content and posts for the SLFBC website"
+      "notes": "Update and publish older news content and posts for the SLFBC website",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_9a2a31",
@@ -7808,7 +8245,8 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Review and update Mr. Shaameel's personal profile with the details provided."
+      "notes": "Review and update Mr. Shaameel's personal profile with the details provided.",
+      "requestedByUserId": "usr_dir_shameel"
     },
     {
       "id": "ops_bf7f92",
@@ -7825,7 +8263,8 @@
       "status": "Pending",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Design artwork for Spillburg office wallpaper"
+      "notes": "Design artwork for Spillburg office wallpaper",
+      "requestedByUserId": "usr_dir_shameel"
     }
   ],
   "payroll": {
