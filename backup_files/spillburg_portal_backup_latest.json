@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-09T12:21:55Z",
+  "exportTimestamp": "2026-12-09T12:22:38Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -608,7 +608,7 @@
       "userId": "usr_admin_zaharan",
       "ownerUsername": "zaharan",
       "title": "Company Staff Operations Tracker",
-      "requestedBy": "Self",
+      "requestedBy": "Muhammad Zaharan",
       "assignedTo": "Muhammad Zaharan",
       "workstream": "Operational Task",
       "taskedDate": "21-Sep-2026",
@@ -616,7 +616,8 @@
       "status": "Completed",
       "priority": "Low",
       "estimatedCost": "",
-      "notes": "Create a company staff operations tracker portal"
+      "notes": "Create a company staff operations tracker portal",
+      "requestedByUserId": "usr_admin_zaharan"
     },
     {
       "id": "ops_025",
