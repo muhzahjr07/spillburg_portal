@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-09T12:24:14Z",
+  "exportTimestamp": "2026-12-10T05:17:45Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -8266,6 +8266,24 @@
       "estimatedCost": "",
       "notes": "Design artwork for Spillburg office wallpaper",
       "requestedByUserId": "usr_dir_shameel"
+    },
+    {
+      "id": "ops_020497",
+      "no": 103,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "create a Linkden and a facebook account for bypassociates",
+      "requestedBy": "Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Digital Marketing",
+      "type": "Operational Task",
+      "taskedDate": "10-Dec-2026",
+      "completedDate": "",
+      "status": "Pending",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "https://bypassociates.co.uk/ Please creat a Linkden and a facebook account"
     }
   ],
   "payroll": {
