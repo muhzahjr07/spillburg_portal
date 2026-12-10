@@ -1,11 +1,22 @@
 import os
 import re
+import sys
+import math
 import json
 import time
 import uuid
+import difflib
 import datetime
 import urllib.request
 import urllib.error
+
+AVAILABLE_GEMINI_MODELS = [
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-flash-lite-latest"
+]
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash"
 
 MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 MONTH_LOOKUP = {
@@ -67,6 +78,7 @@ def get_user_access_summary(user):
     """Returns a structured dictionary of what the user can view/edit."""
     role = (user.get("role") or "staff").lower()
     is_exec = role in ["director", "admin"]
+    g_cfg = get_gemini_config()
     return {
         "userId": user.get("id"),
         "username": user.get("username"),
@@ -74,7 +86,9 @@ def get_user_access_summary(user):
         "role": role,
         "title": user.get("title"),
         "spillburg_ai": can_user_access_spillburg_ai(user),
-        "geminiConfigured": bool(get_gemini_api_key()),
+        "geminiConfigured": bool(g_cfg.get("apiKey")),
+        "geminiModel": g_cfg.get("model") or DEFAULT_GEMINI_MODEL,
+        "availableGeminiModels": list(AVAILABLE_GEMINI_MODELS),
         "modules": {
             "operations": {
                 "view": can_user_view_module(user, "operations"),
@@ -106,11 +120,19 @@ def get_user_access_summary(user):
     }
 
 
-def get_gemini_api_key():
-    """Returns configured Gemini API key from environment or persistent/local ai_config.json."""
-    env_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if env_key and env_key.strip():
-        return env_key.strip()
+def _log_ai_warning(context, err):
+    """Logs non-sensitive AI diagnostics to stderr without ever exposing API keys."""
+    try:
+        msg = re.sub(r'key=[^&\s"\']+', 'key=***', str(err))
+        print(f"[SpillburgAI][{context}] {msg}", file=sys.stderr, flush=True)
+    except Exception:
+        pass
+
+
+def get_gemini_config():
+    """Returns configured Gemini API key and preferred active model from env or ai_config.json."""
+    api_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+    model = (os.environ.get("GEMINI_MODEL") or "").strip()
     try:
         base_dir = os.path.dirname(os.path.abspath(__file__))
         candidate_dirs = []
@@ -124,11 +146,146 @@ def get_gemini_api_key():
             if os.path.exists(cfg_path):
                 with open(cfg_path, "r", encoding="utf-8") as f:
                     cfg = json.load(f)
-                    if cfg.get("geminiApiKey"):
-                        return str(cfg["geminiApiKey"]).strip()
+                    if not api_key and cfg.get("geminiApiKey"):
+                        api_key = str(cfg["geminiApiKey"]).strip()
+                    if not model and cfg.get("geminiModel"):
+                        model = str(cfg["geminiModel"]).strip()
+                if api_key and model:
+                    break
+    except Exception as e:
+        _log_ai_warning("config_load", e)
+
+    if model not in AVAILABLE_GEMINI_MODELS:
+        model = DEFAULT_GEMINI_MODEL
+    return {"apiKey": api_key, "model": model}
+
+
+def get_gemini_api_key():
+    """Returns configured Gemini API key from environment or persistent/local ai_config.json."""
+    return get_gemini_config().get("apiKey", "")
+
+
+def get_gemini_models_to_try(preferred_model=None):
+    """Returns valid Gemini models starting with the configured model, avoiding invalid 404 names."""
+    cfg_model = (preferred_model or get_gemini_config().get("model") or DEFAULT_GEMINI_MODEL).strip()
+    ordered = []
+    if cfg_model in AVAILABLE_GEMINI_MODELS:
+        ordered.append(cfg_model)
+    for m in AVAILABLE_GEMINI_MODELS:
+        if m not in ordered:
+            ordered.append(m)
+    return ordered
+
+
+def call_gemini_api(payload, timeout=16, preferred_model=None):
+    """
+    Calls the Google Gemini generateContent REST API across valid fallback models.
+    Returns (response_json_dict, model_used, last_error_str).
+    """
+    api_key = get_gemini_api_key()
+    if not api_key:
+        return None, None, "No Gemini API key configured"
+
+    encoded = json.dumps(payload).encode("utf-8")
+    last_err = ""
+    for model_name in get_gemini_models_to_try(preferred_model):
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+            req = urllib.request.Request(
+                url,
+                data=encoded,
+                headers={"Content-Type": "application/json"},
+                method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return data, model_name, ""
+        except urllib.error.HTTPError as he:
+            body_txt = ""
+            try:
+                body_txt = he.read().decode("utf-8", errors="ignore")[:240]
+            except Exception:
+                pass
+            last_err = f"HTTP {he.code} on {model_name}: {body_txt}"
+            _log_ai_warning(f"gemini:{model_name}", last_err)
+            if he.code in (404, 400, 429, 503):
+                continue
+            break
+        except Exception as e:
+            last_err = f"{type(e).__name__} on {model_name}: {e}"
+            _log_ai_warning(f"gemini:{model_name}", last_err)
+            continue
+    return None, None, last_err
+
+
+def stream_gemini_text_deltas(payload, timeout=28, preferred_model=None):
+    """
+    Streams text deltas from Gemini :streamGenerateContent?alt=sse.
+    Yields tuples of (delta_text, model_used).
+    """
+    api_key = get_gemini_api_key()
+    if not api_key:
+        return
+    encoded = json.dumps(payload).encode("utf-8")
+    for model_name in get_gemini_models_to_try(preferred_model):
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:streamGenerateContent?alt=sse&key={api_key}"
+            req = urllib.request.Request(
+                url,
+                data=encoded,
+                headers={"Content-Type": "application/json", "Accept": "text/event-stream"},
+                method="POST"
+            )
+            emitted_any = False
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                for raw_line in resp:
+                    line = raw_line.decode("utf-8", errors="ignore").strip()
+                    if not line.startswith("data:"):
+                        continue
+                    data_str = line[5:].strip()
+                    if not data_str or data_str == "[DONE]":
+                        continue
+                    try:
+                        obj = json.loads(data_str)
+                        cands = obj.get("candidates") or []
+                        if cands:
+                            parts = cands[0].get("content", {}).get("parts") or []
+                            for p in parts:
+                                txt = p.get("text")
+                                if txt:
+                                    emitted_any = True
+                                    yield txt, model_name
+                    except Exception:
+                        continue
+            if emitted_any:
+                return
+        except urllib.error.HTTPError as he:
+            _log_ai_warning(f"gemini_stream:{model_name}", f"HTTP {he.code}")
+            if he.code in (404, 400, 429, 503):
+                continue
+            return
+        except Exception as e:
+            _log_ai_warning(f"gemini_stream:{model_name}", e)
+            continue
+
+
+def _extract_json_from_llm_text(text):
+    """Safely parses a JSON object from LLM output, stripping markdown fences if present."""
+    if not text:
+        return None
+    cleaned = text.strip()
+    cleaned = re.sub(r'^```(?:json)?\s*', '', cleaned, flags=re.I)
+    cleaned = re.sub(r'\s*```$', '', cleaned).strip()
+    try:
+        return json.loads(cleaned)
     except Exception:
-        pass
-    return ""
+        m = re.search(r'\{[\s\S]*\}', cleaned)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except Exception:
+                return None
+    return None
 
 
 
@@ -377,17 +534,8 @@ def get_statutory_knowledge_response(query_text):
     return "\n\n---\n\n".join(sections) if sections else None
 
 
-def call_gemini_enhancement(user, message, history, deterministic_reply, access_summary, attachments=None):
-    """
-    If GEMINI_API_KEY is configured, refines or answers conversational queries using
-    Gemini 3.5 Flash Lite (with fallback to 3.1 Flash Lite) while strictly bounding
-    context to the deterministic permission-filtered data.
-    """
-    api_key = get_gemini_api_key()
-    if not api_key:
-        return None
-
-    models_to_try = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"]
+def build_gemini_enhancement_payload(user, message, history, deterministic_reply, access_summary, attachments=None):
+    """Builds the Gemini API payload for permission-scoped synthesis and streaming."""
     sys_prompt = (
         "You are SpillburgAI, the official corporate intelligence assistant for Spillburg Holdings (Pvt) Ltd "
         "and Spillburg Vacation (Pvt) Ltd in Colombo, Sri Lanka.\n"
@@ -397,9 +545,9 @@ def call_gemini_enhancement(user, message, history, deterministic_reply, access_
         f"PERMISSION-SCOPED DATABASE RETRIEVAL:\n{deterministic_reply}"
     )
     contents = []
-    for h in (history or [])[-6:]:
+    for h in (history or [])[-8:]:
         role = "user" if h.get("role") == "user" else "model"
-        contents.append({"role": role, "parts": [{"text": str(h.get("content", ""))[:1500]}]})
+        contents.append({"role": role, "parts": [{"text": str(h.get("content", ""))[:1800]}]})
 
     user_parts = [{"text": message or ("Please analyze the attached document or voice note." if attachments else "")}]
     if attachments:
@@ -417,36 +565,36 @@ def call_gemini_enhancement(user, message, history, deterministic_reply, access_
                 })
     contents.append({"role": "user", "parts": user_parts})
 
-    payload = {
+    return {
         "systemInstruction": {"parts": [{"text": sys_prompt}]},
         "contents": contents,
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048, "thinkingConfig": {"thinkingBudget": 0}}
     }
-    encoded_payload = json.dumps(payload).encode("utf-8")
 
-    for model_name in models_to_try:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
-            req = urllib.request.Request(
-                url,
-                data=encoded_payload,
-                headers={"Content-Type": "application/json"},
-                method="POST"
-            )
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                res_data = json.loads(resp.read().decode("utf-8"))
-                candidates = res_data.get("candidates") or []
-                if candidates:
-                    parts = candidates[0].get("content", {}).get("parts") or []
-                    if parts and parts[0].get("text"):
-                        return parts[0]["text"].strip()
-        except urllib.error.HTTPError as he:
-            if he.code in [404, 400]:
-                continue
-            break
-        except Exception:
-            continue
-    return None
+
+def call_gemini_enhancement(user, message, history, deterministic_reply, access_summary, attachments=None, return_meta=False):
+    """
+    If GEMINI_API_KEY is configured, refines or answers conversational queries using
+    valid configured Gemini models (default gemini-2.5-flash) while strictly bounding
+    context to the deterministic permission-filtered data.
+    """
+    api_key = get_gemini_api_key()
+    if not api_key:
+        return (None, None, "No Gemini API key configured") if return_meta else None
+
+    payload = build_gemini_enhancement_payload(
+        user, message, history, deterministic_reply, access_summary, attachments=attachments
+    )
+    res_data, model_used, err = call_gemini_api(payload, timeout=16)
+    if res_data:
+        candidates = res_data.get("candidates") or []
+        if candidates:
+            parts = candidates[0].get("content", {}).get("parts") or []
+            text_chunks = [p.get("text", "") for p in parts if p.get("text")]
+            joined = "\n".join(text_chunks).strip()
+            if joined:
+                return (joined, model_used, "") if return_meta else joined
+    return (None, None, err or "Empty Gemini response") if return_meta else None
 
 
 def extract_standard_date(text):
@@ -974,7 +1122,12 @@ def extract_raw_task_items(text, users=None):
         if len(items) >= 1:
             return items
 
-    staff_tok = r'(?:staff_)?(?:ravi|hemanthi|insaaf|insaff|bilal|zaharan|shameel|shaameel)'
+    # Dynamically derive staff tokens from active users (plus common shorthand aliases)
+    dyn_tokens = {"ravi", "hemanthi", "insaaf", "insaff", "bilal", "zaharan", "shameel", "shaameel", "hameez"}
+    for alias, _u in build_user_matcher_aliases(users or []):
+        if 3 <= len(alias) <= 24 and re.match(r'^[a-z0-9_]+$', alias):
+            dyn_tokens.add(alias)
+    staff_tok = r'(?:staff_)?(?:' + '|'.join(sorted((re.escape(t) for t in dyn_tokens), key=len, reverse=True)) + r')'
     cmd_head_pat = rf'^(?:tasks?\s*tracker\s*update|(?:(?:create|add|new|update|edit|track|log)\s+)*(?:the\s+)?(?:tasks?|tracker|works?)(?:\s+(?:for|of|to)\s+@?{staff_tok})?)\s*[,:\-–]*\s*$'
     work_plan_hdr_pat = r'^(?:today(?:\'?s)?\s+works?(?:\s+to\s+be|\s+done)?|yesterday(?:\'?s)?\s+(?:completed\s+)?works?|works?\s+to\s+be(?:\s+done|\s+completed)?|to\s+be\s+completed?)\s*[,:\-–]*\s*$'
     name_pat = rf'^@?{staff_tok}\b[:\- ]*$'
@@ -1345,65 +1498,465 @@ def parse_ai_task_intent(user, message, users, operations):
     }
 
 
+def parse_lkr_amount(cost_str):
+    """Parses numeric LKR value from strings like '25,000 LKR', 'Rs. 4,500.50', '12000'."""
+    if cost_str is None:
+        return 0.0
+    if isinstance(cost_str, (int, float)):
+        return float(cost_str)
+    s = str(cost_str).strip()
+    if not s:
+        return 0.0
+    # Skip clearly non-LKR currencies unless LKR/Rs also present
+    if any(sym in s.upper() for sym in ["USD", "GBP", "$", "£", "EUR"]) and not any(k in s.upper() for k in ["LKR", "RS"]):
+        return 0.0
+    m = re.search(r'([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)', s)
+    if not m:
+        return 0.0
+    try:
+        return float(m.group(1).replace(",", ""))
+    except Exception:
+        return 0.0
+
+
+def parse_portal_date(date_str):
+    """Parses portal date strings ('DD-MMM-YYYY', 'YYYY-MM-DD', 'DD/MM/YYYY') into datetime.date or None."""
+    if not date_str:
+        return None
+    s = str(date_str).strip()
+    if not s or s in ("-", "N/A", "null"):
+        return None
+    for fmt in ("%d-%b-%Y", "%d %b %Y", "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d %B %Y"):
+        try:
+            return datetime.datetime.strptime(s, fmt).date()
+        except Exception:
+            pass
+    m = re.match(r'^(\d{1,2})[-/\s]+([A-Za-z]{3,9})[-/\s,]+(\d{4})$', s)
+    if m:
+        mon_k = m.group(2).lower()
+        if mon_k in MONTH_LOOKUP:
+            try:
+                return datetime.date(int(m.group(3)), MONTH_LOOKUP[mon_k] + 1, int(m.group(1)))
+            except Exception:
+                return None
+    return None
+
+
+def count_working_days_between(start_date, end_date):
+    """Counts Mon-Fri working days elapsed from start_date to end_date."""
+    if not start_date or not end_date or end_date <= start_date:
+        return 0
+    cur = start_date
+    days = 0
+    while cur < end_date:
+        cur += datetime.timedelta(days=1)
+        if cur.weekday() < 5:
+            days += 1
+    return days
+
+
+def get_scoped_operations_for_user(user, operations):
+    """Returns permission-scoped operations list for the user."""
+    role = (user.get("role") or "staff").lower()
+    if role in ("director", "admin"):
+        return list(operations or [])
+    uid = user.get("id")
+    uname = (user.get("username") or "").lower()
+    fname = (user.get("fullName") or "").lower()
+    return [
+        t for t in (operations or [])
+        if t.get("userId") == uid
+        or (t.get("ownerUsername") and t.get("ownerUsername").lower() == uname)
+        or (fname and t.get("assignedTo") and t.get("assignedTo").lower() == fname)
+    ]
+
+
+STATUTORY_ROC_WINDOWS = [
+    ("ROC Form 20 (Director/Secretary Change)", r'\bform\s*20\b|director\s+(?:change|resign|appoint)', 20),
+    ("ROC Form 13 (Registered Address Change)", r'\bform\s*13\b|registered\s+(?:office|address)\s+change', 10),
+    ("ROC Form BO 2 (Beneficial Ownership)", r'\bbo\s*2\b|beneficial\s+ownership|benificial\s+ownership', 14),
+    ("ROC Form 15 (Annual Return)", r'\bform\s*15\b|annual\s+return', 30),
+]
+
+
+def compute_stale_and_compliance_tasks(scoped_ops, stale_days=7):
+    """
+    Ranks open tasks (Pending / In Progress) by age in days since taskedDate,
+    identifies stale tasks (> stale_days), and cross-checks open ROC statutory filing
+    windows (Form 20: 20 working days, Form 13: 10, BO 2: 14, Form 15: 30).
+    """
+    today = datetime.date.today()
+    open_ranked = []
+    statutory_risks = []
+
+    for t in scoped_ops:
+        st = (t.get("status") or "Pending").strip()
+        if st not in ("Pending", "In Progress"):
+            continue
+        td = parse_portal_date(t.get("taskedDate"))
+        age_days = max(0, (today - td).days) if td else 0
+        work_days = count_working_days_between(td, today) if td else 0
+        item = {
+            "id": t.get("id"),
+            "no": t.get("no"),
+            "title": t.get("title") or "Untitled Task",
+            "status": st,
+            "priority": t.get("priority") or "Medium",
+            "workstream": t.get("workstream") or "General",
+            "assignedTo": t.get("assignedTo") or t.get("ownerUsername") or "Unassigned",
+            "userId": t.get("userId") or "",
+            "taskedDate": t.get("taskedDate") or "",
+            "ageDays": age_days,
+            "workingDays": work_days,
+            "isStale": age_days >= stale_days,
+            "notes": t.get("notes") or ""
+        }
+        open_ranked.append(item)
+
+        blob = f"{item['title']} {item['notes']}".lower()
+        for label, pat, max_wd in STATUTORY_ROC_WINDOWS:
+            if re.search(pat, blob, flags=re.I):
+                remaining_wd = max_wd - work_days
+                risk_level = "OVERDUE" if remaining_wd < 0 else ("URGENT" if remaining_wd <= 5 else "ON TRACK")
+                statutory_risks.append({
+                    **item,
+                    "statuteLabel": label,
+                    "statutoryWindowWorkingDays": max_wd,
+                    "workingDaysElapsed": work_days,
+                    "workingDaysRemaining": remaining_wd,
+                    "riskLevel": risk_level
+                })
+                break
+
+    open_ranked.sort(key=lambda x: (x["ageDays"], 1 if x["priority"] == "Critical" else 0), reverse=True)
+    statutory_risks.sort(key=lambda x: x["workingDaysRemaining"])
+    stale_only = [x for x in open_ranked if x["isStale"]]
+    return {
+        "openCount": len(open_ranked),
+        "staleCount": len(stale_only),
+        "staleThresholdDays": stale_days,
+        "staleTasks": stale_only,
+        "openRanked": open_ranked,
+        "statutoryRisks": statutory_risks
+    }
+
+
+def compute_operations_analytics(scoped_ops, group_by="workstream", month_filter=None, staff_filter=None, status_filter=None):
+    """Computes real Operations aggregations: counts by status/group, LKR cost totals, and overdue stats."""
+    filtered = list(scoped_ops or [])
+    if staff_filter:
+        sf = staff_filter.lower()
+        filtered = [
+            t for t in filtered
+            if sf in str(t.get("assignedTo", "")).lower() or sf in str(t.get("ownerUsername", "")).lower()
+        ]
+    if status_filter:
+        stf = status_filter.lower()
+        filtered = [t for t in filtered if (t.get("status") or "").lower() == stf]
+    if month_filter:
+        mf = month_filter.lower().strip()
+        def match_m(t):
+            td = str(t.get("taskedDate") or "").lower()
+            cd = str(t.get("completedDate") or "").lower()
+            return mf in td or mf in cd
+        filtered = [t for t in filtered if match_m(t)]
+
+    status_counts = {"Completed": 0, "In Progress": 0, "Pending": 0, "On Hold": 0}
+    total_cost_lkr = 0.0
+    costed_count = 0
+    groups = {}
+
+    for t in filtered:
+        st = t.get("status") or "Pending"
+        status_counts[st] = status_counts.get(st, 0) + 1
+        amt = parse_lkr_amount(t.get("estimatedCost"))
+        if amt > 0:
+            total_cost_lkr += amt
+            costed_count += 1
+
+        if group_by == "staff":
+            gk = t.get("assignedTo") or t.get("ownerUsername") or "Unassigned"
+        elif group_by == "status":
+            gk = st
+        elif group_by == "priority":
+            gk = t.get("priority") or "Medium"
+        elif group_by == "month":
+            d = parse_portal_date(t.get("taskedDate"))
+            gk = d.strftime("%b-%Y") if d else "Undated"
+        else:
+            gk = t.get("workstream") or "Office Operations"
+
+        g = groups.setdefault(gk, {"total": 0, "completed": 0, "open": 0, "onHold": 0, "costLkr": 0.0})
+        g["total"] += 1
+        if st == "Completed":
+            g["completed"] += 1
+        elif st == "On Hold":
+            g["onHold"] += 1
+        else:
+            g["open"] += 1
+        g["costLkr"] += amt
+
+    sorted_groups = sorted(groups.items(), key=lambda kv: (kv[1]["total"], kv[1]["costLkr"]), reverse=True)
+    stale_info = compute_stale_and_compliance_tasks(filtered, stale_days=7)
+
+    return {
+        "totalTasks": len(filtered),
+        "statusCounts": status_counts,
+        "totalEstimatedCostLkr": round(total_cost_lkr, 2),
+        "tasksWithCostCount": costed_count,
+        "groupBy": group_by,
+        "groups": [{"name": k, **v, "costLkr": round(v["costLkr"], 2)} for k, v in sorted_groups],
+        "staleCount": stale_info["staleCount"],
+        "topStale": stale_info["staleTasks"][:8],
+        "statutoryRisks": stale_info["statutoryRisks"][:8]
+    }
+
+
+def compute_financial_audit_analytics(financial_records):
+    """Computes exact compliance gaps in Financial Files DB (missing TIN, IRD PIN, SSID, Pending filings)."""
+    recs = list(financial_records or [])
+    missing_tin = []
+    missing_pin = []
+    missing_ssid = []
+    pending_filing = []
+    completed_filing = 0
+
+    def is_blank(v):
+        s = str(v or "").strip().lower()
+        return not s or s in ("-", "n/a", "none", "pending", "nil", "tba")
+
+    for r in recs:
+        name = r.get("entityName") or "Unnamed Entity"
+        if is_blank(r.get("tinNo")):
+            missing_tin.append(name)
+        if is_blank(r.get("irdPin")):
+            missing_pin.append(name)
+        if is_blank(r.get("ssid")):
+            missing_ssid.append(name)
+        fst = str(r.get("filingStatus") or "Pending").strip()
+        if "complete" in fst.lower() or "filed" in fst.lower():
+            completed_filing += 1
+        else:
+            pending_filing.append({"entityName": name, "filingStatus": fst, "tinNo": r.get("tinNo") or "Missing"})
+
+    return {
+        "totalEntities": len(recs),
+        "completedFilingCount": completed_filing,
+        "pendingFilingCount": len(pending_filing),
+        "missingTinCount": len(missing_tin),
+        "missingIrdPinCount": len(missing_pin),
+        "missingSsidCount": len(missing_ssid),
+        "missingTinEntities": missing_tin[:20],
+        "missingPinEntities": missing_pin[:20],
+        "missingSsidEntities": missing_ssid[:20],
+        "pendingEntities": pending_filing[:20]
+    }
+
+
+def compute_customer_archive_analytics(customer_records):
+    """Computes Customer File DB breakdowns by Cupboard, Type, and missing Reg Nos."""
+    recs = list(customer_records or [])
+    cupboards = {}
+    orig = 0
+    copy_c = 0
+    missing_reg = []
+    for r in recs:
+        c = r.get("Cupboard") or "Unassigned"
+        cupboards[c] = cupboards.get(c, 0) + 1
+        tp = str(r.get("Type") or "").lower()
+        if "original" in tp:
+            orig += 1
+        elif "copy" in tp:
+            copy_c += 1
+        reg = str(r.get("Registration No") or "").strip()
+        if not reg or reg in ("-", "N/A"):
+            missing_reg.append(r.get("Company Name") or f"#{r.get('No')}")
+    return {
+        "totalFiles": len(recs),
+        "originalsCount": orig,
+        "copiesCount": copy_c,
+        "cupboards": cupboards,
+        "missingRegNoCount": len(missing_reg),
+        "missingRegSamples": missing_reg[:12]
+    }
+
+
+def compute_payroll_analytics(payroll_records, enrich_payroll_fn=None, company_query=None):
+    """Computes Payroll totals and month-over-month comparisons per company."""
+    companies = payroll_records.get("companies", []) if isinstance(payroll_records, dict) else []
+    periods = payroll_records.get("periods", []) if isinstance(payroll_records, dict) else []
+    cq = (company_query or "").strip().lower()
+
+    results = []
+    for comp in companies:
+        cname = comp.get("name") or comp.get("id")
+        if cq and cq not in cname.lower() and cq not in str(comp.get("code", "")).lower():
+            continue
+        c_periods = [p for p in periods if p.get("companyId") == comp.get("id")]
+        enriched_list = []
+        for p in c_periods:
+            ep = enrich_payroll_fn(p) if enrich_payroll_fn else p
+            tots = ep.get("totals") or {}
+            enriched_list.append({
+                "month": ep.get("month") or ep.get("monthCode") or "Period",
+                "status": ep.get("status") or "Draft",
+                "exchangeRate": float(ep.get("exchangeRate") or 0),
+                "staffCount": len(ep.get("employees") or []),
+                "basicLkr": round(float(tots.get("sumLkrGross") or 0), 2),
+                "earnedLkr": round(float(tots.get("sumTotalGrossLkr") or tots.get("sumLkrGross") or 0), 2),
+                "netLkr": round(float(tots.get("sumNetSalaryLkr") or 0), 2),
+                "epf20Lkr": round(float(tots.get("sumEpf8Lkr") or 0) + float(tots.get("sumEpf12Lkr") or 0), 2),
+                "etf3Lkr": round(float(tots.get("sumEtf3Lkr") or 0), 2),
+                "apitLkr": round(float(tots.get("sumApit") or 0), 2)
+            })
+
+        comparison = None
+        if len(enriched_list) >= 2:
+            latest = enriched_list[-1]
+            prev = enriched_list[-2]
+            comparison = {
+                "fromMonth": prev["month"],
+                "toMonth": latest["month"],
+                "netDeltaLkr": round(latest["netLkr"] - prev["netLkr"], 2),
+                "earnedDeltaLkr": round(latest["earnedLkr"] - prev["earnedLkr"], 2),
+                "epfDeltaLkr": round(latest["epf20Lkr"] - prev["epf20Lkr"], 2),
+                "etfDeltaLkr": round(latest["etf3Lkr"] - prev["etf3Lkr"], 2),
+                "staffDelta": latest["staffCount"] - prev["staffCount"],
+                "rateDelta": round(latest["exchangeRate"] - prev["exchangeRate"], 2)
+            }
+
+        results.append({
+            "companyName": cname,
+            "code": comp.get("code") or "",
+            "epfRegNo": comp.get("epfRegNo") or "",
+            "etfRegNo": comp.get("etfRegNo") or "",
+            "periods": enriched_list[-6:],
+            "monthOverMonth": comparison
+        })
+    return {"companies": results}
+
+
+def build_staff_whatsapp_followup(staff_name, open_tasks):
+    """Generates a ready-to-paste WhatsApp follow-up check-in message for a staff member."""
+    today_str = datetime.date.today().strftime("%d-%b-%Y")
+    lines = [
+        f"Hi {staff_name}, quick operations follow-up ({today_str}):",
+        ""
+    ]
+    for idx, t in enumerate(open_tasks[:6], 1):
+        age_tag = f" ({t['ageDays']}d open)" if t.get("ageDays", 0) >= 7 else ""
+        lines.append(f"{idx}. #{t.get('no')} {t.get('title')} [{t.get('status')}]{age_tag}")
+    if len(open_tasks) > 6:
+        lines.append(f"...and {len(open_tasks) - 6} more open item(s).")
+    lines.append("")
+    lines.append("Please share a quick status update or expected completion date when ready. Thanks!")
+    return "\n".join(lines)
+
+
 def generate_morning_call_briefing(user, users, operations, customer_records, financial_records, payroll_records):
     """
-    Generates an executive 9:00–9:30 AM Morning Call Briefing & Compliance Alert summary,
-    strictly scoped to the user's permissions.
+    Generates an executive 9:00–9:30 AM Morning Call Briefing & Proactive Compliance Alert summary,
+    strictly scoped to the user's permissions:
+    - Dynamically builds the staff roster from live `users` (no hardcoded IDs).
+    - Ranks open tasks by age in days and flags stale tasks (>7 days).
+    - Cross-checks open ROC Form 20 / Form 13 / BO 2 / Form 15 deadlines against taskedDate.
+    - Attaches per-staff one-click WhatsApp follow-up drafts (`staffFollowUps`).
     """
     access = get_user_access_summary(user)
     is_exec = access["role"] in ["director", "admin"]
-    scoped_ops = list(operations) if is_exec else [
-        t for t in operations
-        if t.get("userId") == user.get("id")
-        or (t.get("ownerUsername") and t.get("ownerUsername").lower() == (user.get("username") or "").lower())
-    ]
+    scoped_ops = get_scoped_operations_for_user(user, operations)
 
     total = len(scoped_ops)
     comp = sum(1 for t in scoped_ops if t.get("status") == "Completed")
     in_prog = [t for t in scoped_ops if t.get("status") == "In Progress"]
     pending = [t for t in scoped_ops if t.get("status") == "Pending"]
     on_hold = [t for t in scoped_ops if t.get("status") == "On Hold"]
+    stale_report = compute_stale_and_compliance_tasks(scoped_ops, stale_days=7)
 
     lines = [
         f"### ☀️ Spillburg Holdings — 9:00 AM Morning Call Executive Briefing",
         f"- **Date**: `{datetime.date.today().strftime('%d-%b-%Y')}` | **Prepared for**: **{user.get('fullName')}** (`{access['role'].upper()}`)",
-        f"- **Tracker Overview**: `{total}` Total Tasks (`{comp}` Completed · `{len(in_prog)}` In Progress · `{len(pending)}` Pending · `{len(on_hold)}` On Hold)"
+        f"- **Tracker Overview**: `{total}` Total Tasks (`{comp}` Completed · `{len(in_prog)}` In Progress · `{len(pending)}` Pending · `{len(on_hold)}` On Hold · **{stale_report['staleCount']} Stale ≥7d**)"
     ]
 
-    # Staff breakdown if executive
+    staff_followups = []
+    nav_actions = [{"label": "Open All Team Tasks" if is_exec else "Open My Operations Tracker", "view": "operations", "forUser": "all" if is_exec else "me"}]
+
+    # Dynamic staff breakdown for executives
     if is_exec:
-        lines.append("\n#### 👥 Team Workload & Recent Activity Breakdown")
-        staff_order = [
-            ("usr_6b04a953", "Ravindralal Mahinda Wijeweera (Ravi)"),
-            ("usr_staff_hemanthi", "Miss Hemanthi"),
-            ("usr_staff_insaaf", "Insaaf"),
-            ("usr_bcc9abca", "Bilal Mohideen"),
-            ("usr_admin_zaharan", "Muhammad Zaharan")
-        ]
-        for uid, label in staff_order:
-            u_tasks = [t for t in scoped_ops if t.get("userId") == uid]
+        lines.append("\n#### 👥 Team Workload, Stale Count & Recent Activity")
+        seen_uids = set()
+        roster = []
+        for u in (users or []):
+            uid = u.get("id")
+            if uid and uid not in seen_uids:
+                seen_uids.add(uid)
+                roster.append((uid, u.get("fullName") or u.get("username") or uid, (u.get("username") or "").lower()))
+
+        for uid, label, uname in roster:
+            u_tasks = [
+                t for t in scoped_ops
+                if t.get("userId") == uid
+                or (uname and (t.get("ownerUsername") or "").lower() == uname)
+            ]
             if not u_tasks:
                 continue
             u_comp = sum(1 for t in u_tasks if t.get("status") == "Completed")
-            u_act = sum(1 for t in u_tasks if t.get("status") in ["In Progress", "Pending"])
+            u_stale_info = compute_stale_and_compliance_tasks(u_tasks, stale_days=7)
+            u_open = u_stale_info["openRanked"]
             latest_done = [t for t in u_tasks if t.get("status") == "Completed"][-2:]
-            latest_titles = "; ".join(f"{t.get('title')[:55]} ({t.get('taskedDate')})" for t in latest_done)
+            latest_titles = "; ".join(f"{(t.get('title') or '')[:55]} ({t.get('completedDate') or t.get('taskedDate')})" for t in latest_done)
+            stale_tag = f" · ⚠️ `{u_stale_info['staleCount']}` stale (≥7d)" if u_stale_info["staleCount"] else ""
             lines.append(
-                f"- **{label}**: `{len(u_tasks)}` total (`{u_comp}` Done, `{u_act}` Active)\n"
+                f"- **{label}**: `{len(u_tasks)}` total (`{u_comp}` Done, `{len(u_open)}` Open{stale_tag})\n"
                 + (f"  - *Latest Completed*: {latest_titles}" if latest_titles else "")
             )
+            if u_open:
+                short_name = label.split("(")[0].strip()
+                staff_followups.append({
+                    "userId": uid,
+                    "fullName": short_name,
+                    "openCount": len(u_open),
+                    "staleCount": u_stale_info["staleCount"],
+                    "whatsappText": build_staff_whatsapp_followup(short_name, u_open)
+                })
+                if len(nav_actions) < 5:
+                    nav_actions.append({"label": f"{short_name.split()[0]}'s Tracker ({len(u_open)} open)", "view": "operations", "forUser": uid})
+    else:
+        if stale_report["openRanked"]:
+            staff_followups.append({
+                "userId": user.get("id"),
+                "fullName": user.get("fullName") or "Me",
+                "openCount": stale_report["openCount"],
+                "staleCount": stale_report["staleCount"],
+                "whatsappText": build_staff_whatsapp_followup(user.get("fullName") or "Team", stale_report["openRanked"])
+            })
 
-    # Priority Active / Follow-Up Items
-    lines.append(f"\n#### 🚨 Active Follow-Ups & In-Progress Deliverables ({len(in_prog) + len(pending)} items)")
-    active_items = in_prog + pending
-    for t in active_items[:12]:
+    # Stale & Highest-Age Open Tasks (sorted oldest first)
+    lines.append(f"\n#### 🚨 Open Deliverables Ranked by Age ({stale_report['openCount']} open · {stale_report['staleCount']} stale ≥7 days)")
+    for t in stale_report["openRanked"][:12]:
+        age_badge = f"🔴 `{t['ageDays']}d open`" if t["ageDays"] >= 14 else (f"🟠 `{t['ageDays']}d open`" if t["ageDays"] >= 7 else f"`{t['ageDays']}d`")
         lines.append(
-            f"- **[`{t.get('status')}`] #{t.get('no')} {t.get('title')}** — Assignee: **{t.get('assignedTo')}** | Priority: `{t.get('priority')}` | Date: `{t.get('taskedDate')}`\n"
-            f"  - *Notes*: {t.get('notes') or '-'}"
+            f"- **[`{t['status']}`] #{t['no']} {t['title']}** — **{t['assignedTo']}** | {age_badge} | Priority: `{t['priority']}` | Tasked: `{t['taskedDate'] or '-'}`"
+            + (f"\n  - *Notes*: {t['notes'][:140]}" if t.get("notes") else "")
         )
 
-    # Stale / On-Hold / Compliance Alerts
-    # Calculate dynamic statutory countdowns
+    # Proactive ROC Statutory Working-Day Window Risks
+    if stale_report["statutoryRisks"]:
+        lines.append(f"\n#### ⚖️ Proactive ROC Statutory Deadline Watch ({len(stale_report['statutoryRisks'])} open filings)")
+        for sr in stale_report["statutoryRisks"][:8]:
+            rem = sr["workingDaysRemaining"]
+            if rem < 0:
+                rem_txt = f"🔴 **OVERDUE by {abs(rem)} working days** ({sr['workingDaysElapsed']}/{sr['statutoryWindowWorkingDays']} wd)"
+            elif rem <= 5:
+                rem_txt = f"🟠 **URGENT: {rem} working days left** ({sr['workingDaysElapsed']}/{sr['statutoryWindowWorkingDays']} wd)"
+            else:
+                rem_txt = f"🟢 {rem} working days left ({sr['workingDaysElapsed']}/{sr['statutoryWindowWorkingDays']} wd)"
+            lines.append(
+                f"- **#{sr['no']} {sr['title']}** ({sr['assignedTo']}) — *{sr['statuteLabel']}* → {rem_txt}"
+            )
+
+    # Dynamic statutory calendar countdowns
     today = datetime.date.today()
     next_m = today.replace(day=28) + datetime.timedelta(days=4)
     last_day_of_month = next_m - datetime.timedelta(days=next_m.day)
@@ -1429,36 +1982,35 @@ def generate_morning_call_briefing(user, users, operations, customer_records, fi
         f"- **RAMIS Corporate Return of Income**: Statutory deadline `{nov_30.strftime('%d-%b-%Y')}` (**{days_to_nov_30} days remaining**)"
     )
 
-    alert_lines = ["\n#### ⚠️ Operational Compliance & Stale Task Alerts"]
+    alert_lines = ["\n#### ⚠️ Operational & Register Compliance Summary"]
     if on_hold:
-        alert_lines.append(f"- **On-Hold Deliverables**: `{len(on_hold)}` tasks are currently marked `On Hold` and may need scope review.")
+        alert_lines.append(f"- **On-Hold Deliverables**: `{len(on_hold)}` tasks are marked `On Hold` and may need scope review.")
     if access["modules"]["payroll"]["view"]:
         comps = payroll_records.get("companies", [])
         missing_stat = [c.get("name") for c in comps if not c.get("epfRegNo") or not c.get("etfRegNo")]
         if missing_stat:
             alert_lines.append(f"- **Payroll Statutory Alert**: Missing EPF/ETF Reg No on: {', '.join(missing_stat)}")
         else:
-            alert_lines.append(f"- **Payroll Statutory Check**: All `{len(comps)}` payroll companies have unique EPF & ETF registration numbers configured.")
+            alert_lines.append(f"- **Payroll Statutory Check**: All `{len(comps)}` payroll companies have EPF & ETF registration numbers configured.")
     if access["modules"]["financial_files"]["view"]:
-        pending_fin = sum(1 for r in financial_records if "pending" in str(r.get("filingStatus", "Pending")).lower())
-        alert_lines.append(f"- **Tax & Audit Register**: `{pending_fin}` of `{len(financial_records)}` entities have pending filing/audit statuses.")
+        fin_stats = compute_financial_audit_analytics(financial_records)
+        alert_lines.append(
+            f"- **Tax & Audit Register**: `{fin_stats['pendingFilingCount']}` of `{fin_stats['totalEntities']}` entities pending filing/audit "
+            f"| Missing TIN: `{fin_stats['missingTinCount']}` | Missing IRD PIN: `{fin_stats['missingIrdPinCount']}` | Missing SSID: `{fin_stats['missingSsidCount']}`"
+        )
     lines.extend(alert_lines)
-
-    nav_actions = [
-        {"label": "Open All Team Tasks", "view": "operations", "forUser": "all" if is_exec else "me"},
-        {"label": "Ravi's Tracker", "view": "operations", "forUser": "usr_6b04a953"},
-        {"label": "Hemanthi's Tracker", "view": "operations", "forUser": "usr_staff_hemanthi"},
-        {"label": "Insaaf's Tracker", "view": "operations", "forUser": "usr_staff_insaaf"},
-        {"label": "Bilal's Tracker", "view": "operations", "forUser": "usr_bcc9abca"}
-    ] if is_exec else [
-        {"label": "Open My Operations Tracker", "view": "operations", "forUser": "me"}
-    ]
 
     return {
         "reply": "\n".join(lines),
         "intent": "morning_briefing",
-        "navActions": nav_actions,
-        "accessSummary": access
+        "navActions": nav_actions[:5],
+        "staffFollowUps": staff_followups,
+        "accessSummary": access,
+        "engineInfo": {
+            "engine": "offline",
+            "model": "proactive-compliance-engine",
+            "toolsUsed": ["compute_stale_and_compliance_tasks", "compute_financial_audit_analytics"]
+        }
     }
 
 
@@ -1826,6 +2378,77 @@ def answer_knowledge_query(user, message, users, operations, customer_records, f
                 f"- **SpillburgAI Assistant**: `Allowed`"
             )
 
+    # E. ANALYTICS & AGGREGATIONS (Costs, Workstream/Staff/Month Breakdown, Payroll Comparison, Missing TIN/PIN, Stale/Overdue)
+    analytics_tools_used = []
+    asks_cost = any(k in lower for k in ["cost", "spend", "budget", "lkr", "total cost", "procurement spend", "how much"])
+    asks_breakdown = any(k in lower for k in ["breakdown", "break down", "group by", "by workstream", "by department", "by staff", "by month", "workload", "analytics", "statistics", "stats"])
+    asks_stale = any(k in lower for k in ["overdue", "stale", "oldest", "delayed", "longest open", "most overdue"])
+    asks_missing_fin = any(k in lower for k in ["missing tin", "missing pin", "missing ird", "missing ssid", "pending filing", "pending audit", "without tin"])
+    asks_payroll_compare = asks_payroll and any(k in lower for k in ["compare", "comparison", "vs", "versus", "month over month", "trend", "difference", "change"])
+
+    if (asks_cost or asks_breakdown or asks_stale) and access["modules"]["operations"]["view"]:
+        scoped_ops = get_scoped_operations_for_user(user, operations)
+        grp = "staff" if any(k in lower for k in ["by staff", "per staff", "who has", "workload", "team member"]) else (
+            "month" if "by month" in lower or "monthly" in lower else (
+                "priority" if "by priority" in lower else "workstream"
+            )
+        )
+        month_match = re.search(r'\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s\-]*(20\d{2})?\b', lower)
+        m_filter = f"{month_match.group(1)}-{month_match.group(2)}" if (month_match and month_match.group(2)) else (month_match.group(1) if month_match else None)
+        agg = compute_operations_analytics(scoped_ops, group_by=grp, month_filter=m_filter)
+        analytics_tools_used.append("aggregate_operations")
+
+        a_lines = [f"### 📊 Operations Analytics & Aggregations" + (f" (Filtered: `{m_filter.upper()}`)" if m_filter else "")]
+        sc = agg["statusCounts"]
+        a_lines.append(
+            f"- **Totals**: `{agg['totalTasks']}` tasks (`{sc.get('Completed', 0)}` Completed · `{sc.get('In Progress', 0)}` In Progress · `{sc.get('Pending', 0)}` Pending · `{sc.get('On Hold', 0)}` On Hold)\n"
+            f"- **Estimated Cost Sum**: `Rs {agg['totalEstimatedCostLkr']:,.2f}` across `{agg['tasksWithCostCount']}` costed task(s)\n"
+            f"- **Stale Open Tasks (≥7 days)**: `{agg['staleCount']}`"
+        )
+        a_lines.append(f"\n#### Breakdown by {grp.title()}:")
+        for g in agg["groups"][:12]:
+            cost_part = f" | Est. Cost: `Rs {g['costLkr']:,.0f}`" if g["costLkr"] > 0 else ""
+            a_lines.append(f"- **{g['name']}**: `{g['total']}` total (`{g['completed']}` Done, `{g['open']}` Open{cost_part})")
+        if asks_stale and agg["topStale"]:
+            a_lines.append("\n#### ⏳ Oldest Open / Overdue Tasks:")
+            for st_t in agg["topStale"][:8]:
+                a_lines.append(f"- **#{st_t['no']} {st_t['title']}** ({st_t['assignedTo']}) — `{st_t['status']}` · **{st_t['ageDays']} days open** (Tasked: `{st_t['taskedDate']}`)")
+        sections.insert(0, "\n".join(a_lines))
+        if not any(n.get("view") == "operations" for n in nav_actions):
+            nav_actions.append({"label": "Open Operations Tracker", "view": "operations", "forUser": "all" if is_exec else "me"})
+
+    if asks_missing_fin and access["modules"]["financial_files"]["view"]:
+        fin_a = compute_financial_audit_analytics(financial_records)
+        analytics_tools_used.append("compute_financial_audit_analytics")
+        f_lines = [
+            f"### 🏛️ Financial & Tax Register Compliance Gaps (`{fin_a['totalEntities']}` entities)",
+            f"- **Pending Filing/Audit**: `{fin_a['pendingFilingCount']}` | **Completed/Filed**: `{fin_a['completedFilingCount']}`",
+            f"- **Missing TIN No**: `{fin_a['missingTinCount']}` | **Missing IRD PIN**: `{fin_a['missingIrdPinCount']}` | **Missing SSID**: `{fin_a['missingSsidCount']}`"
+        ]
+        if fin_a["missingTinEntities"]:
+            f_lines.append("- **Entities Missing TIN**: " + ", ".join(f"`{n}`" for n in fin_a["missingTinEntities"][:12]))
+        if fin_a["missingPinEntities"]:
+            f_lines.append("- **Entities Missing IRD PIN**: " + ", ".join(f"`{n}`" for n in fin_a["missingPinEntities"][:12]))
+        if fin_a["pendingEntities"]:
+            f_lines.append("- **Sample Pending Filings**: " + ", ".join(f"**{e['entityName']}** ({e['filingStatus']})" for e in fin_a["pendingEntities"][:10]))
+        sections.insert(0, "\n".join(f_lines))
+        if not any(n.get("view") == "financial-files" for n in nav_actions):
+            nav_actions.append({"label": "Open Financial Files DB", "view": "financial-files"})
+
+    if asks_payroll_compare and access["modules"]["payroll"]["view"]:
+        pay_a = compute_payroll_analytics(payroll_records, enrich_payroll_fn=enrich_payroll_fn)
+        analytics_tools_used.append("query_payroll_analytics")
+        p_lines = ["### 📈 Corporate Payroll Month-over-Month Comparison"]
+        for c in pay_a["companies"]:
+            p_lines.append(f"- **{c['companyName']}** (`{c['code']}`):")
+            for pr in c["periods"][-3:]:
+                p_lines.append(f"  - **{pr['month']}** [`{pr['status']}`]: `{pr['staffCount']}` staff | Net: `Rs {pr['netLkr']:,.2f}` | EPF 20%: `Rs {pr['epf20Lkr']:,.2f}` | ETF 3%: `Rs {pr['etf3Lkr']:,.2f}` | Rate: `{pr['exchangeRate']}`")
+            mom = c.get("monthOverMonth")
+            if mom:
+                sign = "+" if mom["netDeltaLkr"] >= 0 else ""
+                p_lines.append(f"  - *Delta ({mom['fromMonth']} → {mom['toMonth']})*: Net `{sign}Rs {mom['netDeltaLkr']:,.2f}` | Staff `{mom['staffDelta']:+d}` | FX Rate `{mom['rateDelta']:+.2f}`")
+        sections.insert(0, "\n".join(p_lines))
+
     if not sections:
         m = access["modules"]
         allowed_list = []
@@ -1842,35 +2465,876 @@ def answer_knowledge_query(user, message, users, operations, customer_records, f
             f"### 🤖 SpillburgAI — Corporate Intelligence & Task Automation\n"
             f"Hello **{user.get('fullName')}**! I am connected to Spillburg Holdings' live databases, scoped to your **{role.upper()}** permissions ({', '.join(allowed_list)}).\n\n"
             f"**What you can do right here:**\n"
-            f"1. **Paste Daily Work Logs + Auto-Detect Follow-Ups**: Paste any team member's WhatsApp report (e.g., *Ravi's 28/10/2026 ROC & Bank log* or *Hemanthi's daily work plan*) and I will extract each task, match existing open tasks, generate follow-up reminders, and let you **Approve & Apply** them.\n"
-            f"2. **9:00 AM Morning Call Briefing**: Click **Morning Call Briefing** to get a full standup summary of yesterday's completed tasks per staff member and today's active follow-ups.\n"
-            f"3. **Cross-Module Register Updates**: Say *\"Move 113 East SL to Cupboard 2 Box 5\"* or *\"Update financial file for Zhong Hui Lanka filing status to Completed\"*.\n"
-            f"4. **Ask Questions Across Permitted Databases**:\n"
-            f"   - *\"Show Ravi's tasks\"*, *\"Show Insaaf's tasks\"*, *\"Show Hemanthi's tasks\"*, or *\"Show Bilal's tasks\"*\n"
-            f"   - *\"Where is the file for 113 East SL?\"* (Customer File DB)\n"
-            + (f"   - *\"What is the TIN and IRD PIN for Remi Dream Lanka?\"* (Financial DB)\n" if m["financial_files"]["view"] else "")
-            + (f"   - *\"Show the payroll summary and EPF/ETF registration numbers for all companies\"* (Payroll DB)\n" if m["payroll"]["view"] else "")
+            f"1. **Paste Daily Work Logs, Screenshots, Receipts & Voice Notes**: Paste WhatsApp work reports OR attach a receipt/WhatsApp screenshot/voice note to extract tasks & costs into an **Approval Card**.\n"
+            f"2. **9:00 AM Proactive Morning Briefing**: Click **Morning Briefing** for stale-task aging, ROC working-day deadline alerts, and 1-click WhatsApp follow-ups.\n"
+            f"3. **Safe Bulk Actions & Drafts**: Say *\"Mark task #12 and #15 completed on 08-Dec-2026\"*, *\"Reassign task #14 to Insaaf\"*, *\"Update task #12 cost to 18,500 LKR\"*, or *\"Draft ROC Form 20 follow-up email\"*.\n"
+            f"4. **Analytics Across Permitted Databases**: Ask for total procurement cost, workstream/staff breakdowns, missing TIN/IRD PINs, or payroll month-over-month comparisons."
         )
 
     base_reply = "\n\n---\n\n".join(sections)
-    gemini_reply = call_gemini_enhancement(user, message, history, base_reply, access, attachments=attachments)
+    gemini_reply, model_used, fallback_err = call_gemini_enhancement(
+        user, message, history, base_reply, access, attachments=attachments, return_meta=True
+    )
     final_reply = gemini_reply if gemini_reply else base_reply
 
     return {
         "reply": final_reply,
         "intent": "knowledge_response",
         "navActions": nav_actions[:5],
-        "accessSummary": access
+        "accessSummary": access,
+        "engineInfo": {
+            "engine": "gemini" if gemini_reply else "offline",
+            "model": model_used if gemini_reply else "deterministic",
+            "toolsUsed": analytics_tools_used,
+            "fallbackReason": "" if gemini_reply else fallback_err
+        }
     }
 
 
-def process_spillburg_ai_message(user, message, history, users, operations, customer_records, financial_records, payroll_records, enrich_payroll_fn=None, attachments=None):
+def parse_draft_communication_intent(user, message, users, operations, customer_records, financial_records):
     """
-    Main entry point for POST /api/ai/chat.
+    Detects requests to draft a formal Client / ROC / IRD Email or WhatsApp status update.
+    Returns a structured `draftCommunication` card (copyable subject + body + mailto/WhatsApp actions).
+    """
+    if not message:
+        return None
+    text = message.strip()
+    lower = text.lower()
+    if not re.search(r'\b(?:draft|write|compose|prepare)\b.*\b(?:email|mail|letter|whatsapp|message|follow[\s\-]?up|update|reminder)\b', lower):
+        return None
+
+    is_whatsapp = any(k in lower for k in ["whatsapp", "wa ", "message", "text"]) and "email" not in lower
+    channel = "whatsapp" if is_whatsapp else "email"
+    today_str = datetime.date.today().strftime("%d-%b-%Y")
+    sender_name = user.get("fullName") or "Spillburg Holdings Team"
+    sender_title = user.get("title") or "Spillburg Holdings (Pvt) Ltd"
+
+    mentioned_user = resolve_target_user_from_text(text, users, None)
+    entity_hint, detected_client = lookup_entity_details_for_notes(text, customer_records=customer_records, financial_records=financial_records)
+    recipient = (detected_client.get("name") if detected_client else "") or (mentioned_user.get("fullName") if mentioned_user else "")
+    if not recipient:
+        if "roc" in lower or "registrar" in lower:
+            recipient = "Registrar of Companies (ROC)"
+        elif "ird" in lower or "ramis" in lower or "tax" in lower:
+            recipient = "Inland Revenue Department (IRD)"
+        else:
+            recipient = "Valued Client / Stakeholder"
+
+    # Build grounded context from open tasks if a staff member or client is mentioned
+    scoped_ops = get_scoped_operations_for_user(user, operations) if can_user_view_module(user, "operations") else []
+    relevant_tasks = []
+    if mentioned_user:
+        m_uid = mentioned_user.get("id")
+        relevant_tasks = [t for t in scoped_ops if t.get("userId") == m_uid and t.get("status") in ("Pending", "In Progress")][:8]
+    elif detected_client:
+        cn_low = detected_client["name"].lower()
+        relevant_tasks = [t for t in scoped_ops if cn_low in f"{t.get('title','')} {t.get('notes','')}".lower()][:6]
+
+    if get_gemini_api_key():
+        ctx_lines = [
+            f"Channel: {channel.upper()}",
+            f"Sender: {sender_name} ({sender_title}), Spillburg Holdings (Pvt) Ltd, Colombo, Sri Lanka",
+            f"Date: {today_str}",
+            f"Target Recipient: {recipient}",
+            f"User Instruction: {text}"
+        ]
+        if entity_hint:
+            ctx_lines.append(f"Portal Client Record: {entity_hint}")
+        if relevant_tasks:
+            ctx_lines.append("Relevant Open Tasks:\n" + "\n".join(f"- #{t.get('no')} {t.get('title')} [{t.get('status')}] (Tasked: {t.get('taskedDate')}) {t.get('notes','')}" for t in relevant_tasks))
+        payload = {
+            "systemInstruction": {"parts": [{"text": (
+                "Draft a crisp, professional corporate communication for Spillburg Holdings (Pvt) Ltd (Sri Lanka).\n"
+                "Return STRICT JSON ONLY: {\"channel\":\"email|whatsapp\",\"recipient\":\"...\",\"subject\":\"...\",\"body\":\"...\"}\n"
+                "If channel is whatsapp, keep it concise with clear bullet points and empty subject. If email, include a clear formal subject and sign-off."
+            )}]},
+            "contents": [{"role": "user", "parts": [{"text": "\n".join(ctx_lines)}]}],
+            "generationConfig": {"temperature": 0.3, "maxOutputTokens": 900, "responseMimeType": "application/json", "thinkingConfig": {"thinkingBudget": 0}}
+        }
+        res_data, model_used, _ = call_gemini_api(payload, timeout=14)
+        if res_data:
+            cands = res_data.get("candidates") or []
+            if cands:
+                parsed = _extract_json_from_llm_text(cands[0].get("content", {}).get("parts", [{}])[0].get("text", ""))
+                if isinstance(parsed, dict) and parsed.get("body"):
+                    draft_obj = {
+                        "channel": parsed.get("channel") or channel,
+                        "recipient": parsed.get("recipient") or recipient,
+                        "subject": parsed.get("subject") or "",
+                        "body": parsed.get("body")
+                    }
+                    return {
+                        "reply": f"I have prepared a ready-to-send **{'WhatsApp Update' if draft_obj['channel'] == 'whatsapp' else 'Formal Email Draft'}** for **{draft_obj['recipient']}**. Review, edit if needed, or copy it in one click below.",
+                        "intent": "draft_communication",
+                        "draftCommunication": draft_obj,
+                        "engineInfo": {"engine": "gemini", "model": model_used or DEFAULT_GEMINI_MODEL, "toolsUsed": ["draft_communication"]}
+                    }
+
+    # Offline structured communication draft
+    if channel == "whatsapp" and mentioned_user and relevant_tasks:
+        open_ranked = compute_stale_and_compliance_tasks(relevant_tasks, stale_days=7)["openRanked"]
+        body = build_staff_whatsapp_followup(mentioned_user.get("fullName") or recipient, open_ranked)
+        subject = ""
+    elif channel == "whatsapp":
+        body = (
+            f"Hi {recipient},\n\n"
+            f"Quick update from Spillburg Holdings ({today_str}) regarding: {re.sub(r'(?i)^(?:please\s+)?(?:draft|write|compose|prepare)\s+(?:a\s+)?(?:whatsapp\s+)?(?:message|update|reminder|follow[\s\-]?up)\s*(?:for|to|about|regarding)?\s*', '', text).strip() or 'ongoing deliverables'}.\n"
+            + (f"Ref: {entity_hint}\n" if entity_hint else "")
+            + "\nPlease let us know if any additional documents or approvals are required from your side.\n\nBest regards,\n" + sender_name
+        )
+        subject = ""
+    else:
+        topic_clean = re.sub(r'(?i)^(?:please\s+)?(?:draft|write|compose|prepare)\s+(?:a\s+)?(?:formal\s+)?(?:email|mail|letter)\s*(?:for|to|about|regarding)?\s*', '', text).strip()
+        subject = f"Follow-Up: {topic_clean[:70].title() if topic_clean else 'Corporate Compliance & Deliverables'} — Spillburg Holdings"
+        ref_line = f"\nReference Details: {entity_hint}\n" if entity_hint else "\n"
+        task_block = ""
+        if relevant_tasks:
+            task_block = "\nCurrent Status Summary:\n" + "\n".join(f"- #{t.get('no')} {t.get('title')} ({t.get('status')})" for t in relevant_tasks[:5]) + "\n"
+        body = (
+            f"Dear {recipient},\n\n"
+            f"We are writing from Spillburg Holdings (Pvt) Ltd to follow up regarding {topic_clean or 'the pending corporate matter'}.{ref_line}"
+            f"{task_block}\n"
+            f"Kindly advise on the current status and confirm if any further documentation or authorization is required from our end to expedite completion.\n\n"
+            f"Thank you for your continued cooperation.\n\n"
+            f"Warm regards,\n{sender_name}\n{sender_title}\nSpillburg Holdings (Pvt) Ltd\nOffice 14, Basement Level, Cinnamon Lakeside Hotel, Colombo 2"
+        )
+
+    return {
+        "reply": f"I have prepared a ready-to-send **{'WhatsApp Update' if channel == 'whatsapp' else 'Formal Email Draft'}** for **{recipient}**. Use the buttons below to copy or open directly.",
+        "intent": "draft_communication",
+        "draftCommunication": {
+            "channel": channel,
+            "recipient": recipient,
+            "subject": subject,
+            "body": body
+        },
+        "engineInfo": {"engine": "offline", "model": "deterministic", "toolsUsed": ["draft_communication"]}
+    }
+
+
+def parse_advanced_task_write_actions(user, message, users, operations):
+    """
+    Handles broader safe write actions (all approval-gated):
+    1. Reassign task(s) between staff: 'Reassign task #14 to Insaaf'
+    2. Log/update estimatedCost: 'Update task #12 cost to 18,500 LKR'
+    3. Bulk status updates with explicit completedDate:
+       - 'Mark task #12 and #15 completed on 08-Dec-2026'
+       - 'Mark Ravi's pending ROC tasks completed yesterday'
+    """
+    if not message:
+        return None
+    text = message.strip()
+    lower = text.lower()
+    is_exec = (user.get("role") or "staff").lower() in ("director", "admin")
+    scoped_ops = get_scoped_operations_for_user(user, operations)
+
+    # 1. Reassign task(s) between staff
+    reassign_m = re.search(r'\b(?:reassign|transfer|assign|move)\s+(?:task\s*)?#?(\d+(?:\s*(?:,|and)\s*#?\d+)*)\s+to\s+(@?[a-z0-9_.\s]{2,35})$', text, flags=re.I)
+    if reassign_m:
+        if not is_exec:
+            return {
+                "reply": "🔒 **Director / Admin Permission Required**\n\nReassigning tasks to another team member requires **Director** or **Administrator** privileges.",
+                "intent": "restricted",
+                "restrictedModule": "operations"
+            }
+        nums = [int(n) for n in re.findall(r'\d+', reassign_m.group(1))]
+        target_hint = reassign_m.group(2).strip()
+        target_u = resolve_target_user_from_text(f"for {target_hint}", users, None)
+        if target_u and nums:
+            matched = [t for t in scoped_ops if str(t.get("no")) in {str(x) for x in nums}]
+            if matched:
+                proposed = []
+                for idx, t in enumerate(matched, 1):
+                    proposed.append({
+                        "proposalId": f"prop_re_{idx}_{uuid.uuid4().hex[:4]}",
+                        "action": "update",
+                        "existingTaskId": t.get("id"),
+                        "existingTaskNo": t.get("no"),
+                        "existingTaskTitle": t.get("title"),
+                        "userId": target_u.get("id"),
+                        "ownerUsername": target_u.get("username"),
+                        "assignedTo": target_u.get("fullName") or target_u.get("username"),
+                        "requestedBy": t.get("requestedBy") or "Mr. Shameel",
+                        "title": t.get("title"),
+                        "workstream": t.get("workstream") or "Office Operations",
+                        "type": t.get("type") or "Operational Task",
+                        "taskedDate": t.get("taskedDate") or datetime.date.today().strftime("%d-%b-%Y"),
+                        "completedDate": t.get("completedDate") or "",
+                        "status": t.get("status") or "Pending",
+                        "priority": t.get("priority") or "Medium",
+                        "estimatedCost": t.get("estimatedCost") or "",
+                        "notes": t.get("notes") or "",
+                        "isAutoFollowUp": False,
+                        "actionTag": f"Reassign → {target_u.get('fullName')}"
+                    })
+                return {
+                    "reply": f"Prepared reassignment of **{len(proposed)} task(s)** to **{target_u.get('fullName')}** (`@{target_u.get('username')}`). Review and click **Approve & Apply Tasks** below.",
+                    "intent": "task_proposal",
+                    "targetUser": {
+                        "id": target_u.get("id"), "username": target_u.get("username"),
+                        "fullName": target_u.get("fullName"), "role": target_u.get("role", "staff")
+                    },
+                    "taskedDate": datetime.date.today().strftime("%d-%b-%Y"),
+                    "proposedTasks": proposed,
+                    "existingUserTasks": [{"id": t.get("id"), "no": t.get("no"), "title": t.get("title"), "status": t.get("status")} for t in matched],
+                    "engineInfo": {"engine": "offline", "model": "deterministic", "toolsUsed": ["propose_task_operations"]}
+                }
+
+    # 2. Update estimatedCost on task(s): "Update task #12 cost to 18,500 LKR"
+    cost_m = re.search(r'\b(?:update|set|log|add|change)\s+(?:estimated\s+)?(?:cost|budget|price|amount)?\s*(?:for|of|on)?\s*(?:task\s*)?#(\d+)\s*(?:estimated\s+)?(?:cost|budget|price|amount)?\s*(?:to|as|=|:)?\s*(.+)$', text, flags=re.I)
+    if cost_m and any(k in lower for k in ["cost", "lkr", "rs", "budget", "price"]):
+        t_no = cost_m.group(1)
+        extracted_cost = extract_cost_from_text(cost_m.group(2)) or cost_m.group(2).strip()
+        matched_t = next((t for t in scoped_ops if str(t.get("no")) == str(t_no)), None)
+        if matched_t:
+            owner_u = next((u for u in (users or []) if u.get("id") == matched_t.get("userId")), user)
+            return {
+                "reply": f"Matched **Task #{matched_t.get('no')} — {matched_t.get('title')}**. Review the updated Estimated Cost (`{extracted_cost}`) below and click **Approve & Apply Tasks**.",
+                "intent": "task_proposal",
+                "targetUser": {"id": owner_u.get("id"), "username": owner_u.get("username"), "fullName": owner_u.get("fullName")},
+                "taskedDate": matched_t.get("taskedDate") or datetime.date.today().strftime("%d-%b-%Y"),
+                "proposedTasks": [{
+                    "proposalId": f"prop_cost_{uuid.uuid4().hex[:4]}",
+                    "action": "update",
+                    "existingTaskId": matched_t.get("id"),
+                    "existingTaskNo": matched_t.get("no"),
+                    "existingTaskTitle": matched_t.get("title"),
+                    "userId": owner_u.get("id"),
+                    "ownerUsername": owner_u.get("username"),
+                    "assignedTo": matched_t.get("assignedTo") or owner_u.get("fullName"),
+                    "requestedBy": matched_t.get("requestedBy") or "Mr. Shameel",
+                    "title": matched_t.get("title"),
+                    "workstream": matched_t.get("workstream") or "Office Operations",
+                    "type": matched_t.get("type") or "Operational Task",
+                    "taskedDate": matched_t.get("taskedDate") or "",
+                    "completedDate": matched_t.get("completedDate") or "",
+                    "status": matched_t.get("status") or "Pending",
+                    "priority": matched_t.get("priority") or "Medium",
+                    "estimatedCost": extracted_cost,
+                    "notes": matched_t.get("notes") or "",
+                    "isAutoFollowUp": False,
+                    "actionTag": f"Cost → {extracted_cost}"
+                }],
+                "existingUserTasks": [{"id": matched_t.get("id"), "no": matched_t.get("no"), "title": matched_t.get("title"), "status": matched_t.get("status")}],
+                "engineInfo": {"engine": "offline", "model": "deterministic", "toolsUsed": ["propose_task_operations"]}
+            }
+
+    # 3. Bulk status update with explicit Completed Date (e.g. "Mark task #12 and #15 completed on 08-Dec-2026" or "Mark Ravi's pending ROC tasks completed yesterday")
+    bulk_st_m = re.search(r'\b(?:mark|set|update|complete)\b.*\b(completed|done|in\s+progress|pending|on\s+hold)\b', lower)
+    if bulk_st_m:
+        raw_st = bulk_st_m.group(1).lower()
+        new_status = "Completed" if raw_st in ("completed", "done") else ("In Progress" if "progress" in raw_st else ("On Hold" if "hold" in raw_st else "Pending"))
+        explicit_date = extract_standard_date(text) if new_status == "Completed" else ""
+
+        explicit_nums = re.findall(r'#(\d+)|task\s+(\d+)', lower)
+        num_set = {a or b for a, b in explicit_nums if (a or b)}
+
+        matched_tasks = []
+        target_u = resolve_target_user_from_text(text, users, None)
+        if num_set:
+            candidates = scoped_ops
+            if target_u and is_exec:
+                t_sub = [t for t in scoped_ops if t.get("userId") == target_u.get("id") and str(t.get("no")) in num_set]
+                if t_sub:
+                    candidates = t_sub
+            matched_tasks = [t for t in candidates if str(t.get("no")) in num_set]
+        elif re.search(r'\b(?:all|pending|in\s+progress|open|roc|bank|ird|procurement|audit)\b.*\btasks?\b', lower):
+            candidates = scoped_ops
+            if target_u and is_exec:
+                candidates = [t for t in candidates if t.get("userId") == target_u.get("id")]
+            if "pending" in lower:
+                candidates = [t for t in candidates if (t.get("status") or "").lower() == "pending"]
+            elif "open" in lower:
+                candidates = [t for t in candidates if (t.get("status") or "").lower() in ("pending", "in progress")]
+            for kw in ["roc", "bank", "ird", "epf", "etf", "procurement", "audit", "website", "marketing"]:
+                if kw in lower:
+                    candidates = [t for t in candidates if kw in f"{t.get('title','')} {t.get('workstream','')} {t.get('notes','')}".lower()]
+            matched_tasks = candidates[:15]
+
+        if matched_tasks:
+            first_owner = next((u for u in (users or []) if u.get("id") == matched_tasks[0].get("userId")), target_u or user)
+            proposed = []
+            for idx, t in enumerate(matched_tasks, 1):
+                proposed.append({
+                    "proposalId": f"prop_bulk_{idx}_{uuid.uuid4().hex[:4]}",
+                    "action": "update",
+                    "existingTaskId": t.get("id"),
+                    "existingTaskNo": t.get("no"),
+                    "existingTaskTitle": t.get("title"),
+                    "userId": t.get("userId") or first_owner.get("id"),
+                    "ownerUsername": t.get("ownerUsername") or first_owner.get("username"),
+                    "assignedTo": t.get("assignedTo") or first_owner.get("fullName"),
+                    "requestedBy": t.get("requestedBy") or "Mr. Shameel",
+                    "title": t.get("title"),
+                    "workstream": t.get("workstream") or "Office Operations",
+                    "type": t.get("type") or "Operational Task",
+                    "taskedDate": t.get("taskedDate") or "",
+                    "completedDate": explicit_date if new_status == "Completed" else "",
+                    "status": new_status,
+                    "priority": t.get("priority") or "Medium",
+                    "estimatedCost": t.get("estimatedCost") or "",
+                    "notes": t.get("notes") or "",
+                    "isAutoFollowUp": False,
+                    "actionTag": f"Bulk → {new_status}" + (f" ({explicit_date})" if explicit_date else "")
+                })
+            return {
+                "reply": (
+                    f"Matched **{len(proposed)} task(s)** to update to **`{new_status}`**"
+                    + (f" with Completed Date **`{explicit_date}`**" if explicit_date else "")
+                    + ". Review or edit each task's Completed Date below and click **Approve & Apply Tasks**."
+                ),
+                "intent": "task_proposal",
+                "targetUser": {"id": first_owner.get("id"), "username": first_owner.get("username"), "fullName": first_owner.get("fullName")},
+                "taskedDate": explicit_date or datetime.date.today().strftime("%d-%b-%Y"),
+                "proposedTasks": proposed,
+                "existingUserTasks": [{"id": t.get("id"), "no": t.get("no"), "title": t.get("title"), "status": t.get("status")} for t in matched_tasks],
+                "engineInfo": {"engine": "offline", "model": "deterministic", "toolsUsed": ["propose_task_operations"]}
+            }
+
+    return None
+
+
+def analyze_multimodal_attachments(user, message, attachments, users, operations, customer_records, financial_records):
+    """
+    Multimodal Intake -> Structured Proposals:
+    When audio voice notes, receipt images, or WhatsApp screenshots are attached, uses Gemini
+    to extract structured Operations Task Proposals (including estimatedCost from receipts,
+    requester, status, dates, notes) into an interactive Approval Card.
+    """
+    if not attachments:
+        return None
+
+    api_key = get_gemini_api_key()
+    if not api_key:
+        return {
+            "reply": (
+                "📎 **Attachment Received — Gemini API Key Needed for Audio/Image Analysis**\n\n"
+                "To transcribe voice notes, read vendor receipts, or extract tasks from WhatsApp screenshots automatically, "
+                "please configure a Google Gemini API Key via the **AI Key** button above."
+            ),
+            "intent": "knowledge_response",
+            "engineInfo": {"engine": "offline", "model": "deterministic", "toolsUsed": [], "fallbackReason": "Gemini API key required for multimodal attachments"}
+        }
+
+    text = (message or "").strip()
+    lower = text.lower()
+    # Decide whether to attempt structured task/receipt extraction first
+    asks_question_only = bool(re.search(r'\b(?:what does|explain|summarize only|translate|read this|who is)\b', lower)) and not any(
+        k in lower for k in ["task", "log", "add", "create", "tracker", "receipt", "cost", "expense", "bill", "invoice", "extract", "update"]
+    )
+    if asks_question_only:
+        return None
+
+    today_str = datetime.date.today().strftime("%d-%b-%Y")
+    users_roster = ", ".join([f"{u.get('fullName')} (@{u.get('username')}, id={u.get('id')})" for u in (users or [])])
+    sys_prompt = (
+        "You are SpillburgAI's multimodal intake engine for Spillburg Holdings (Sri Lanka).\n"
+        "Inspect the attached voice note, WhatsApp screenshot, vendor receipt, invoice, or document along with the user's text.\n"
+        "Return STRICT JSON ONLY:\n"
+        '{"mode":"task_proposal|qa_reply","reply":"clear markdown summary of what you saw/heard",'
+        '"targetUserHint":"name or username if mentioned else empty",'
+        '"tasks":[{"title":"...","workstream":"...","status":"Pending|In Progress|Completed|On Hold",'
+        '"priority":"Critical|High|Medium|Low","taskedDate":"DD-MMM-YYYY","completedDate":"DD-MMM-YYYY or empty",'
+        '"estimatedCost":"e.g. 12,500 LKR or empty","requestedBy":"...","notes":"concise action details"}]}\n'
+        f"Today's date: {today_str}. Known users: {users_roster}.\n"
+        "If the attachment is a WhatsApp work log, voice note about tasks, or a vendor receipt/bill/quote, set mode='task_proposal' and extract every actionable item (with total amount in estimatedCost if a receipt/invoice)."
+    )
+    parts = [{"text": text or "Inspect the attached voice note / receipt / screenshot and extract actionable Operations Tracker tasks and costs."}]
+    for att in attachments:
+        b64 = att.get("base64") or ""
+        mtype = att.get("type", "image/jpeg")
+        if b64:
+            if "," in b64:
+                b64 = b64.split(",", 1)[1]
+            parts.append({"inlineData": {"mimeType": mtype, "data": b64}})
+
+    payload = {
+        "systemInstruction": {"parts": [{"text": sys_prompt}]},
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1800, "responseMimeType": "application/json", "thinkingConfig": {"thinkingBudget": 0}}
+    }
+    res_data, model_used, _ = call_gemini_api(payload, timeout=22)
+    if not res_data:
+        return None
+    cands = res_data.get("candidates") or []
+    if not cands:
+        return None
+    parsed = _extract_json_from_llm_text(cands[0].get("content", {}).get("parts", [{}])[0].get("text", ""))
+    if not isinstance(parsed, dict):
+        return None
+
+    extracted_tasks = parsed.get("tasks") or []
+    if parsed.get("mode") == "task_proposal" and extracted_tasks:
+        if not can_user_edit_module(user, "operations"):
+            return {
+                "reply": (parsed.get("reply") or "") + "\n\n🔒 *Note: You need Operations Tracker `editor` permission to save extracted tasks.*",
+                "intent": "restricted",
+                "restrictedModule": "operations",
+                "engineInfo": {"engine": "gemini", "model": model_used or DEFAULT_GEMINI_MODEL, "toolsUsed": ["multimodal_extract"]}
+            }
+        target_u = resolve_target_user_from_text(parsed.get("targetUserHint") or text, users, user)
+        t_uid = target_u.get("id")
+        t_uname = target_u.get("username")
+        t_fname = target_u.get("fullName") or t_uname
+        user_existing = [t for t in operations if t.get("userId") == t_uid]
+
+        proposed = []
+        for idx, item in enumerate(extracted_tasks, 1):
+            title = str(item.get("title") or "Extracted Deliverable").strip()
+            notes = str(item.get("notes") or "").strip()
+            st = str(item.get("status") or "Pending").strip()
+            if st not in ("Pending", "In Progress", "Completed", "On Hold"):
+                st = "Pending"
+            pri = str(item.get("priority") or "Medium").strip().title()
+            if pri not in ("Critical", "High", "Medium", "Low"):
+                pri = "Medium"
+            td = str(item.get("taskedDate") or today_str).strip() or today_str
+            cd = str(item.get("completedDate") or (td if st == "Completed" else "")).strip()
+            existing = find_matching_existing_task(title, notes, user_existing)
+            proposed.append({
+                "proposalId": f"prop_mm_{idx}_{uuid.uuid4().hex[:4]}",
+                "action": "update" if existing else "create",
+                "existingTaskId": existing.get("id") if existing else "",
+                "existingTaskNo": existing.get("no") if existing else None,
+                "existingTaskTitle": existing.get("title") if existing else "",
+                "userId": t_uid,
+                "ownerUsername": t_uname,
+                "assignedTo": t_fname,
+                "requestedBy": str(item.get("requestedBy") or user.get("fullName") or "Mr. Shameel").strip(),
+                "title": title,
+                "workstream": str(item.get("workstream") or infer_zaharan_workstream(title, "Office Operations")).strip(),
+                "type": "Multimodal Extracted Task",
+                "taskedDate": td,
+                "completedDate": cd,
+                "status": st,
+                "priority": pri,
+                "estimatedCost": str(item.get("estimatedCost") or "").strip(),
+                "notes": notes,
+                "isAutoFollowUp": False,
+                "actionTag": "Multimodal Intake"
+            })
+        return {
+            "reply": (parsed.get("reply") or f"Extracted **{len(proposed)} task(s)** from your attachment.") + "\n\nReview the extracted fields (including Estimated Cost & Dates) below and click **Approve & Apply Tasks**.",
+            "intent": "task_proposal",
+            "targetUser": {"id": t_uid, "username": t_uname, "fullName": t_fname, "role": target_u.get("role", "staff")},
+            "taskedDate": today_str,
+            "proposedTasks": proposed,
+            "existingUserTasks": [{"id": t.get("id"), "no": t.get("no"), "title": t.get("title"), "status": t.get("status")} for t in user_existing[:40]],
+            "engineInfo": {"engine": "gemini", "model": model_used or DEFAULT_GEMINI_MODEL, "toolsUsed": ["multimodal_extract"]}
+        }
+
+    if parsed.get("reply"):
+        return {
+            "reply": parsed.get("reply"),
+            "intent": "knowledge_response",
+            "engineInfo": {"engine": "gemini", "model": model_used or DEFAULT_GEMINI_MODEL, "toolsUsed": ["multimodal_qa"]}
+        }
+    return None
+
+
+def _build_gemini_tool_declarations(access):
+    """Builds strictly permission-scoped Gemini Function Calling tool declarations."""
+    mods = access.get("modules") or {}
+    decls = []
+
+    if mods.get("operations", {}).get("view"):
+        decls.extend([
+            {
+                "name": "search_operations",
+                "description": "Search Operations Tracker tasks by keyword, staff name, status, or workstream within the user's permitted scope.",
+                "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "query": {"type": "STRING", "description": "Keyword to match in title/notes/workstream"},
+                        "staff_name": {"type": "STRING", "description": "Optional staff name or username filter"},
+                        "status": {"type": "STRING", "description": "Optional status: Pending, In Progress, Completed, On Hold"},
+                        "workstream": {"type": "STRING", "description": "Optional workstream filter"},
+                        "limit": {"type": "INTEGER", "description": "Max items to return (default 12)"}
+                    }
+                }
+            },
+            {
+                "name": "aggregate_operations",
+                "description": "Compute exact Operations Tracker counts, breakdowns by workstream/staff/status/priority/month, total estimatedCost in LKR, and stale task counts.",
+                "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "group_by": {"type": "STRING", "description": "One of: workstream, staff, status, priority, month"},
+                        "staff_name": {"type": "STRING", "description": "Optional staff filter"},
+                        "status": {"type": "STRING", "description": "Optional status filter"},
+                        "month_filter": {"type": "STRING", "description": "Optional month filter like 'Nov-2026' or 'Dec'"}
+                    }
+                }
+            },
+            {
+                "name": "get_stale_and_compliance_tasks",
+                "description": "List open tasks ranked by age in days (stale/overdue tasks) and check ROC Form 20/13/BO 2/15 statutory working-day windows.",
+                "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "stale_days": {"type": "INTEGER", "description": "Age threshold in days (default 7)"}
+                    }
+                }
+            }
+        ])
+
+    if mods.get("operations", {}).get("edit"):
+        decls.append({
+            "name": "propose_task_operations",
+            "description": "Create an Approval Card proposing new tasks, updating/completing existing tasks with explicit completedDate, updating estimatedCost, or reassigning tasks to another user.",
+            "parameters": {
+                "type": "OBJECT",
+                "properties": {
+                    "target_user_hint": {"type": "STRING", "description": "Staff name or username who owns/receives the tasks"},
+                    "summary_message": {"type": "STRING", "description": "Short message shown above the approval card"},
+                    "tasks": {
+                        "type": "ARRAY",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "action": {"type": "STRING", "description": "'create' or 'update'"},
+                                "existingTaskNo": {"type": "INTEGER", "description": "Task # number if updating an existing task"},
+                                "title": {"type": "STRING"},
+                                "workstream": {"type": "STRING"},
+                                "status": {"type": "STRING", "description": "Pending, In Progress, Completed, On Hold"},
+                                "priority": {"type": "STRING", "description": "Critical, High, Medium, Low"},
+                                "taskedDate": {"type": "STRING", "description": "DD-MMM-YYYY"},
+                                "completedDate": {"type": "STRING", "description": "DD-MMM-YYYY or empty"},
+                                "estimatedCost": {"type": "STRING", "description": "e.g. 25,000 LKR"},
+                                "requestedBy": {"type": "STRING"},
+                                "notes": {"type": "STRING"}
+                            }
+                        }
+                    }
+                },
+                "required": ["tasks"]
+            }
+        })
+
+    if mods.get("customer_files", {}).get("view"):
+        decls.append({
+            "name": "search_customer_files",
+            "description": "Search Customer File Archive Database by company name, registration no, cupboard, or get archive overview stats.",
+            "parameters": {
+                "type": "OBJECT",
+                "properties": {
+                    "query": {"type": "STRING", "description": "Company name, PV number, or keyword (empty for overview stats)"},
+                    "cupboard": {"type": "STRING", "description": "Optional cupboard filter"}
+                }
+            }
+        })
+
+    if mods.get("financial_files", {}).get("view"):
+        decls.append({
+            "name": "search_financial_files",
+            "description": "Search Financial & Tax Register by entity name/TIN/director, or list compliance gaps (missing TIN/IRD PIN/SSID or pending audits).",
+            "parameters": {
+                "type": "OBJECT",
+                "properties": {
+                    "query": {"type": "STRING", "description": "Entity name, TIN, or keyword"},
+                    "missing_fields_only": {"type": "BOOLEAN", "description": "True to return missing TIN/PIN/SSID and pending filing analytics"}
+                }
+            }
+        })
+
+    if mods.get("payroll", {}).get("view"):
+        decls.append({
+            "name": "query_payroll_analytics",
+            "description": "Get corporate payroll summaries, EPF/ETF registration numbers, and month-over-month comparisons per company.",
+            "parameters": {
+                "type": "OBJECT",
+                "properties": {
+                    "company_query": {"type": "STRING", "description": "Optional company name or code filter"}
+                }
+            }
+        })
+
+    decls.append({
+        "name": "draft_communication",
+        "description": "Draft a copyable formal Email or WhatsApp message for a client, ROC, IRD, or staff member.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "channel": {"type": "STRING", "description": "'email' or 'whatsapp'"},
+                "recipient": {"type": "STRING"},
+                "subject": {"type": "STRING", "description": "Email subject (empty for WhatsApp)"},
+                "body": {"type": "STRING", "description": "Full ready-to-send message body"}
+            },
+            "required": ["channel", "recipient", "body"]
+        }
+    })
+
+    return [{"functionDeclarations": decls}]
+
+
+def run_gemini_tool_orchestrator(user, message, history, users, operations, customer_records, financial_records, payroll_records, enrich_payroll_fn=None, attachments=None, on_status=None):
+    """
+    Runs permission-scoped Gemini Function Calling (up to 3 tool rounds) to answer analytical,
+    multi-database, action-proposal, or drafting queries accurately.
+    Returns a response dict on success, or None to fall back cleanly to the offline engine.
+    """
+    if not get_gemini_api_key():
+        return None
+    access = get_user_access_summary(user)
+    is_exec = access["role"] in ("director", "admin")
+    today_str = datetime.date.today().strftime("%d-%b-%Y")
+
+    if on_status:
+        on_status("Routing query with SpillburgAI Tool Engine...")
+
+    users_summary = ", ".join([f"{u.get('fullName')} (@{u.get('username')})" for u in (users or [])])
+    sys_prompt = (
+        "You are SpillburgAI, the official corporate intelligence assistant for Spillburg Holdings (Pvt) Ltd "
+        "and Spillburg Vacation (Pvt) Ltd in Colombo, Sri Lanka.\n"
+        f"Today: {today_str}. Current User: {user.get('fullName')} (Role: {access['role'].upper()}).\n"
+        f"Team Roster: {users_summary}.\n"
+        "RULES:\n"
+        "1. Always call your database tools before answering questions about tasks, costs, overdue items, client files, TIN/IRD records, or payroll — NEVER fabricate numbers, TINs, EPF/ETF IDs, or salaries.\n"
+        "2. When the user wants to create/update/complete/reassign tasks or log costs, call `propose_task_operations` so the user gets an interactive Approval Card.\n"
+        "3. When the user wants to draft a WhatsApp message or formal Email, call `draft_communication`.\n"
+        "4. Present final answers in clean, executive-ready Markdown with clickable task references like `#12`."
+    )
+
+    contents = []
+    for h in (history or [])[-8:]:
+        role = "user" if h.get("role") == "user" else "model"
+        contents.append({"role": role, "parts": [{"text": str(h.get("content", ""))[:1500]}]})
+
+    user_parts = [{"text": message or "Please analyze the attached file."}]
+    if attachments:
+        for att in attachments:
+            b64 = att.get("base64") or ""
+            mtype = att.get("type", "image/jpeg")
+            if b64:
+                if "," in b64:
+                    b64 = b64.split(",", 1)[1]
+                user_parts.append({"inlineData": {"mimeType": mtype, "data": b64}})
+    contents.append({"role": "user", "parts": user_parts})
+
+    tools = _build_gemini_tool_declarations(access)
+    tools_used = []
+    nav_actions = []
+    model_used = None
+    scoped_ops = get_scoped_operations_for_user(user, operations) if access["modules"]["operations"]["view"] else []
+
+    for _round in range(3):
+        payload = {
+            "systemInstruction": {"parts": [{"text": sys_prompt}]},
+            "contents": contents,
+            "tools": tools,
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048, "thinkingConfig": {"thinkingBudget": 0}}
+        }
+        res_data, m_name, _err = call_gemini_api(payload, timeout=18)
+        if not res_data:
+            return None
+        model_used = m_name or model_used
+        cands = res_data.get("candidates") or []
+        if not cands:
+            return None
+        model_content = cands[0].get("content") or {}
+        parts = model_content.get("parts") or []
+        fn_calls = [p["functionCall"] for p in parts if "functionCall" in p]
+
+        if not fn_calls:
+            text_out = "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
+            if text_out:
+                return {
+                    "reply": text_out,
+                    "intent": "knowledge_response",
+                    "navActions": nav_actions[:5],
+                    "accessSummary": access,
+                    "engineInfo": {"engine": "gemini", "model": model_used or DEFAULT_GEMINI_MODEL, "toolsUsed": tools_used}
+                }
+            return None
+
+        contents.append({"role": "model", "parts": parts})
+        fn_response_parts = []
+
+        for fc in fn_calls:
+            fname = fc.get("name", "")
+            args = fc.get("args") or {}
+            tools_used.append(fname)
+            if on_status:
+                on_status(f"Running {fname.replace('_', ' ')}...")
+
+            result_obj = {}
+            if fname == "search_operations" and access["modules"]["operations"]["view"]:
+                q = str(args.get("query") or "").lower().strip()
+                st_f = str(args.get("status") or "").lower().strip()
+                ws_f = str(args.get("workstream") or "").lower().strip()
+                sf = str(args.get("staff_name") or "").lower().strip()
+                lim = min(int(args.get("limit") or 12), 25)
+                hits = []
+                for t in scoped_ops:
+                    if st_f and (t.get("status") or "").lower() != st_f:
+                        continue
+                    if ws_f and ws_f not in (t.get("workstream") or "").lower():
+                        continue
+                    if sf and sf not in f"{t.get('assignedTo','')} {t.get('ownerUsername','')}".lower():
+                        continue
+                    if q and q not in f"{t.get('title','')} {t.get('notes','')} {t.get('workstream','')} {t.get('requestedBy','')}".lower():
+                        continue
+                    hits.append({
+                        "no": t.get("no"), "id": t.get("id"), "title": t.get("title"), "status": t.get("status"),
+                        "priority": t.get("priority"), "workstream": t.get("workstream"), "assignedTo": t.get("assignedTo"),
+                        "requestedBy": t.get("requestedBy"), "taskedDate": t.get("taskedDate"),
+                        "completedDate": t.get("completedDate"), "estimatedCost": t.get("estimatedCost"),
+                        "notes": (t.get("notes") or "")[:240]
+                    })
+                result_obj = {"totalMatched": len(hits), "tasks": hits[:lim]}
+                nav_actions.append({"label": "Open Operations Tracker", "view": "operations", "forUser": "all" if is_exec else "me"})
+
+            elif fname == "aggregate_operations" and access["modules"]["operations"]["view"]:
+                result_obj = compute_operations_analytics(
+                    scoped_ops,
+                    group_by=str(args.get("group_by") or "workstream"),
+                    month_filter=args.get("month_filter"),
+                    staff_filter=args.get("staff_name"),
+                    status_filter=args.get("status")
+                )
+                nav_actions.append({"label": "Open Operations Tracker", "view": "operations", "forUser": "all" if is_exec else "me"})
+
+            elif fname == "get_stale_and_compliance_tasks" and access["modules"]["operations"]["view"]:
+                sd = int(args.get("stale_days") or 7)
+                sr = compute_stale_and_compliance_tasks(scoped_ops, stale_days=sd)
+                result_obj = {
+                    "openCount": sr["openCount"],
+                    "staleCount": sr["staleCount"],
+                    "topStaleTasks": sr["staleTasks"][:12],
+                    "statutoryRisks": sr["statutoryRisks"][:10]
+                }
+                nav_actions.append({"label": "Open Operations Tracker", "view": "operations", "forUser": "all" if is_exec else "me"})
+
+            elif fname == "search_customer_files" and access["modules"]["customer_files"]["view"]:
+                q = str(args.get("query") or "").lower().strip()
+                cup = str(args.get("cupboard") or "").lower().strip()
+                if not q and not cup:
+                    result_obj = compute_customer_archive_analytics(customer_records)
+                else:
+                    c_hits = []
+                    for r in customer_records:
+                        if cup and cup not in str(r.get("Cupboard", "")).lower():
+                            continue
+                        if q and q not in f"{r.get('Company Name','')} {r.get('Registration No','')} {r.get('Cupboard','')} {r.get('Box No','')}".lower():
+                            continue
+                        c_hits.append(r)
+                    result_obj = {"totalMatched": len(c_hits), "records": c_hits[:12]}
+                nav_actions.append({"label": "Open Customer Files DB", "view": "customer-files", "search": args.get("query") or ""})
+
+            elif fname == "search_financial_files" and access["modules"]["financial_files"]["view"]:
+                if args.get("missing_fields_only"):
+                    result_obj = compute_financial_audit_analytics(financial_records)
+                else:
+                    q = str(args.get("query") or "").lower().strip()
+                    f_hits = []
+                    for r in financial_records:
+                        if not q or q in f"{r.get('entityName','')} {r.get('tinNo','')} {r.get('regNo','')} {r.get('directorName','')} {r.get('filingStatus','')}".lower():
+                            f_hits.append({
+                                "entityName": r.get("entityName"), "regNo": r.get("regNo"), "tinNo": r.get("tinNo"),
+                                "irdPin": r.get("irdPin"), "ssid": r.get("ssid"), "directorName": r.get("directorName"),
+                                "filingStatus": r.get("filingStatus"), "notes": (r.get("notes") or "")[:180]
+                            })
+                    result_obj = {"totalMatched": len(f_hits), "records": f_hits[:12]}
+                nav_actions.append({"label": "Open Financial Files DB", "view": "financial-files", "search": args.get("query") or ""})
+
+            elif fname == "query_payroll_analytics" and access["modules"]["payroll"]["view"]:
+                result_obj = compute_payroll_analytics(payroll_records, enrich_payroll_fn=enrich_payroll_fn, company_query=args.get("company_query"))
+                nav_actions.append({"label": "Open Corporate Payroll", "view": "payroll"})
+
+            elif fname == "propose_task_operations" and access["modules"]["operations"]["edit"]:
+                raw_tasks = args.get("tasks") or []
+                t_hint = str(args.get("target_user_hint") or "").strip()
+                target_u = resolve_target_user_from_text(f"for {t_hint}", users, user) if (t_hint and is_exec) else user
+                t_uid = target_u.get("id")
+                t_uname = target_u.get("username")
+                t_fname = target_u.get("fullName") or t_uname
+                user_existing = [t for t in scoped_ops if t.get("userId") == t_uid] or scoped_ops
+                proposed = []
+                for idx, it in enumerate(raw_tasks, 1):
+                    ex_no = it.get("existingTaskNo")
+                    existing = find_matching_existing_task(
+                        str(it.get("title") or ""),
+                        str(it.get("notes") or ""),
+                        scoped_ops if is_exec else user_existing,
+                        explicit_task_no=ex_no
+                    )
+                    act = str(it.get("action") or ("update" if existing else "create")).lower()
+                    if act == "update" and not existing:
+                        act = "create"
+                    st = str(it.get("status") or (existing.get("status") if existing else "Pending"))
+                    if st not in ("Pending", "In Progress", "Completed", "On Hold"):
+                        st = "Pending"
+                    td = str(it.get("taskedDate") or (existing.get("taskedDate") if existing else today_str)) or today_str
+                    cd = str(it.get("completedDate") or (today_str if st == "Completed" else ""))
+                    proposed.append({
+                        "proposalId": f"prop_tool_{idx}_{uuid.uuid4().hex[:4]}",
+                        "action": act,
+                        "existingTaskId": existing.get("id") if existing else "",
+                        "existingTaskNo": existing.get("no") if existing else None,
+                        "existingTaskTitle": existing.get("title") if existing else "",
+                        "userId": t_uid,
+                        "ownerUsername": t_uname,
+                        "assignedTo": t_fname,
+                        "requestedBy": str(it.get("requestedBy") or (existing.get("requestedBy") if existing else user.get("fullName") or "Mr. Shameel")),
+                        "title": str(it.get("title") or (existing.get("title") if existing else "Operational Task")),
+                        "workstream": str(it.get("workstream") or (existing.get("workstream") if existing else "Office Operations")),
+                        "type": (existing.get("type") if existing else "Operational Task"),
+                        "taskedDate": td,
+                        "completedDate": cd,
+                        "status": st,
+                        "priority": str(it.get("priority") or (existing.get("priority") if existing else "Medium")),
+                        "estimatedCost": str(it.get("estimatedCost") or (existing.get("estimatedCost") if existing else "")),
+                        "notes": str(it.get("notes") or (existing.get("notes") if existing else "")),
+                        "isAutoFollowUp": False
+                    })
+                if proposed:
+                    return {
+                        "reply": str(args.get("summary_message") or f"Prepared **{len(proposed)} task change(s)** for **{t_fname}**. Review and click **Approve & Apply Tasks** below."),
+                        "intent": "task_proposal",
+                        "targetUser": {"id": t_uid, "username": t_uname, "fullName": t_fname, "role": target_u.get("role", "staff")},
+                        "taskedDate": today_str,
+                        "proposedTasks": proposed,
+                        "existingUserTasks": [{"id": t.get("id"), "no": t.get("no"), "title": t.get("title"), "status": t.get("status")} for t in user_existing[:40]],
+                        "engineInfo": {"engine": "gemini", "model": model_used or DEFAULT_GEMINI_MODEL, "toolsUsed": tools_used}
+                    }
+                result_obj = {"error": "No valid tasks provided"}
+
+            elif fname == "draft_communication":
+                draft_obj = {
+                    "channel": str(args.get("channel") or "email").lower(),
+                    "recipient": str(args.get("recipient") or "Recipient"),
+                    "subject": str(args.get("subject") or ""),
+                    "body": str(args.get("body") or "")
+                }
+                return {
+                    "reply": f"Drafted **{'WhatsApp message' if draft_obj['channel'] == 'whatsapp' else 'formal email'}** for **{draft_obj['recipient']}**. Review or copy below.",
+                    "intent": "draft_communication",
+                    "draftCommunication": draft_obj,
+                    "engineInfo": {"engine": "gemini", "model": model_used or DEFAULT_GEMINI_MODEL, "toolsUsed": tools_used}
+                }
+            else:
+                result_obj = {"error": "Permission denied or unsupported tool"}
+
+            fn_response_parts.append({
+                "functionResponse": {
+                    "name": fname,
+                    "response": {"result": result_obj}
+                }
+            })
+
+        contents.append({"role": "user", "parts": fn_response_parts})
+
+    return None
+
+
+def process_spillburg_ai_message(user, message, history, users, operations, customer_records, financial_records, payroll_records, enrich_payroll_fn=None, attachments=None, on_status=None):
+    """
+    Main entry point for POST /api/ai/chat & POST /api/ai/chat-stream.
     1. Checks SpillburgAI access permission.
-    2. Checks if the user requested a Cross-Module update (Customer Files / Financial Register).
-    3. Checks if the user pasted a task report or requested task creation/editing -> returns structured task proposal for approval.
-    4. Otherwise queries the permission-scoped knowledge base (with Morning Call Briefing & optional Gemini 2.5 Flash enhancement).
+    2. Handles Multimodal Attachments (voice notes, receipts, WhatsApp screenshots -> Approval Card).
+    3. Handles Cross-Module Updates, Broader Safe Write Actions (bulk complete w/ date, reassign, cost), and Draft Communications.
+    4. Handles Morning Call Proactive Briefing & multi-line WhatsApp work logs.
+    5. Routes analytical & conversational queries through Gemini Function Calling (permission-scoped), with full offline fallback.
     """
     if not can_user_access_spillburg_ai(user):
         return {
@@ -1879,15 +3343,64 @@ def process_spillburg_ai_message(user, message, history, users, operations, cust
             "restricted": True
         }, 403
 
-    # 1. Check for Cross-Module Update Proposal (Customer File DB or Financial Register)
+    if on_status:
+        on_status("Verifying module permissions...")
+
+    # 0. Multimodal Intake (Voice notes, receipts, WhatsApp screenshots)
+    if attachments:
+        if on_status:
+            on_status("Analyzing attached image / voice note...")
+        mm_res = analyze_multimodal_attachments(
+            user=user,
+            message=message,
+            attachments=attachments,
+            users=users,
+            operations=operations,
+            customer_records=customer_records,
+            financial_records=financial_records
+        )
+        if mm_res:
+            return {"success": True, **mm_res}, 200
+
+    # 1. Proactive 9:00 AM Morning Call Briefing (always deterministic + rich compliance alerts + WhatsApp drafts)
+    low = (message or "").strip().lower()
+    if any(k in low for k in ['morning call', 'daily briefing', 'morning briefing', 'compliance alert', 'standup']):
+        if not can_user_view_module(user, "operations"):
+            return {
+                "success": True,
+                "reply": "🔒 **Access Restricted — Operations Tracker**\n\nYour account does not have access to generate the Operations Morning Call Briefing.",
+                "intent": "restricted",
+                "restrictedModule": "operations"
+            }, 200
+        if on_status:
+            on_status("Scanning stale tasks & ROC statutory deadlines...")
+        brief = generate_morning_call_briefing(user, users, operations, customer_records, financial_records, payroll_records)
+        return {"success": True, **brief}, 200
+
+    # 2. Draft Email / WhatsApp Communication Card
+    draft_res = parse_draft_communication_intent(user, message, users, operations, customer_records, financial_records)
+    if draft_res:
+        return {"success": True, **draft_res}, 200
+
+    # 3. Cross-Module Update Proposal (Customer File DB or Financial Register)
     cross_prop = parse_ai_cross_module_intent(user, message, customer_records, financial_records)
     if cross_prop:
-        return {
-            "success": True,
-            **cross_prop
-        }, 200
+        cross_prop.setdefault("engineInfo", {"engine": "offline", "model": "deterministic", "toolsUsed": ["propose_register_update"]})
+        return {"success": True, **cross_prop}, 200
 
-    # 2. Check if message is a task log / task creation / task edit request
+    # 4. Broader Safe Write Actions (Bulk Complete w/ Date, Reassign Task, Update Estimated Cost)
+    adv_prop = parse_advanced_task_write_actions(user, message, users, operations)
+    if adv_prop:
+        if adv_prop.get("intent") == "task_proposal" and not can_user_edit_module(user, "operations"):
+            return {
+                "success": True,
+                "reply": "🔒 **Operations Edit Permission Required**\n\nYour account needs `editor` access for Operations to apply task updates.",
+                "intent": "restricted",
+                "restrictedModule": "operations"
+            }, 200
+        return {"success": True, **adv_prop}, 200
+
+    # 5. Structured Multi-line Work Log / Standard Task Intent Parser
     task_proposal = parse_ai_task_intent(user, message, users, operations)
     if task_proposal:
         if not can_user_edit_module(user, "operations"):
@@ -1901,13 +3414,30 @@ def process_spillburg_ai_message(user, message, history, users, operations, cust
                 "intent": "restricted",
                 "restrictedModule": "operations"
             }, 200
+        task_proposal.setdefault("engineInfo", {"engine": "offline", "model": "worklog-parser", "toolsUsed": ["parse_ai_task_intent"]})
+        return {"success": True, **task_proposal}, 200
 
-        return {
-            "success": True,
-            **task_proposal
-        }, 200
+    # 6. Gemini Permission-Scoped Tool Orchestrator (when API key is configured)
+    if get_gemini_api_key():
+        tool_res = run_gemini_tool_orchestrator(
+            user=user,
+            message=message,
+            history=history,
+            users=users,
+            operations=operations,
+            customer_records=customer_records,
+            financial_records=financial_records,
+            payroll_records=payroll_records,
+            enrich_payroll_fn=enrich_payroll_fn,
+            attachments=attachments,
+            on_status=on_status
+        )
+        if tool_res:
+            return {"success": True, **tool_res}, 200
 
-    # 3. Answer general / database query or Morning Call Briefing with strict permission filtering
+    # 7. Deterministic Offline Knowledge & Analytics Engine (with optional Gemini synthesis)
+    if on_status:
+        on_status("Querying corporate databases & analytics engine...")
     kb_res = answer_knowledge_query(
         user=user,
         message=message,
@@ -1920,10 +3450,7 @@ def process_spillburg_ai_message(user, message, history, users, operations, cust
         history=history,
         attachments=attachments
     )
-    return {
-        "success": True,
-        **kb_res
-    }, 200
+    return {"success": True, **kb_res}, 200
 
 
 # Curated baseline of Muhammad Zaharan's real task Title -> Notes examples across workstreams
@@ -1983,40 +3510,131 @@ def infer_zaharan_workstream(title, current_workstream=""):
     return current_workstream or "Office Operations"
 
 
-def _find_similar_zaharan_tasks(title, operations=None, limit=6):
-    """Finds the closest historical tasks written by Zaharan based on word overlap."""
-    t_words = set(re.findall(r"[a-z0-9]{3,}", (title or "").lower())) - {"the", "and", "for", "with", "from", "into", "new"}
+SHORT_DOMAIN_ACRONYMS = {
+    "bo", "fa", "pv", "rd", "hr", "it", "qr", "db", "ca", "uk", "sl", "sh", "sv", "hm",
+    "roc", "ird", "tin", "epf", "etf", "vat", "cit", "ntb", "hnb", "ndb", "boc", "edb",
+    "seo", "lkr", "gbp", "usd", "agm", "poa", "trc", "nic", "alp", "lpl", "tdl", "hmk",
+    "slfbc", "slgbc", "slajbc", "slcbc", "slmbc", "slrbc", "slusabc", "slitbc", "slbbc",
+    "sljapanbc", "cancham", "ramis", "sscl", "apit", "paye", "eroc", "basl", "iclp", "csm"
+}
+STOP_WORDS_NOTES = {
+    "the", "and", "for", "with", "from", "into", "new", "our", "all", "are", "was",
+    "this", "that", "have", "has", "been", "will", "can", "you", "your", "please"
+}
+
+
+def _tokenize_with_acronyms(text):
+    """Extracts meaningful tokens preserving 2+ char domain acronyms and 3+ char words."""
+    raw = re.findall(r"[a-z0-9]+", (text or "").lower())
+    tokens = []
+    for w in raw:
+        if w in STOP_WORDS_NOTES:
+            continue
+        if len(w) >= 3 or w in SHORT_DOMAIN_ACRONYMS:
+            tokens.append(w)
+    return tokens
+
+
+def _extract_bigrams(tokens):
+    if len(tokens) < 2:
+        return set()
+    return {f"{tokens[i]}_{tokens[i+1]}" for i in range(len(tokens) - 1)}
+
+
+def _find_similar_zaharan_tasks(title, operations=None, limit=6, owner_username=None):
+    """
+    Finds the closest historical tasks using hybrid TF-IDF + bigram + fuzzy difflib + acronym matching.
+    Prioritizes the requesting owner's historical tasks (with Zaharan's curated baseline as fallback).
+    """
+    query_tokens = _tokenize_with_acronyms(title)
+    query_set = set(query_tokens)
+    query_bigrams = _extract_bigrams(query_tokens)
     pool = []
     seen_titles = set()
+    owner_low = (owner_username or "").strip().lower()
 
     if operations:
-        for op in operations:
-            if (op.get("ownerUsername") or "").lower() == "zaharan":
+        # Prefer tasks from the current user/owner first, then Zaharan's tasks
+        preferred_owners = [o for o in [owner_low, "zaharan"] if o]
+        for target_owner in preferred_owners:
+            for op in operations:
+                if (op.get("ownerUsername") or "").strip().lower() != target_owner:
+                    continue
                 op_t = (op.get("title") or "").strip()
                 op_n = (op.get("notes") or "").strip()
                 op_ws = (op.get("workstream") or "").strip()
                 if not op_t or not op_n:
                     continue
-                # Skip old robotic AI fallback sentences so they don't pollute Zaharan's style
-                if any(bad in op_n.lower() for bad in ["execute deliverables for", "verify public responsiveness", "report completion status to management", "hand over vendor bill/receipt"]):
+                if any(bad in op_n.lower() for bad in [
+                    "execute deliverables for", "verify public responsiveness",
+                    "report completion status to management", "hand over vendor bill/receipt"
+                ]):
                     continue
                 if op_t.lower() not in seen_titles:
                     seen_titles.add(op_t.lower())
-                    pool.append((op_t, op_ws, op_n))
+                    pool.append((op_t, op_ws, op_n, target_owner == owner_low))
 
     for ex_t, ex_ws, ex_n in ZAHARAN_STYLE_EXAMPLES:
         if ex_t.lower() not in seen_titles:
             seen_titles.add(ex_t.lower())
-            pool.append((ex_t, ex_ws, ex_n))
+            pool.append((ex_t, ex_ws, ex_n, False))
 
+    if not pool:
+        return []
+
+    # Build lightweight IDF weights across the pool
+    doc_tokens_list = []
+    df = {}
+    for item_t, item_ws, item_n, _ in pool:
+        toks = _tokenize_with_acronyms(f"{item_t} {item_t} {item_n}")
+        tok_set = set(toks)
+        doc_tokens_list.append((toks, tok_set, _extract_bigrams(toks)))
+        for tok in tok_set:
+            df[tok] = df.get(tok, 0) + 1
+
+    total_docs = max(len(pool), 1)
     scored = []
-    for item_t, item_ws, item_n in pool:
-        item_words = set(re.findall(r"[a-z0-9]{3,}", (item_t + " " + item_n).lower()))
-        overlap = len(t_words & item_words)
-        scored.append((overlap, item_t, item_ws, item_n))
+    for idx, (item_t, item_ws, item_n, is_same_owner) in enumerate(pool):
+        toks, tok_set, doc_bigrams = doc_tokens_list[idx]
+        score = 0.0
+
+        # 1. Exact TF-IDF weighted overlap (acronyms get extra boost)
+        for q_tok in query_set:
+            idf = math.log((total_docs + 1.0) / (df.get(q_tok, 0) + 1.0)) + 1.0
+            if q_tok in tok_set:
+                boost = 1.6 if q_tok in SHORT_DOMAIN_ACRONYMS else 1.0
+                score += idf * boost
+            elif len(q_tok) >= 4:
+                # 2. Fuzzy typo match (e.g. 'intergrate' <-> 'integrate', 'beneficary' <-> 'beneficiary')
+                best_ratio = 0.0
+                for d_tok in tok_set:
+                    if abs(len(d_tok) - len(q_tok)) > 2:
+                        continue
+                    r = difflib.SequenceMatcher(None, q_tok, d_tok).ratio()
+                    if r > best_ratio:
+                        best_ratio = r
+                if best_ratio >= 0.78:
+                    score += idf * best_ratio * 0.85
+
+        # 3. Bigram phrase overlap bonus
+        if query_bigrams and doc_bigrams:
+            bi_overlap = len(query_bigrams & doc_bigrams)
+            score += bi_overlap * 2.2
+
+        # 4. Whole-title fuzzy similarity bonus
+        if title and item_t:
+            title_ratio = difflib.SequenceMatcher(None, title.lower(), item_t.lower()).ratio()
+            if title_ratio >= 0.45:
+                score += title_ratio * 2.0
+
+        # 5. Small preference for the user's own historical writing style
+        if is_same_owner and score > 0:
+            score += 0.35
+
+        scored.append((score, item_t, item_ws, item_n))
 
     scored.sort(key=lambda x: x[0], reverse=True)
-    selected = [x[1:] for x in scored[:limit] if x[0] > 0]
+    selected = [x[1:] for x in scored[:limit] if x[0] > 0.3]
     if len(selected) < limit:
         for _, item_t, item_ws, item_n in scored:
             if (item_t, item_ws, item_n) not in selected:
@@ -2026,44 +3644,135 @@ def _find_similar_zaharan_tasks(title, operations=None, limit=6):
     return selected
 
 
-def _lookup_entity_context_for_notes(title, existing_notes="", customer_records=None, financial_records=None):
-    """Finds any matching company/client in Customer DB or Financial DB mentioned in the title."""
+def lookup_entity_details_for_notes(title, existing_notes="", customer_records=None, financial_records=None):
+    """
+    Finds any matching company/client in Customer DB or Financial DB mentioned in the title or notes.
+    Correctly handles both Title Case keys ('Company Name', 'Registration No', 'Cupboard', 'Box No')
+    and camelCase keys. Returns (hint_string, detected_client_dict_or_None).
+    """
     combined = f"{title or ''} {existing_notes or ''}".lower()
-    tokens = [w for w in re.findall(r"[a-z0-9]{3,}", combined) if w not in {
+    ignore_tokens = {
         "the", "and", "for", "with", "from", "new", "create", "update", "review", "website", "report",
         "company", "profile", "corporate", "services", "sri", "lanka", "pvt", "ltd", "private", "limited",
         "business", "council", "design", "purchase", "quote", "follow", "check", "file", "files", "portal",
-        "spillburg", "holdings", "vacation", "logistics", "office", "task", "bank", "tax", "roc", "ird"
-    }]
+        "spillburg", "holdings", "vacation", "logistics", "office", "task", "bank", "tax", "roc", "ird",
+        "form", "annual", "return", "audit", "monthly", "sales", "email", "send", "prepare", "client",
+        "status", "completed", "pending", "progress", "hold", "notes", "work", "works", "today", "yesterday"
+    }
+    tokens = [w for w in re.findall(r"[a-z0-9]{3,}", combined) if w not in ignore_tokens]
     if not tokens:
-        return ""
+        return "", None
 
     hints = []
+    detected = None
+
+    def score_entity_name(name_str):
+        n_low = (name_str or "").strip().lower()
+        if not n_low or len(n_low) < 3:
+            return 0.0
+        # Direct full-name containment (ignoring pvt/ltd suffix)
+        n_core = re.sub(r'\b(pvt|ltd|private|limited|\(pvt\)|\(private\)|lanka|sri)\b', '', n_low).strip()
+        n_core = re.sub(r'\s+', ' ', n_core)
+        if len(n_core) >= 4 and n_core in combined:
+            return 10.0 + len(n_core) * 0.1
+        n_words = [w for w in re.findall(r"[a-z0-9]{3,}", n_core) if w not in ignore_tokens]
+        if not n_words:
+            return 0.0
+        matched = 0.0
+        for nw in n_words:
+            if len(nw) >= 4 and nw in combined:
+                matched += 2.0
+            else:
+                for tok in tokens:
+                    if len(tok) >= 4 and len(nw) >= 4 and abs(len(tok) - len(nw)) <= 2:
+                        if difflib.SequenceMatcher(None, tok, nw).ratio() >= 0.84:
+                            matched += 1.4
+                            break
+        if matched == 0:
+            return 0.0
+        # Require strong coverage for multi-word names to avoid false positives
+        coverage = matched / (len(n_words) * 2.0)
+        if len(n_words) >= 2 and coverage < 0.45:
+            return 0.0
+        return matched + coverage
+
     if customer_records:
+        best_c = None
+        best_c_score = 0.0
         for c in customer_records:
-            cname = (c.get("companyName") or "").strip()
-            if not cname:
-                continue
-            cname_low = cname.lower()
-            if any(tok in cname_low for tok in tokens if len(tok) >= 4):
-                reg = c.get("registrationNo") or ""
-                loc = f"{c.get('cupboardNo') or ''} / {c.get('boxNo') or ''}".strip(" /")
-                hints.append(f"Customer DB Match: {cname} (Reg: {reg}, Archive: {loc})")
-                break
+            cname = (c.get("Company Name") or c.get("companyName") or "").strip()
+            reg = (c.get("Registration No") or c.get("registrationNo") or "").strip()
+            sc = score_entity_name(cname)
+            if reg and len(reg) >= 4 and reg.lower() in combined:
+                sc = max(sc, 12.0)
+            if sc > best_c_score:
+                best_c_score = sc
+                best_c = c
+        if best_c and best_c_score >= 2.0:
+            cname = (best_c.get("Company Name") or best_c.get("companyName") or "").strip()
+            reg = (best_c.get("Registration No") or best_c.get("registrationNo") or "").strip()
+            cup = (best_c.get("Cupboard") or best_c.get("cupboardNo") or "").strip()
+            box = (best_c.get("Box No") or best_c.get("boxNo") or "").strip()
+            loc = f"{cup} / {box}".strip(" /")
+            hints.append(f"Customer DB Match: {cname}" + (f" (Reg: {reg}" if reg else " (") + (f", Archive: {loc})" if loc else ")").replace(" (, ", " (").replace(" ()", ""))
+            detected = {
+                "name": cname,
+                "source": "Customer DB",
+                "regNo": reg,
+                "archiveLocation": loc,
+                "tinNo": "",
+                "filingStatus": ""
+            }
 
     if financial_records:
+        best_f = None
+        best_f_score = 0.0
         for f in financial_records:
             ename = (f.get("entityName") or "").strip()
-            if not ename:
-                continue
-            ename_low = ename.lower()
-            if any(tok in ename_low for tok in tokens if len(tok) >= 4):
-                tin = f.get("tinNo") or ""
-                status = f.get("filingStatus") or ""
-                hints.append(f"Financial DB Match: {ename} (TIN: {tin}, Status: {status})")
-                break
+            tin = (f.get("tinNo") or "").strip()
+            sc = score_entity_name(ename)
+            if tin and len(tin) >= 5 and tin.lower() in combined:
+                sc = max(sc, 12.0)
+            if sc > best_f_score:
+                best_f_score = sc
+                best_f = f
+        if best_f and best_f_score >= 2.0:
+            ename = (best_f.get("entityName") or "").strip()
+            tin = (best_f.get("tinNo") or "").strip()
+            status = (best_f.get("filingStatus") or "").strip()
+            reg = (best_f.get("regNo") or "").strip()
+            hints.append(f"Financial DB Match: {ename} (TIN: {tin or 'Pending'}, Status: {status or 'Pending'})")
+            if detected and detected["name"].lower() in ename.lower() or (detected and ename.lower() in detected["name"].lower()):
+                detected["source"] = "Customer & Financial DB"
+                detected["tinNo"] = tin
+                detected["filingStatus"] = status
+                if not detected["regNo"] and reg:
+                    detected["regNo"] = reg
+            elif not detected:
+                detected = {
+                    "name": ename,
+                    "source": "Financial DB",
+                    "regNo": reg,
+                    "archiveLocation": "",
+                    "tinNo": tin,
+                    "filingStatus": status
+                }
 
-    return " | ".join(hints)
+    hint_str = " | ".join(hints)
+    if detected:
+        detected["summary"] = hint_str
+    return hint_str, detected
+
+
+def _lookup_entity_context_for_notes(title, existing_notes="", customer_records=None, financial_records=None):
+    """Backward-compatible wrapper returning only the entity context string."""
+    hint_str, _ = lookup_entity_details_for_notes(
+        title,
+        existing_notes=existing_notes,
+        customer_records=customer_records,
+        financial_records=financial_records
+    )
+    return hint_str
 
 
 def _synthesize_zaharan_style_note(clean_title, workstream="", requestedBy="", existing_notes="", mode="auto"):
@@ -2244,85 +3953,370 @@ def _synthesize_zaharan_style_note(clean_title, workstream="", requestedBy="", e
     return f"Prepare and complete {t}" + (f" ({workstream})" if workstream and workstream not in ["Office Operations", "Operational Task"] else "")
 
 
-def generate_task_action_notes(title, workstream="", requestedBy="", existingNotes="", mode="auto", user=None, operations=None, customer_records=None, financial_records=None):
+def infer_task_priority(title, notes="", workstream=""):
+    """Deterministically infers task priority ('Critical', 'High', 'Medium', 'Low')."""
+    combined = f"{title or ''} {notes or ''}".lower()
+    if any(k in combined for k in ["urgent", "critical", "asap", "immediate", "emergency", "overdue", "deadline today", "penalty", "surcharge", "system down", "system error"]):
+        return "Critical"
+    if any(k in combined for k in [
+        "roc", "form 20", "form 15", "form 13", "bo 2", "bo2", "ird", "ramis", "epf", "etf", "salary",
+        "salaries", "payroll", "fund transfer", "bank", "cheque", "audit", "tax", "vat", "apit",
+        "director", "renewal", "renew", "domain", "expiry", "expire", "approval", "final approval"
+    ]):
+        return "High"
+    if any(k in combined for k in ["optional", "later", "low priority", "minor", "backlog", "idea", "someday"]):
+        return "Low"
+    return "Medium"
+
+
+def infer_estimated_next_step(title, status="", workstream="", detected_client=None):
+    """Provides a concise, practical suggested next step for One-Click Smart Fill."""
+    t_low = (title or "").lower()
+    st_low = (status or "").lower()
+    if st_low == "completed":
+        return "Confirm handover / archive completion confirmation"
+    if any(k in t_low for k in ["quote", "purchase", "buy", "cartridge", "battery", "laptop", "printer", "monitor"]):
+        return "Compare 2-3 vendor quotes and obtain director approval before purchase"
+    if any(k in t_low for k in ["roc", "form 20", "form 15", "form 13", "bo 2", "incorporat"]):
+        return "Verify eROC portal submission status and statutory working-day deadline"
+    if any(k in t_low for k in ["ird", "tin", "ramis", "tax", "audit"]):
+        return "Check IRD RAMIS status and confirm supporting schedules with accounting"
+    if any(k in t_low for k in ["website", "domain", "hosting", "email"]):
+        return "Verify live deployment, DNS/SSL propagation, and send confirmation link"
+    if any(k in t_low for k in ["design", "presentation", "profile", "infographic", "brochure", "banner", "logo", "card"]):
+        return "Share draft creative for management review and finalize export files"
+    if detected_client and detected_client.get("archiveLocation"):
+        return f"Pull physical file from {detected_client['archiveLocation']} if original signatures are needed"
+    return "Confirm requirements with requester and update tracker upon next milestone"
+
+
+def extract_cost_from_text(text):
+    """Extracts an estimated LKR/USD/GBP cost string from free text (e.g. 'Rs. 25,000', '15000 LKR')."""
+    if not text:
+        return ""
+    patterns = [
+        r'(?:Rs\.?|LKR)\s*([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]{3,}(?:\.[0-9]{1,2})?)',
+        r'([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]{3,}(?:\.[0-9]{1,2})?)\s*(?:LKR|Rs\.?|rupees)\b',
+        r'((?:USD|GBP|\$|£)\s*[0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)'
+    ]
+    for idx, pat in enumerate(patterns):
+        m = re.search(pat, text, flags=re.I)
+        if m:
+            val = m.group(1).strip()
+            if idx < 2:
+                return f"{val} LKR"
+            return val
+    return ""
+
+
+def generate_task_smart_fill(
+    title,
+    workstream="",
+    requestedBy="",
+    existingNotes="",
+    mode="auto",
+    status="",
+    priority="",
+    taskedDate="",
+    completedDate="",
+    estimatedCost="",
+    user=None,
+    operations=None,
+    customer_records=None,
+    financial_records=None
+):
     """
-    Generates concise, natural task notes modeled directly on Muhammad Zaharan's real task writing style
-    in the Spillburg Operations Tracker.
-    - Learns from Zaharan's historical tasks (few-shot similarity matching).
-    - Injects matched Customer DB / Financial DB context if a specific client is named.
-    - Supports polishing draft shorthand ('auto'/'polish'), replacing ('replace'), or appending an 'Update - ' line ('append').
-    - Returns a dict with {'notes': str, 'suggestedWorkstream': str} or plain str for backward compatibility.
+    One-Click Smart Fill for Operations Tracker tasks:
+    - Uses valid active Gemini models via Structured JSON Output (responseMimeType='application/json').
+    - Uses hybrid TF-IDF + fuzzy + acronym similarity retrieval over historical tasks.
+    - Correctly resolves Customer DB ('Company Name', 'Registration No', 'Cupboard', 'Box No') & Financial DB matches.
+    - Returns structured dict:
+      { notes, suggestedWorkstream, suggestedPriority, detectedClient, estimatedNextStep,
+        similarExamplesCount, engineUsed, modelUsed, fallbackReason }.
     """
     clean_title = (title or "").strip()
-    suggested_ws = infer_zaharan_workstream(clean_title, workstream)
+    ws_from_rules = infer_zaharan_workstream(clean_title, workstream)
+    if ws_from_rules in ("Office Operations", "") and clean_title:
+        alt_ws, _ = classify_workstream_and_type(f"{clean_title} {existingNotes}")
+        if alt_ws and alt_ws != "Office Operations":
+            ws_from_rules = alt_ws
+
     if not clean_title:
-        return "Prepare and complete task with the details provided"
+        return {
+            "notes": "Prepare and complete task with the details provided",
+            "suggestedWorkstream": workstream or "Office Operations",
+            "suggestedPriority": priority or "Medium",
+            "detectedClient": None,
+            "estimatedNextStep": "Enter task title and details",
+            "similarExamplesCount": 0,
+            "engineUsed": "offline",
+            "modelUsed": "deterministic",
+            "fallbackReason": ""
+        }
 
     draft = (existingNotes or "").strip()
-    if mode == "append" and draft:
-        # Use Gemini or deterministic rule to append an 'Update - ...' line in Zaharan's style
-        pass
+    owner_uname = (user.get("username") if isinstance(user, dict) else None) or "zaharan"
+    similar_examples = _find_similar_zaharan_tasks(
+        clean_title,
+        operations=operations,
+        limit=7,
+        owner_username=owner_uname
+    )
+    entity_hint, detected_client = lookup_entity_details_for_notes(
+        clean_title,
+        existing_notes=draft,
+        customer_records=customer_records,
+        financial_records=financial_records
+    )
+    rule_priority = infer_task_priority(clean_title, draft, ws_from_rules)
+    rule_next_step = infer_estimated_next_step(clean_title, status=status, workstream=ws_from_rules, detected_client=detected_client)
 
-    similar_examples = _find_similar_zaharan_tasks(clean_title, operations=operations, limit=7)
-    entity_hint = _lookup_entity_context_for_notes(clean_title, existing_notes=draft, customer_records=customer_records, financial_records=financial_records)
-
+    fallback_reason = ""
     api_key = get_gemini_api_key()
     if api_key:
-        models_to_try = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"]
         examples_block = "\n".join([f"- Title: \"{ex_t}\" [{ex_ws}] -> Notes: \"{ex_n}\"" for ex_t, ex_ws, ex_n in similar_examples])
         sys_prompt = (
-            "You write task notes for Muhammad Zaharan in the Spillburg Holdings Operations Tracker.\n"
-            "CRITICAL STYLE RULES — Match Muhammad Zaharan's exact personal writing style from his earlier tasks:\n"
-            "1. Keep it SHORT, DIRECT, and NATURAL (typically 1 concise sentence, 7 to 20 words).\n"
-            "2. Start directly with an action verb or clear noun phrase (e.g. 'Review the website and find out shortcomings and suggestions', 'Quote and purchase a...', 'Create a company profile for...', 'Design social media banner with QR code for...', 'Research and compile...').\n"
-            "3. NEVER use stiff, robotic corporate AI phrases like 'Execute deliverables for...', 'Execute technical deliverables and content updates for...', 'verify public responsiveness, and report completion status to management', or 'document final completion in the operations tracker'.\n"
-            "4. Do NOT repeat 'as requested by ...' or 'Notes - Requested by ...' since Requested By is already a separate column in the table.\n"
-            "5. If the user already typed rough draft notes or extra details, keep every specific detail (names, countries, emails, dates, QR codes, languages) and format secondary remarks on a new line starting with 'Notes - ' or 'Update - ' just like Zaharan does.\n"
-            "6. Output ONLY the raw note text—no quotes, no markdown bolding, no intro text.\n\n"
-            f"EXAMPLES OF MUHAMMAD ZAHARAN'S REAL EARLIER TASKS:\n{examples_block}"
+            "You are the Smart Fill engine for the Spillburg Holdings Operations Tracker in Sri Lanka.\n"
+            "Return STRICT JSON ONLY with these exact keys:\n"
+            '{"notes": "...", "suggestedWorkstream": "...", "suggestedPriority": "Critical|High|Medium|Low", "estimatedNextStep": "..."}\n\n'
+            "STYLE RULES FOR `notes`:\n"
+            "1. Keep it SHORT, DIRECT, and NATURAL (1 concise sentence, 7 to 22 words, matching the team's practical style).\n"
+            "2. Start directly with an action verb or clear noun phrase.\n"
+            "3. NEVER use stiff robotic corporate filler like 'Execute deliverables for...', 'verify public responsiveness', or 'report completion status to management'.\n"
+            "4. Do NOT repeat 'as requested by ...' since Requested By is a separate column.\n"
+            "5. Preserve all specific details in the user's draft (names, countries, emails, amounts, QR codes, languages) and format secondary remarks on a new line starting with 'Notes - ' or 'Update - '.\n"
+            "6. If Status is 'Completed', reflect completion cleanly; if 'On Hold', reflect what it is waiting on.\n"
+            "7. For `suggestedWorkstream`, pick the best fit from: Office Operations, Procurement, Designing & Editing, Digital Marketing, R&D, Corporate Secretarial & ROC, Accounting & Audit, Payroll & Statutory, Banking & Treasury, Chamber & Business Councils, Archive & Records, IT & Infrastructure.\n"
+            "8. For `estimatedNextStep`, give 1 short practical follow-up step (under 16 words).\n\n"
+            f"SIMILAR HISTORICAL TASKS FOR STYLE REFERENCE:\n{examples_block}"
         )
         user_prompt_lines = [
             f"Task Title: {clean_title}",
-            f"Workstream: {suggested_ws or workstream or 'Office Operations'}",
+            f"Current Workstream: {workstream or ws_from_rules or 'Office Operations'}",
             f"Requested By: {requestedBy or 'Mr. Shameel'}",
+            f"Current Status: {status or 'Pending'}",
+            f"Current Priority: {priority or rule_priority}",
         ]
+        if taskedDate:
+            user_prompt_lines.append(f"Tasked Date: {taskedDate}")
+        if completedDate:
+            user_prompt_lines.append(f"Completed Date: {completedDate}")
+        if estimatedCost:
+            user_prompt_lines.append(f"Estimated Cost: {estimatedCost}")
         if entity_hint:
-            user_prompt_lines.append(f"Matched Company Context (include Reg No/TIN/Archive only if relevant): {entity_hint}")
+            user_prompt_lines.append(f"Matched Portal Client Context (include Reg No/TIN/Archive only if relevant): {entity_hint}")
         if draft and mode != "replace":
             if mode == "append":
-                user_prompt_lines.append(f"Existing Notes:\n{draft}\nInstruction: Keep the existing notes exactly as they are and append a new line starting with 'Update - ' summarizing the next step or progress.")
+                user_prompt_lines.append(f"Existing Notes:\n{draft}\nInstruction: Keep existing notes unchanged and append one concise line starting with 'Update - '.")
             else:
-                user_prompt_lines.append(f"User's Rough Draft Notes to Polish/Expand in Zaharan's Style:\n{draft}")
+                user_prompt_lines.append(f"User's Rough Draft Notes to Polish/Expand:\n{draft}")
 
         payload = {
             "systemInstruction": {"parts": [{"text": sys_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": "\n".join(user_prompt_lines)}]}],
-            "generationConfig": {"temperature": 0.25, "maxOutputTokens": 800, "thinkingConfig": {"thinkingBudget": 0}}
+            "generationConfig": {
+                "temperature": 0.25,
+                "maxOutputTokens": 600,
+                "responseMimeType": "application/json",
+                "thinkingConfig": {"thinkingBudget": 0}
+            }
         }
-        encoded = json.dumps(payload).encode("utf-8")
-        for m in models_to_try:
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
-                req = urllib.request.Request(url, data=encoded, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=10) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                    cand = data.get("candidates") or []
-                    if cand:
-                        text = cand[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
-                        if text:
-                            text = re.sub(r'^["\']|["\']$', '', text).strip()
-                            return text
-            except Exception:
-                continue
+        res_data, model_used, err = call_gemini_api(payload, timeout=12)
+        if res_data:
+            cands = res_data.get("candidates") or []
+            if cands:
+                raw_txt = cands[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
+                parsed = _extract_json_from_llm_text(raw_txt)
+                if isinstance(parsed, dict) and parsed.get("notes"):
+                    note_txt = re.sub(r'^["\']|["\']$', '', str(parsed.get("notes", "")).strip()).strip()
+                    pri_val = str(parsed.get("suggestedPriority") or rule_priority).strip().title()
+                    if pri_val not in ("Critical", "High", "Medium", "Low"):
+                        pri_val = rule_priority
+                    ws_val = str(parsed.get("suggestedWorkstream") or ws_from_rules or "Office Operations").strip()
+                    next_step = str(parsed.get("estimatedNextStep") or rule_next_step).strip()
+                    return {
+                        "notes": note_txt,
+                        "suggestedWorkstream": ws_val,
+                        "suggestedPriority": pri_val,
+                        "detectedClient": detected_client,
+                        "estimatedNextStep": next_step,
+                        "similarExamplesCount": len(similar_examples),
+                        "engineUsed": "gemini",
+                        "modelUsed": model_used or DEFAULT_GEMINI_MODEL,
+                        "fallbackReason": ""
+                    }
+                elif raw_txt:
+                    note_txt = re.sub(r'^["\']|["\']$', '', raw_txt).strip()
+                    return {
+                        "notes": note_txt,
+                        "suggestedWorkstream": ws_from_rules,
+                        "suggestedPriority": rule_priority,
+                        "detectedClient": detected_client,
+                        "estimatedNextStep": rule_next_step,
+                        "similarExamplesCount": len(similar_examples),
+                        "engineUsed": "gemini",
+                        "modelUsed": model_used or DEFAULT_GEMINI_MODEL,
+                        "fallbackReason": ""
+                    }
+        else:
+            fallback_reason = err or "Gemini request failed"
+    else:
+        fallback_reason = "Gemini API key not configured"
 
-    # Built-in Zaharan-Style Synthesizer (works 100% offline or without API key)
+    # Built-in Deterministic Smart Fill Synthesizer (works 100% offline)
     base_note = _synthesize_zaharan_style_note(
         clean_title,
-        workstream=suggested_ws or workstream,
+        workstream=ws_from_rules or workstream,
         requestedBy=requestedBy,
         existing_notes=draft,
         mode=mode
     )
-    if entity_hint and entity_hint not in base_note and any(k in clean_title.lower() for k in ["file", "roc", "tin", "ird", "tax", "epf", "etf", "form "]):
+    if entity_hint and entity_hint not in base_note and any(k in clean_title.lower() for k in ["file", "roc", "tin", "ird", "tax", "epf", "etf", "form ", "audit", "company", "profile"]):
         base_note = f"{base_note}\nNotes - {entity_hint}"
-    return base_note
+
+    return {
+        "notes": base_note,
+        "suggestedWorkstream": ws_from_rules or workstream or "Office Operations",
+        "suggestedPriority": rule_priority,
+        "detectedClient": detected_client,
+        "estimatedNextStep": rule_next_step,
+        "similarExamplesCount": len(similar_examples),
+        "engineUsed": "offline",
+        "modelUsed": "deterministic",
+        "fallbackReason": fallback_reason
+    }
+
+
+def generate_task_action_notes(title, workstream="", requestedBy="", existingNotes="", mode="auto", user=None, operations=None, customer_records=None, financial_records=None):
+    """Backward-compatible wrapper returning only the generated notes string."""
+    res = generate_task_smart_fill(
+        title=title,
+        workstream=workstream,
+        requestedBy=requestedBy,
+        existingNotes=existingNotes,
+        mode=mode,
+        user=user,
+        operations=operations,
+        customer_records=customer_records,
+        financial_records=financial_records
+    )
+    return res.get("notes", "")
+
+
+def parse_task_snippet_for_form(snippet, user=None, users=None, operations=None, customer_records=None, financial_records=None):
+    """
+    Parses a raw pasted WhatsApp message, email snippet, or instruction into structured
+    Add/Edit Task form fields: title, requestedBy, workstream, priority, status, taskedDate,
+    completedDate, estimatedCost, notes, detectedClient, assignedToUserId.
+    """
+    raw = (snippet or "").strip()
+    if not raw:
+        return {"error": "Please paste a WhatsApp message or email snippet first."}
+
+    today_str = datetime.date.today().strftime("%d-%b-%Y")
+    # Strip WhatsApp timestamp prefix like "[10/12/2026, 10:15 AM] Mr. Shameel:" or "From: Mr. Shameel"
+    sender_hint = ""
+    wa_m = re.match(r'^\[?\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?,?\s*\d{1,2}:\d{2}(?:\s*[AP]M)?\]?\s*[-–]?\s*([^:\n]{2,45}):\s*', raw, flags=re.I)
+    if wa_m:
+        sender_hint = wa_m.group(1).strip()
+        cleaned_body = raw[wa_m.end():].strip()
+    else:
+        from_m = re.search(r'(?im)^From:\s*([^\n<]{2,55})', raw)
+        if from_m:
+            sender_hint = from_m.group(1).strip().strip('"\'')
+        subj_m = re.search(r'(?im)^Subject:\s*(.+)$', raw)
+        cleaned_body = re.sub(r'(?im)^(?:From|To|Cc|Date|Sent):.*$', '', raw).strip()
+        if subj_m:
+            cleaned_body = re.sub(r'(?im)^Subject:\s*', '', cleaned_body).strip()
+
+    entity_hint, detected_client = lookup_entity_details_for_notes(
+        cleaned_body,
+        customer_records=customer_records,
+        financial_records=financial_records
+    )
+    fallback_date = extract_standard_date(raw)
+    fallback_cost = extract_cost_from_text(raw)
+    fallback_req = infer_requester_from_text(f"{sender_hint} {raw}", default_requester=sender_hint or (user.get("fullName") if isinstance(user, dict) else "Mr. Shameel"))
+    fallback_ws = infer_zaharan_workstream(cleaned_body, "")
+    if fallback_ws == "Office Operations":
+        alt_ws, _ = classify_workstream_and_type(cleaned_body)
+        if alt_ws:
+            fallback_ws = alt_ws
+    fallback_status, fallback_comp, fallback_pri = determine_status_and_priority(cleaned_body, tasked_date=fallback_date)
+    fallback_title = build_clean_task_title(cleaned_body)
+    fallback_notes = clean_item_notes(cleaned_body)
+    target_u = resolve_target_user_from_text(raw, users or [], user)
+    assigned_uid = target_u.get("id") if isinstance(target_u, dict) else ""
+
+    api_key = get_gemini_api_key()
+    if api_key:
+        users_roster = ", ".join([f"{u.get('fullName')} (@{u.get('username')}, id={u.get('id')})" for u in (users or [])])
+        sys_prompt = (
+            "You extract a single Operations Tracker task from a pasted WhatsApp message, email, or note for Spillburg Holdings (Sri Lanka).\n"
+            "Return STRICT JSON ONLY with these exact keys:\n"
+            '{"title":"...","requestedBy":"...","workstream":"...","priority":"Critical|High|Medium|Low",'
+            '"status":"Pending|In Progress|Completed|On Hold","taskedDate":"DD-MMM-YYYY","completedDate":"DD-MMM-YYYY or empty",'
+            '"estimatedCost":"e.g. 25,000 LKR or empty","notes":"concise action notes","assignedToUserId":"matching user id or empty"}\n'
+            f"Today's date is {today_str}. Use DD-MMM-YYYY format (e.g. {today_str}).\n"
+            f"Known Portal Users: {users_roster or 'N/A'}\n"
+            "Keep `title` concise (under 85 chars) and `notes` practical and natural with all key names/amounts/details preserved."
+        )
+        u_prompt = f"Pasted Message / Email:\n{raw}"
+        if entity_hint:
+            u_prompt += f"\n\nMatched Portal Client Context: {entity_hint}"
+        payload = {
+            "systemInstruction": {"parts": [{"text": sys_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": u_prompt}]}],
+            "generationConfig": {
+                "temperature": 0.15,
+                "maxOutputTokens": 700,
+                "responseMimeType": "application/json",
+                "thinkingConfig": {"thinkingBudget": 0}
+            }
+        }
+        res_data, model_used, _ = call_gemini_api(payload, timeout=14)
+        if res_data:
+            cands = res_data.get("candidates") or []
+            if cands:
+                raw_txt = cands[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
+                parsed = _extract_json_from_llm_text(raw_txt)
+                if isinstance(parsed, dict) and parsed.get("title"):
+                    st = str(parsed.get("status") or fallback_status).strip()
+                    if st not in ("Pending", "In Progress", "Completed", "On Hold"):
+                        st = fallback_status
+                    pr = str(parsed.get("priority") or fallback_pri).strip().title()
+                    if pr not in ("Critical", "High", "Medium", "Low"):
+                        pr = fallback_pri
+                    t_date = str(parsed.get("taskedDate") or fallback_date).strip() or today_str
+                    c_date = str(parsed.get("completedDate") or (t_date if st == "Completed" else "")).strip()
+                    return {
+                        "title": str(parsed.get("title")).strip(),
+                        "requestedBy": str(parsed.get("requestedBy") or fallback_req).strip(),
+                        "workstream": str(parsed.get("workstream") or fallback_ws).strip(),
+                        "priority": pr,
+                        "status": st,
+                        "taskedDate": t_date,
+                        "completedDate": c_date,
+                        "estimatedCost": str(parsed.get("estimatedCost") or fallback_cost).strip(),
+                        "notes": str(parsed.get("notes") or fallback_notes).strip(),
+                        "assignedToUserId": str(parsed.get("assignedToUserId") or assigned_uid).strip(),
+                        "detectedClient": detected_client,
+                        "engineUsed": "gemini",
+                        "modelUsed": model_used or DEFAULT_GEMINI_MODEL
+                    }
+
+    return {
+        "title": fallback_title,
+        "requestedBy": fallback_req,
+        "workstream": fallback_ws,
+        "priority": fallback_pri,
+        "status": fallback_status,
+        "taskedDate": fallback_date,
+        "completedDate": fallback_comp,
+        "estimatedCost": fallback_cost,
+        "notes": fallback_notes,
+        "assignedToUserId": assigned_uid,
+        "detectedClient": detected_client,
+        "engineUsed": "offline",
+        "modelUsed": "deterministic"
+    }

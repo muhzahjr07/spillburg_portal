@@ -5774,6 +5774,27 @@ function openAddOperationModal() {
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
+      <!-- Quick Paste WhatsApp / Email -> Auto-Fill Form -->
+      <div class="rounded-xl border border-purple-200 bg-purple-50/50 overflow-hidden">
+        <button type="button" onclick="toggleTaskSnippetPanel('mOpsSnippetPanel')" class="w-full px-3 py-2 flex items-center justify-between text-left hover:bg-purple-100/50 transition cursor-pointer">
+          <span class="flex items-center gap-1.5 font-semibold text-purple-800 text-[11px]">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5 text-purple-600"></i>
+            <span>Paste WhatsApp / Email to Auto-Fill Form</span>
+          </span>
+          <span class="text-[10px] font-semibold text-purple-600 bg-white px-2 py-0.5 rounded-full border border-purple-200">Smart Extract</span>
+        </button>
+        <div id="mOpsSnippetPanel" class="hidden px-3 pb-3 pt-1 space-y-2 border-t border-purple-200/70 bg-white/80">
+          <textarea id="mOpsSnippetInput" rows="3" placeholder="Paste any WhatsApp message or email instruction here (e.g. 'From: Mr. Shameel — Please quote Canon G3010 ink cartridge ~Rs. 14,500 by tomorrow for Spillburg Vacation')..." class="w-full px-2.5 py-2 bg-slate-50 border border-purple-200 rounded-xl text-xs text-slate-800 focus:bg-white focus:outline-none focus:border-purple-500"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] text-slate-500">Extracts Title, Requester, Workstream, Priority, Cost, Date &amp; Notes</span>
+            <button type="button" id="btnParseOpsSnippet" onclick="parseAndFillTaskSnippet('mOpsSnippetInput', 'btnParseOpsSnippet', 'add')" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold text-[11px] flex items-center gap-1.5 shadow-2xs transition cursor-pointer">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Auto-Fill Form</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <form onsubmit="submitAddOperation(event)" class="space-y-3">
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Task / Procurement Item *</label>
@@ -5881,13 +5902,14 @@ function openAddOperationModal() {
               <button type="button" onclick="appendTaskUpdatePrefix('mOpsNotes')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-[11px] flex items-center gap-1 transition cursor-pointer" title="Insert 'Update - ' or 'Notes - ' line">
                 <span>+ Update Line</span>
               </button>
-              <button type="button" id="btnGenOpsNotes" onclick="generateTaskNotes('mOpsTitle', 'mOpsNotes', 'mOpsWorkstream', 'mOpsRequestedBy', 'btnGenOpsNotes', 'btnUndoOpsNotes')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-[11px] flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Generate or polish notes in Zaharan's concise tracker style">
+              <button type="button" id="btnGenOpsNotes" onclick="generateTaskNotes('mOpsTitle', 'mOpsNotes', 'mOpsWorkstream', 'mOpsRequestedBy', 'btnGenOpsNotes', 'btnUndoOpsNotes', 'auto', { statusId: 'mOpsStatus', priorityId: 'mOpsPriority', taskedDateId: 'mOpsTaskedDate', completedDateId: 'mOpsCompletedDate', costId: 'mOpsCost', metaId: 'mOpsSmartFillMeta' })" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-[11px] flex items-center gap-1 transition shadow-2xs cursor-pointer" title="One-Click Smart Fill: notes, workstream, priority &amp; client context">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
-                <span>⚡ Generate Notes</span>
+                <span>⚡ Smart Fill Notes</span>
               </button>
             </div>
           </div>
-          <textarea id="mOpsNotes" rows="3" placeholder="Write rough keywords or click ⚡ Generate Notes..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500"></textarea>
+          <textarea id="mOpsNotes" rows="3" placeholder="Write rough keywords or click ⚡ Smart Fill Notes..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500"></textarea>
+          <div id="mOpsSmartFillMeta" class="hidden mt-1.5 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-slate-700 space-y-1"></div>
         </div>
 
         <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
@@ -6142,13 +6164,14 @@ function openEditOperationModal(taskId) {
               <button type="button" onclick="appendTaskUpdatePrefix('mEditOpsNotes')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-[11px] flex items-center gap-1 transition cursor-pointer" title="Insert 'Update - ' or 'Notes - ' line">
                 <span>+ Update Line</span>
               </button>
-              <button type="button" id="btnEditGenOpsNotes" onclick="generateTaskNotes('mEditOpsTitle', 'mEditOpsNotes', 'mEditOpsWorkstream', 'mEditOpsReq', 'btnEditGenOpsNotes', 'btnUndoEditOpsNotes')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-[11px] flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Generate or polish notes in Zaharan's concise tracker style">
+              <button type="button" id="btnEditGenOpsNotes" onclick="generateTaskNotes('mEditOpsTitle', 'mEditOpsNotes', 'mEditOpsWorkstream', 'mEditOpsReq', 'btnEditGenOpsNotes', 'btnUndoEditOpsNotes', 'auto', { statusId: 'mEditOpsStatus', priorityId: 'mEditOpsPriority', taskedDateId: 'mEditOpsTaskedDate', completedDateId: 'mEditOpsCompletedDate', costId: 'mEditOpsCost', metaId: 'mEditOpsSmartFillMeta' })" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-[11px] flex items-center gap-1 transition shadow-2xs cursor-pointer" title="One-Click Smart Fill: notes, workstream, priority &amp; client context">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
-                <span>⚡ Generate Notes</span>
+                <span>⚡ Smart Fill Notes</span>
               </button>
             </div>
           </div>
           <textarea id="mEditOpsNotes" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">${task.notes || ''}</textarea>
+          <div id="mEditOpsSmartFillMeta" class="hidden mt-1.5 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-slate-700 space-y-1"></div>
         </div>
 
         <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
@@ -9618,8 +9641,12 @@ let spillburgAiHistory = [];
 let spillburgAiProposals = {};
 let spillburgAiCrossProposals = {};
 let spillburgAiIsThinking = false;
+let spillburgAiThinkingStatus = 'Querying corporate database & generating verified response';
+let spillburgAiStreamingText = '';
 let spillburgAiContext = null;
 let spillburgAiLoadedUserId = null;
+let spillburgAiThreads = [];
+let spillburgAiActiveThreadId = '';
 
 function getSpillburgAiStorageKey() {
   const uid = currentUser?.id || currentUser?.username || 'guest';
@@ -9979,6 +10006,7 @@ function renderAiTaskProposalCard(cardId) {
                   <span>Item #${idx + 1}</span>
                 </label>
                 ${t.isAutoFollowUp ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">🔔 Auto Follow-Up Reminder</span>` : ''}
+                ${t.actionTag ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">${escapeHtml(t.actionTag)}</span>` : ''}
                 ${t.action === 'update' && t.existingTaskNo ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">Matched Task #${t.existingTaskNo}</span>` : ''}
               </div>
 
@@ -10015,7 +10043,7 @@ function renderAiTaskProposalCard(cardId) {
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Requested By</label>
                 <input type="text" id="aiTaskReq_${cardId}_${idx}" value="${escapeHtml(t.requestedBy || 'Mr. Shameel')}" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800">
@@ -10036,6 +10064,10 @@ function renderAiTaskProposalCard(cardId) {
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Completed Date</label>
                 <input type="text" id="aiTaskCompDate_${cardId}_${idx}" value="${escapeHtml(t.completedDate)}" placeholder="DD-MMM-YYYY" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Est. Cost (LKR)</label>
+                <input type="text" id="aiTaskCost_${cardId}_${idx}" value="${escapeHtml(t.estimatedCost || '')}" placeholder="e.g. 15,000 LKR" class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono text-emerald-800">
               </div>
             </div>
 
@@ -10108,19 +10140,21 @@ async function approveAiTasksProposal(cardId) {
     const priority = document.getElementById(`aiTaskPri_${cardId}_${i}`)?.value || tasks[i].priority;
     const taskedDate = document.getElementById(`aiTaskDate_${cardId}_${i}`)?.value.trim() || tasks[i].taskedDate;
     const completedDate = document.getElementById(`aiTaskCompDate_${cardId}_${i}`)?.value.trim() || '';
+    const estimatedCost = document.getElementById(`aiTaskCost_${cardId}_${i}`)?.value.trim() ?? (tasks[i].estimatedCost || '');
     const notes = document.getElementById(`aiTaskNotes_${cardId}_${i}`)?.value.trim() || '';
 
     selectedTasks.push({
       action,
       existingTaskId,
-      userId: targetUserId,
+      userId: tasks[i].userId && tasks[i].actionTag && tasks[i].actionTag.startsWith('Reassign') ? tasks[i].userId : targetUserId,
       title,
       workstream,
       type: tasks[i].type || 'Operational Task',
       status,
       priority,
       taskedDate,
-      completedDate: status === 'Completed' && !completedDate ? taskedDate : completedDate,
+      completedDate: status === 'Completed' && !completedDate ? getTodayFormatted() : completedDate,
+      estimatedCost,
       requestedBy,
       notes
     });
@@ -10212,6 +10246,8 @@ function openGeminiConfigModal() {
   const c = document.getElementById('modalContent');
   if (!c) return;
   const isConfigured = spillburgAiContext?.access?.geminiConfigured;
+  const currentModel = spillburgAiContext?.access?.geminiModel || 'gemini-3.5-flash';
+  const models = spillburgAiContext?.access?.availableGeminiModels || ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-lite-latest'];
   c.innerHTML = `
     <div class="space-y-4 text-xs">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200">
@@ -10220,24 +10256,33 @@ function openGeminiConfigModal() {
             <i data-lucide="key" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="font-display font-bold text-base text-slate-900">Configure Gemini 3.5 Flash API Key</h3>
+            <h3 class="font-display font-bold text-base text-slate-900">Configure SpillburgAI Gemini Engine</h3>
             <span class="text-[10px] font-semibold ${isConfigured ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-slate-600 bg-slate-100 border-slate-200'} px-2 py-0.5 rounded border">
-              Status: ${isConfigured ? 'Gemini 3.5 Flash Active' : 'Using Built-In Hybrid Engine'}
+              Status: ${isConfigured ? `Active (${escapeHtml(currentModel)})` : 'Using Built-In Offline Corporate Engine'}
             </span>
           </div>
         </div>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <p class="text-slate-600 leading-relaxed">
-        SpillburgAI includes a built-in corporate intelligence &amp; WhatsApp work-log parser that works with zero external setup. Optionally enter a Google Gemini API Key (<code class="font-mono bg-slate-100 px-1 rounded">gemini-2.5-flash</code>) to enable conversational synthesis on top of your permission-scoped portal records.
+        SpillburgAI includes an offline corporate intelligence, analytics &amp; work-log engine with zero external setup. Configure a Google Gemini API Key and select your preferred model to unlock live Function Calling, multimodal receipt/voice extraction, and Smart Fill JSON output.
       </p>
       <div>
-        <label class="block text-[11px] font-bold text-slate-700 mb-1">Google Gemini API Key</label>
-        <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:border-purple-500 focus:outline-none">
+        <label class="block text-[11px] font-bold text-slate-700 mb-1">Active Gemini Model</label>
+        <select id="geminiModelSelect" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-semibold text-slate-900 focus:bg-white focus:border-purple-500 focus:outline-none">
+          ${models.map(m => `<option value="${escapeHtml(m)}" ${m === currentModel ? 'selected' : ''}>${escapeHtml(m)}${m === 'gemini-3.5-flash' ? ' (Recommended — Fast & Balanced)' : (m === 'gemini-3.8-flash' ? ' (Deep Reasoning)' : (m === 'gemini-3.5-flash-lite' ? ' (Ultra-Fast / High Quota)' : ''))}</option>`).join('')}
+        </select>
       </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-        <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Cancel</button>
-        <button type="button" onclick="saveGeminiConfigKey()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-xs">Save API Key</button>
+      <div>
+        <label class="block text-[11px] font-bold text-slate-700 mb-1">Google Gemini API Key ${isConfigured ? '<span class="font-normal text-emerald-700">(Leave blank to keep saved key)</span>' : ''}</label>
+        <input type="password" id="geminiApiKeyInput" placeholder="${isConfigured ? '•••••••••••• (saved — leave blank to keep)' : 'AIzaSy...'}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:border-purple-500 focus:outline-none">
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        ${isConfigured ? `<button type="button" onclick="saveGeminiConfigKey(true)" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-[11px] cursor-pointer">Clear Key</button>` : '<span></span>'}
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Cancel</button>
+          <button type="button" onclick="saveGeminiConfigKey(false)" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-xs cursor-pointer">Save Configuration</button>
+        </div>
       </div>
     </div>
   `;
@@ -10245,8 +10290,10 @@ function openGeminiConfigModal() {
   if (window.lucide) lucide.createIcons();
 }
 
-async function saveGeminiConfigKey() {
-  const key = document.getElementById('geminiApiKeyInput')?.value.trim() || '';
+async function saveGeminiConfigKey(clearKey = false) {
+  const key = clearKey ? '' : (document.getElementById('geminiApiKeyInput')?.value.trim() || '');
+  const model = document.getElementById('geminiModelSelect')?.value || 'gemini-3.5-flash';
+  const keepExistingKey = !clearKey && !key && Boolean(spillburgAiContext?.access?.geminiConfigured);
   try {
     const res = await fetch('/api/ai/config', {
       method: 'POST',
@@ -10254,17 +10301,18 @@ async function saveGeminiConfigKey() {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${authToken}`
       },
-      body: JSON.stringify({ geminiApiKey: key })
+      body: JSON.stringify({ geminiApiKey: key, geminiModel: model, keepExistingKey })
     });
     const data = await res.json();
     if (data.success) {
       closeModal();
+      showPortalToast(data.geminiConfigured ? `SpillburgAI updated (${data.geminiModel})` : 'Switched to Offline Corporate Engine', 'success');
       await renderSpillburgAI(document.getElementById('mainContent'));
     } else {
-      alert(data.error || 'Failed to save API key');
+      alert(data.error || 'Failed to save AI configuration');
     }
   } catch (e) {
-    alert('Error saving API key: ' + e.message);
+    alert('Error saving AI configuration: ' + e.message);
   }
 }
 
@@ -10274,6 +10322,124 @@ function sendQuickAiPrompt(text) {
     input.value = text;
   }
   sendSpillburgAiMessage();
+}
+
+function renderAiEngineBadge(engineInfo) {
+  if (!engineInfo) return '<span>SpillburgAI &middot; Permission-Verified Response</span>';
+  const isGem = engineInfo.engine === 'gemini';
+  const tools = Array.isArray(engineInfo.toolsUsed) && engineInfo.toolsUsed.length
+    ? ` &middot; Tools: ${engineInfo.toolsUsed.slice(0, 3).map(t => t.replace(/_/g, ' ')).join(', ')}`
+    : '';
+  const badgeClass = isGem
+    ? 'bg-purple-50 text-purple-700 border-purple-200'
+    : 'bg-slate-100 text-slate-600 border-slate-200';
+  const label = isGem
+    ? `⚡ ${escapeHtml(engineInfo.model || 'gemini-3.5-flash')}`
+    : `🛡️ Offline Engine (${escapeHtml(engineInfo.model || 'deterministic')})`;
+  return `
+    <span class="inline-flex items-center gap-1.5 flex-wrap">
+      <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${badgeClass}">${label}</span>
+      <span class="text-[10px] text-slate-400">${escapeHtml(tools)}</span>
+    </span>
+  `;
+}
+
+function renderAiStaffFollowUpChips(staffFollowUps, msgIdx) {
+  if (!Array.isArray(staffFollowUps) || staffFollowUps.length === 0) return '';
+  return `
+    <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-1.5">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1">
+        <i data-lucide="message-circle" class="w-3 h-3"></i>
+        <span>1-Click WhatsApp Follow-Up Drafts</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        ${staffFollowUps.map((sf, sIdx) => `
+          <button type="button" onclick="copyStaffFollowUpText(${msgIdx}, ${sIdx}, this)"
+            class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer"
+            title="Copy tailored WhatsApp follow-up message for ${escapeHtml(sf.fullName)}">
+            <i data-lucide="copy" class="w-3 h-3 text-emerald-600"></i>
+            <span>Follow-Up ${escapeHtml(sf.fullName.split(' ')[0])} (${sf.openCount} open${sf.staleCount ? ` · ${sf.staleCount} stale` : ''})</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+async function copyStaffFollowUpText(msgIdx, staffIdx, btnEl) {
+  const msg = spillburgAiHistory[msgIdx];
+  const sf = msg?.staffFollowUps?.[staffIdx];
+  if (!sf || !sf.whatsappText) return;
+  try {
+    await navigator.clipboard.writeText(sf.whatsappText);
+    showPortalToast(`Copied WhatsApp follow-up for ${sf.fullName}!`, 'success');
+    if (btnEl) {
+      const orig = btnEl.innerHTML;
+      btnEl.innerHTML = `<i data-lucide="check" class="w-3 h-3 text-emerald-600"></i><span>Copied!</span>`;
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { btnEl.innerHTML = orig; if (window.lucide) lucide.createIcons(); }, 1800);
+    }
+  } catch (e) {
+    alert(sf.whatsappText);
+  }
+}
+
+function renderAiDraftCommunicationCard(draft, msgIdx) {
+  if (!draft || !draft.body) return '';
+  const isWa = (draft.channel || '').toLowerCase() === 'whatsapp';
+  return `
+    <div class="mt-3 rounded-2xl border ${isWa ? 'border-emerald-300' : 'border-blue-300'} bg-white shadow-sm overflow-hidden text-xs">
+      <div class="${isWa ? 'bg-gradient-to-r from-emerald-600 to-teal-600' : 'bg-gradient-to-r from-blue-700 to-indigo-700'} text-white px-4 py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold text-xs">
+          <i data-lucide="${isWa ? 'message-square' : 'mail'}" class="w-4 h-4"></i>
+          <span>${isWa ? 'WhatsApp Message Draft' : 'Formal Email Draft'} — Ready to Copy</span>
+        </div>
+        <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded font-semibold">To: ${escapeHtml(draft.recipient || 'Recipient')}</span>
+      </div>
+      <div class="p-3.5 space-y-2.5 bg-slate-50/50">
+        ${!isWa ? `
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Subject</label>
+            <input type="text" id="aiDraftSubj_${msgIdx}" value="${escapeHtml(draft.subject || '')}" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-900">
+          </div>
+        ` : ''}
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Message Body (Editable)</label>
+          <textarea id="aiDraftBody_${msgIdx}" rows="6" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-purple-500">${escapeHtml(draft.body)}</textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="copyAiDraftCommunication(${msgIdx}, ${isWa})" class="px-3.5 py-1.5 rounded-xl ${isWa ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'} text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs transition cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>${isWa ? 'Copy for WhatsApp' : 'Copy Email'}</span>
+          </button>
+          ${!isWa ? `
+            <button type="button" onclick="openAiDraftMailto(${msgIdx})" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Open in Mail App</span>
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function copyAiDraftCommunication(msgIdx, isWa) {
+  const subj = document.getElementById(`aiDraftSubj_${msgIdx}`)?.value || '';
+  const body = document.getElementById(`aiDraftBody_${msgIdx}`)?.value || '';
+  const full = !isWa && subj ? `Subject: ${subj}\n\n${body}` : body;
+  try {
+    await navigator.clipboard.writeText(full);
+    showPortalToast(isWa ? 'WhatsApp draft copied!' : 'Email draft copied!', 'success');
+  } catch (e) {
+    alert(full);
+  }
+}
+
+function openAiDraftMailto(msgIdx) {
+  const subj = document.getElementById(`aiDraftSubj_${msgIdx}`)?.value || '';
+  const body = document.getElementById(`aiDraftBody_${msgIdx}`)?.value || '';
+  window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }
 
 function renderSpillburgAiMessagesList() {
@@ -10296,9 +10462,11 @@ function renderSpillburgAiMessagesList() {
             <div>${formatAiMarkdown(m.content)}</div>
             ${m.proposalCardId ? renderAiTaskProposalCard(m.proposalCardId) : ''}
             ${m.crossCardId ? renderAiCrossModuleCard(m.crossCardId) : ''}
+            ${m.draftCommunication ? renderAiDraftCommunicationCard(m.draftCommunication, idx) : ''}
+            ${m.staffFollowUps ? renderAiStaffFollowUpChips(m.staffFollowUps, idx) : ''}
             ${m.navActions ? renderAiNavChips(m.navActions) : ''}
-            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-              <span>SpillburgAI &middot; Permission-Verified Response</span>
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+              ${renderAiEngineBadge(m.engineInfo)}
               <button type="button" onclick="copyAiMessageForWhatsApp(${idx}, this)" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 font-medium flex items-center gap-1 transition cursor-pointer" title="Copy formatted summary for WhatsApp">
                 <i data-lucide="copy" class="w-3 h-3"></i>
                 <span>Copy for WhatsApp</span>
@@ -10316,15 +10484,21 @@ function renderSpillburgAiMessagesList() {
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5 animate-pulse">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
         </div>
-        <div>
-          <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-purple-100/90 text-purple-900 border border-purple-200 font-semibold text-xs shadow-2xs cursor-wait">
-            <i data-lucide="loader-2" class="w-3.5 h-3.5 text-purple-600 animate-spin"></i>
-            <span>SpillburgAI is thinking...</span>
-          </button>
-          <div class="text-[10px] text-slate-400 mt-1 pl-1 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping"></span>
-            <span>Querying corporate database &amp; generating verified response</span>
-          </div>
+        <div class="flex-1 min-w-0 max-w-4xl">
+          ${spillburgAiStreamingText ? `
+            <div class="bg-white border border-purple-200 rounded-2xl rounded-tl-sm p-4 text-xs text-slate-700 shadow-xs leading-relaxed">
+              <div id="spillburgAiStreamLiveContent">${formatAiMarkdown(spillburgAiStreamingText)}</div>
+              <div class="mt-2 flex items-center gap-1.5 text-[10px] text-purple-600 font-semibold">
+                <i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i>
+                <span id="spillburgAiLiveStatusText">${escapeHtml(spillburgAiThinkingStatus)}</span>
+              </div>
+            </div>
+          ` : `
+            <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-purple-100/90 text-purple-900 border border-purple-200 font-semibold text-xs shadow-2xs cursor-wait">
+              <i data-lucide="loader-2" class="w-3.5 h-3.5 text-purple-600 animate-spin"></i>
+              <span id="spillburgAiLiveStatusText">${escapeHtml(spillburgAiThinkingStatus)}</span>
+            </button>
+          `}
         </div>
       </div>
     `;
@@ -10468,6 +10642,122 @@ function renderSpillburgAiAttachmentPreview() {
 }
 
 
+async function loadSpillburgAiThreadsFromServer() {
+  try {
+    const res = await fetch('/api/ai/threads', {
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.success && Array.isArray(data.threads)) {
+      spillburgAiThreads = data.threads;
+      if (data.activeThreadId) {
+        spillburgAiActiveThreadId = data.activeThreadId;
+      } else if (spillburgAiThreads.length > 0) {
+        spillburgAiActiveThreadId = spillburgAiThreads[0].id;
+      }
+      const active = spillburgAiThreads.find(t => t.id === spillburgAiActiveThreadId);
+      if (active && Array.isArray(active.messages) && active.messages.length > 0 && spillburgAiHistory.length <= 1) {
+        spillburgAiHistory = active.messages.map(m => ({ ...m }));
+      }
+    }
+  } catch (e) { }
+}
+
+async function selectSpillburgAiThread(threadId) {
+  if (!threadId) return;
+  spillburgAiActiveThreadId = threadId;
+  const found = spillburgAiThreads.find(t => t.id === threadId);
+  spillburgAiHistory = found && Array.isArray(found.messages) ? found.messages.map(m => ({ ...m })) : [];
+  try {
+    await fetch('/api/ai/threads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify({ action: 'select', threadId })
+    });
+  } catch (e) { }
+  saveSpillburgAiStateToStorage();
+  renderSpillburgAiMessagesList();
+}
+
+async function createNewSpillburgAiThread() {
+  try {
+    const res = await fetch('/api/ai/threads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify({ action: 'create', title: 'New Conversation' })
+    });
+    const data = await res.json();
+    if (data.success && data.thread) {
+      spillburgAiThreads.unshift(data.thread);
+      spillburgAiActiveThreadId = data.thread.id;
+    }
+  } catch (e) { }
+  spillburgAiHistory = [];
+  spillburgAiProposals = {};
+  spillburgAiCrossProposals = {};
+  try { localStorage.removeItem(getSpillburgAiStorageKey()); } catch (e) { }
+  await renderSpillburgAI(document.getElementById('mainContent'));
+}
+
+async function deleteActiveSpillburgAiThread() {
+  if (!spillburgAiActiveThreadId) {
+    clearSpillburgAiChat();
+    return;
+  }
+  try {
+    const res = await fetch(`/api/ai/threads/${encodeURIComponent(spillburgAiActiveThreadId)}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+    const data = await res.json();
+    if (data.success) {
+      spillburgAiThreads = data.threads || [];
+      spillburgAiActiveThreadId = data.activeThreadId || '';
+    }
+  } catch (e) { }
+  const next = spillburgAiThreads.find(t => t.id === spillburgAiActiveThreadId);
+  spillburgAiHistory = next && Array.isArray(next.messages) ? next.messages.map(m => ({ ...m })) : [];
+  saveSpillburgAiStateToStorage();
+  await renderSpillburgAI(document.getElementById('mainContent'));
+}
+
+function finalizeSpillburgAiResponse(data) {
+  if (data.threadId) {
+    spillburgAiActiveThreadId = data.threadId;
+  }
+  let cardId = null;
+  let crossCardId = null;
+  if (data.intent === 'task_proposal' && Array.isArray(data.proposedTasks) && data.proposedTasks.length > 0) {
+    cardId = 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    spillburgAiProposals[cardId] = {
+      targetUser: data.targetUser,
+      taskedDate: data.taskedDate,
+      proposedTasks: data.proposedTasks,
+      existingUserTasks: data.existingUserTasks || [],
+      approved: false
+    };
+  } else if (data.intent === 'cross_module_proposal' && data.proposedRecord) {
+    crossCardId = 'xcard_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    spillburgAiCrossProposals[crossCardId] = {
+      module: data.module,
+      proposedRecord: data.proposedRecord,
+      originalRecord: data.originalRecord,
+      approved: false
+    };
+  }
+  spillburgAiHistory.push({
+    role: 'assistant',
+    content: data.reply || 'Done.',
+    proposalCardId: cardId,
+    crossCardId: crossCardId,
+    draftCommunication: data.draftCommunication || null,
+    staffFollowUps: data.staffFollowUps || [],
+    navActions: data.navActions || [],
+    engineInfo: data.engineInfo || null
+  });
+}
+
 async function sendSpillburgAiMessage(e) {
   if (e) e.preventDefault();
   const input = document.getElementById('spillburgAiInput');
@@ -10489,67 +10779,113 @@ async function sendSpillburgAiMessage(e) {
 
   spillburgAiHistory.push({ role: 'user', content: userDisplayContent });
   spillburgAiIsThinking = true;
+  spillburgAiThinkingStatus = 'Connecting to SpillburgAI engine...';
+  spillburgAiStreamingText = '';
   saveSpillburgAiStateToStorage();
   renderSpillburgAiMessagesList();
 
   const sendBtn = document.getElementById('spillburgAiSendBtn');
-  const originalSendBtnHtml = sendBtn ? sendBtn.innerHTML : '';
   if (sendBtn) {
     sendBtn.disabled = true;
     sendBtn.innerHTML = `
       <i data-lucide="loader-2" class="w-4 h-4 text-purple-200 animate-spin"></i>
-      <span>SpillburgAI is thinking...</span>
+      <span>Streaming...</span>
     `;
     if (window.lucide) lucide.createIcons();
   }
 
+  const reqPayload = {
+    message: text,
+    history: spillburgAiHistory.slice(-10).map(h => ({ role: h.role, content: h.content })),
+    attachments: currentAttachments,
+    threadId: spillburgAiActiveThreadId || ''
+  };
+
   try {
-    const res = await fetch('/api/ai/chat', {
+    let handledByStream = false;
+    const streamRes = await fetch('/api/ai/chat-stream', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${authToken}`
       },
-      body: JSON.stringify({
-        message: text,
-        history: spillburgAiHistory.slice(-8).map(h => ({ role: h.role, content: h.content })),
-        attachments: currentAttachments
-      })
+      body: JSON.stringify(reqPayload)
     });
-    const data = await res.json();
-    if (!res.ok || data.error) {
-      spillburgAiHistory.push({
-        role: 'assistant',
-        content: `🔒 **Notice**: ${data.error || 'Unable to process request.'}`
-      });
-    } else {
-      let cardId = null;
-      let crossCardId = null;
-      if (data.intent === 'task_proposal' && Array.isArray(data.proposedTasks) && data.proposedTasks.length > 0) {
-        cardId = 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        spillburgAiProposals[cardId] = {
-          targetUser: data.targetUser,
-          taskedDate: data.taskedDate,
-          proposedTasks: data.proposedTasks,
-          existingUserTasks: data.existingUserTasks || [],
-          approved: false
-        };
-      } else if (data.intent === 'cross_module_proposal' && data.proposedRecord) {
-        crossCardId = 'xcard_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        spillburgAiCrossProposals[crossCardId] = {
-          module: data.module,
-          proposedRecord: data.proposedRecord,
-          originalRecord: data.originalRecord,
-          approved: false
-        };
+
+    if (streamRes.ok && streamRes.body && (streamRes.headers.get('content-type') || '').includes('text/event-stream')) {
+      const reader = streamRes.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let donePayload = null;
+      let streamError = null;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop() || '';
+        for (const frame of frames) {
+          const lines = frame.split('\n');
+          let evName = 'message';
+          let dataLines = [];
+          for (const ln of lines) {
+            if (ln.startsWith('event:')) evName = ln.slice(6).trim();
+            else if (ln.startsWith('data:')) dataLines.push(ln.slice(5).trim());
+          }
+          if (!dataLines.length) continue;
+          let obj = null;
+          try { obj = JSON.parse(dataLines.join('\n')); } catch (_) { continue; }
+          if (evName === 'status' && obj.message) {
+            spillburgAiThinkingStatus = obj.message;
+            const stEl = document.getElementById('spillburgAiLiveStatusText');
+            if (stEl) stEl.textContent = obj.message;
+          } else if (evName === 'delta' && obj.text) {
+            const firstChunk = !spillburgAiStreamingText;
+            spillburgAiStreamingText += obj.text;
+            if (firstChunk) {
+              renderSpillburgAiMessagesList();
+            } else {
+              const liveEl = document.getElementById('spillburgAiStreamLiveContent');
+              const box = document.getElementById('spillburgAiMessages');
+              if (liveEl) liveEl.innerHTML = formatAiMarkdown(spillburgAiStreamingText);
+              if (box) box.scrollTop = box.scrollHeight;
+            }
+          } else if (evName === 'done') {
+            donePayload = obj;
+          } else if (evName === 'error') {
+            streamError = obj.error || 'Stream error';
+          }
+        }
       }
-      spillburgAiHistory.push({
-        role: 'assistant',
-        content: data.reply || 'Done.',
-        proposalCardId: cardId,
-        crossCardId: crossCardId,
-        navActions: data.navActions || []
+
+      if (donePayload) {
+        finalizeSpillburgAiResponse(donePayload);
+        handledByStream = true;
+      } else if (streamError) {
+        spillburgAiHistory.push({ role: 'assistant', content: `🔒 **Notice**: ${streamError}` });
+        handledByStream = true;
+      }
+    }
+
+    if (!handledByStream) {
+      const res = await fetch('/api/ai/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${authToken}`
+        },
+        body: JSON.stringify(reqPayload)
       });
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        spillburgAiHistory.push({
+          role: 'assistant',
+          content: `🔒 **Notice**: ${data.error || 'Unable to process request.'}`
+        });
+      } else {
+        finalizeSpillburgAiResponse(data);
+      }
     }
   } catch (err) {
     spillburgAiHistory.push({
@@ -10558,6 +10894,7 @@ async function sendSpillburgAiMessage(e) {
     });
   } finally {
     spillburgAiIsThinking = false;
+    spillburgAiStreamingText = '';
     if (sendBtn) {
       sendBtn.disabled = false;
       sendBtn.innerHTML = `
@@ -10567,18 +10904,18 @@ async function sendSpillburgAiMessage(e) {
       if (window.lucide) lucide.createIcons();
     }
     saveSpillburgAiStateToStorage();
+    loadSpillburgAiThreadsFromServer().then(() => {
+      const sel = document.getElementById('spillburgAiThreadSelect');
+      if (sel) {
+        sel.innerHTML = (spillburgAiThreads || []).map(t => `<option value="${escapeHtml(t.id)}" ${t.id === spillburgAiActiveThreadId ? 'selected' : ''}>${escapeHtml(t.title || 'Conversation')} (${(t.messages || []).length})</option>`).join('');
+      }
+    });
     renderSpillburgAiMessagesList();
   }
 }
 
 function clearSpillburgAiChat() {
-  spillburgAiHistory = [];
-  spillburgAiProposals = {};
-  spillburgAiCrossProposals = {};
-  try {
-    localStorage.removeItem(getSpillburgAiStorageKey());
-  } catch (e) { }
-  renderSpillburgAI(document.getElementById('mainContent'));
+  createNewSpillburgAiThread();
 }
 
 
@@ -10586,21 +10923,17 @@ let spillburgAiPromptOffset = 0;
 
 const SPILLBURG_AI_GENERAL_PROMPT_POOL = [
   { label: "☀️ Morning Standup Briefing", text: "Generate 9:00 AM Morning Call Briefing and Compliance Alerts", badge: "Daily", role: "all" },
+  { label: "💰 Cost & Spend Analytics", text: "Calculate total estimated cost in LKR and break down operations tasks by workstream", badge: "Analytics", role: "all" },
+  { label: "⏳ Stale & ROC Deadline Watch", text: "Show the oldest overdue open tasks and any ROC Form 20 or BO 2 filing deadline risks", badge: "Compliance", role: "all" },
+  { label: "📈 Payroll Month Comparison", text: "Compare payroll net remittance, EPF/ETF totals, and exchange rate month over month", badge: "Payroll", requires: "payroll", role: "all" },
+  { label: "🏛️ Missing TIN & Audit Gaps", text: "Which companies have missing TIN numbers, IRD PINs, SSIDs, or pending filing status?", badge: "Tax Gaps", role: "all" },
+  { label: "✉️ Draft ROC Follow-Up Email", text: "Draft a formal ROC Form 20 follow-up email for pending director change approvals", badge: "Draft", role: "all" },
   { label: "📜 ROC Form 20 Steps", text: "What are the requirements, statutory timeline, and filing steps for ROC Form 20 (Change of Directors)?", badge: "ROC", role: "all" },
   { label: "🏛️ RAMIS Tax Slabs & CIT", text: "Explain Sri Lankan APIT monthly tax slabs, Corporate Income Tax rate (CIT 30%), and RAMIS filing deadlines", badge: "Tax", role: "all" },
   { label: "🏦 EPF/ETF Rules & Surcharges", text: "What are the statutory EPF and ETF contribution rates, remittance deadlines, and surcharge penalties for late payment?", badge: "Statutory", role: "all" },
-  { label: "📋 Active Deliverables", text: "Summarize active deliverables and in-progress tasks across the team", badge: "Operations", role: "exec" },
+  { label: "📋 Staff Workload Breakdown", text: "Break down operations deliverables by staff member with completed vs open counts", badge: "Team", role: "exec" },
   { label: "📋 My Active Deliverables", text: "Summarize my active deliverables and in-progress tasks", badge: "Personal", role: "staff" },
-  { label: "⚡ Urgent Follow-ups", text: "What tasks or approvals currently require urgent follow-up?", badge: "Urgent", role: "all" },
-  { label: "🏛️ Tax & TIN Compliance", text: "Which companies have missing TIN numbers, IRD PINs, or pending filing status?", badge: "Compliance", role: "all" },
-  { label: "🗂️ Customer File Archives", text: "Summarize customer files and primary archive cupboards and boxes", badge: "Archives", role: "all" },
-  { label: "⏳ Pending & On-Hold Queue", text: "Show pending and on-hold tasks that need management review", badge: "Review", role: "all" },
-  { label: "🎯 Operational Priorities", text: "Analyze open deliverables and recommend top operational priorities for today", badge: "Priorities", role: "all" },
-  { label: "📊 Workstream Breakdown", text: "Break down all operations deliverables by workstream and department", badge: "Workstreams", role: "all" },
-  { label: "🏢 Bank & Cheque Clearances", text: "Summarize bank transactions, fund transfers, and cheque clearances in progress", badge: "Banking", role: "all" },
-  { label: "📑 Recent Incorporations", text: "List recently incorporated client companies and their registration numbers", badge: "Corporate", role: "all" },
-  { label: "🏦 Payroll & EPF/ETF", text: "Show corporate payroll summary and EPF/ETF registration numbers", badge: "Payroll", requires: "payroll", role: "all" },
-  { label: "🎙️ Voice Note Task Log", text: "How can I record or upload an audio voice note for SpillburgAI to extract my completed tasks?", badge: "Voice AI", role: "all" }
+  { label: "🗂️ Customer File Archives", text: "Summarize customer files and primary archive cupboards and boxes", badge: "Archives", role: "all" }
 ];
 
 function getFilteredAiPrompts() {
@@ -10659,19 +10992,25 @@ async function renderSpillburgAI(container) {
 
   loadSpillburgAiStateFromStorage();
 
-  try {
-    const res = await fetch('/api/ai/context', {
-      headers: { 'Authorization': `Bearer ${authToken}` }
-    });
-    if (res.ok) {
-      spillburgAiContext = await res.json();
-    }
-  } catch (e) { }
+  await Promise.all([
+    (async () => {
+      try {
+        const res = await fetch('/api/ai/context', {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        if (res.ok) {
+          spillburgAiContext = await res.json();
+        }
+      } catch (e) { }
+    })(),
+    loadSpillburgAiThreadsFromServer()
+  ]);
 
   const mods = spillburgAiContext?.access?.modules || {};
   const counts = spillburgAiContext?.counts || {};
   const isExec = currentUser && ['director', 'admin'].includes(currentUser.role);
   const geminiActive = spillburgAiContext?.access?.geminiConfigured;
+  const activeModel = spillburgAiContext?.access?.geminiModel || 'gemini-3.5-flash';
 
   if (spillburgAiHistory.length === 0) {
     spillburgAiHistory.push({
@@ -10679,13 +11018,18 @@ async function renderSpillburgAI(container) {
       content:
         `### 🤖 Welcome to SpillburgAI — Corporate Intelligence & Task Automation\n` +
         `Hello **${currentUser ? currentUser.fullName : 'Team Member'}**! I am connected to Spillburg Holdings' live databases and strictly respect your **${currentUser ? currentUser.role.toUpperCase() : 'STAFF'}** module permissions.\n\n` +
-        `- **Paste Daily Work Reports + Auto Follow-Ups**: Paste any staff member's WhatsApp work log or daily report (numbered items, ROC filings, bank visits, or "Today's works to be" lists). I will extract each deliverable, auto-generate follow-up reminder tasks, match open tasks, and prepare an interactive **Approval Card**.\n` +
-        `- **Executive & Morning Standup Briefings**: Click **Suggestions** or **9:00 AM Morning Briefing** for an instant summary of completed deliverables, active follow-ups, and compliance flags with one-click **Copy for WhatsApp**.\n` +
-        `- **Cross-Module Register Updates**: Update Customer File Cupboards/Boxes or Financial Register TIN/Filing Status directly from chat.`,
+        `- **Work Logs, Screenshots, Receipts & Voice Notes**: Paste WhatsApp work reports OR attach a receipt/WhatsApp screenshot/voice note to extract tasks & costs into an interactive **Approval Card**.\n` +
+        `- **Proactive Morning Standup & Compliance Watch**: Click **9:00 AM Morning Briefing** for stale-task aging, ROC statutory deadline alerts, and 1-click per-staff **WhatsApp Follow-Up** buttons.\n` +
+        `- **Live Analytics, Bulk Actions & Drafts**: Ask for total LKR spend, payroll month comparisons, missing TIN/IRD PINs, bulk completions with explicit dates, task reassignments, or formal email/WhatsApp drafts.`,
       navActions: [
         { label: "Open Operations Tracker", view: "operations", forUser: isExec ? "all" : "me" },
         { label: "Customer Files DB", view: "customer-files" }
-      ]
+      ],
+      engineInfo: {
+        engine: geminiActive ? 'gemini' : 'offline',
+        model: geminiActive ? activeModel : 'deterministic',
+        toolsUsed: []
+      }
     });
     saveSpillburgAiStateToStorage();
   }
@@ -10701,12 +11045,12 @@ async function renderSpillburgAI(container) {
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h2 class="font-display font-bold text-lg md:text-xl text-white">SpillburgAI Assistant</h2>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                ${geminiActive ? 'Gemini 3.5 Flash + Corporate Engine' : 'Permission-Scoped Knowledge &amp; Task Engine'}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${geminiActive ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' : 'bg-amber-500/20 text-amber-200 border-amber-400/30'} border">
+                ${geminiActive ? `⚡ ${escapeHtml(activeModel)} + Tool Engine` : '🛡️ Offline Analytics &amp; Task Engine'}
               </span>
             </div>
             <p class="text-xs text-purple-200/90 mt-1">
-              Connected to your authorized datasets &bull; Auto-detects follow-ups &bull; Morning Call Briefings &bull; Cross-Module Updates
+              Permission-Scoped Tool Calling &bull; Live SSE Streaming &bull; Multimodal Receipts/Voice &bull; Proactive Compliance
             </p>
             <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[10px]">
               <span class="text-purple-300 font-semibold uppercase tracking-wider mr-1">Your AI Data Scope:</span>
@@ -10733,15 +11077,39 @@ async function renderSpillburgAI(container) {
           </button>
           
           ${isExec ? `
-            <button type="button" onclick="openGeminiConfigModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-purple-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition cursor-pointer" title="Configure optional Google Gemini API Key">
+            <button type="button" onclick="openGeminiConfigModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-purple-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition cursor-pointer" title="Configure Google Gemini API Key &amp; Model">
               <i data-lucide="key" class="w-3.5 h-3.5"></i>
-              <span>AI Key</span>
+              <span>AI Settings</span>
             </button>
           ` : ''}
-          <button type="button" onclick="clearSpillburgAiChat()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-purple-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition cursor-pointer">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>Reset Chat</span>
+          <button type="button" onclick="createNewSpillburgAiThread()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-purple-100 border border-white/15 font-medium text-xs flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>New Chat</span>
           </button>
+        </div>
+      </div>
+
+      <!-- Persistent Server-Side Chat Threads Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border border-slate-200 shadow-2xs text-xs">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <i data-lucide="history" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0 hidden sm:inline">Saved Chats:</span>
+          <select id="spillburgAiThreadSelect" onchange="selectSpillburgAiThread(this.value)" class="max-w-xs sm:max-w-md flex-1 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:border-purple-500">
+            ${spillburgAiThreads.length > 0
+              ? spillburgAiThreads.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === spillburgAiActiveThreadId ? 'selected' : ''}>${escapeHtml(t.title || 'Conversation')} (${(t.messages || []).length})</option>`).join('')
+              : '<option value="">Current Conversation (Auto-Saved)</option>'}
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="createNewSpillburgAiThread()" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[11px] font-semibold flex items-center gap-1 cursor-pointer">
+            <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+            <span>New Thread</span>
+          </button>
+          ${spillburgAiThreads.length > 0 ? `
+            <button type="button" onclick="deleteActiveSpillburgAiThread()" class="p-1.5 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition cursor-pointer" title="Delete current thread">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          ` : ''}
         </div>
       </div>
 
@@ -18607,8 +18975,185 @@ function undoGeneratedTaskNotes(notesTextareaId, undoBtnId) {
   }
 }
 
-// Auto-generate detailed action notes from task title in Zaharan's tracker style
-async function generateTaskNotes(titleInputId, notesTextareaId, workstreamSelectId, requesterSelectId, btnId, undoBtnId, mode = 'auto') {
+function toggleTaskSnippetPanel(panelId) {
+  const el = document.getElementById(panelId);
+  if (!el) return;
+  el.classList.toggle('hidden');
+  if (!el.classList.contains('hidden')) {
+    const ta = el.querySelector('textarea');
+    if (ta) setTimeout(() => ta.focus(), 40);
+  }
+}
+
+function setSelectOrCustomValue(selectId, customContainerId, customInputId, value) {
+  const sel = document.getElementById(selectId);
+  if (!sel || !value) return;
+  const targetLow = String(value).trim().toLowerCase();
+  const match = Array.from(sel.options).find(o => o.value.toLowerCase() === targetLow || o.text.toLowerCase() === targetLow);
+  if (match) {
+    sel.value = match.value;
+    const cc = document.getElementById(customContainerId);
+    if (cc) cc.classList.add('hidden');
+  } else if (Array.from(sel.options).some(o => o.value === '__CREATE_NEW__')) {
+    sel.value = '__CREATE_NEW__';
+    const cc = document.getElementById(customContainerId);
+    const ci = document.getElementById(customInputId);
+    if (cc) cc.classList.remove('hidden');
+    if (ci) ci.value = String(value).trim();
+  }
+}
+
+function setDateFieldWithFlatpickr(inputId, dateStr) {
+  const inp = document.getElementById(inputId);
+  if (!inp || !dateStr) return;
+  const fmt = formatDisplayDate(dateStr);
+  if (!fmt) return;
+  inp.value = fmt;
+  if (inp._flatpickr) {
+    inp._flatpickr.setDate(fmt, false, 'd-M-Y');
+  }
+}
+
+function renderSmartFillMetaBox(metaId, data, workstreamSelectId, prioritySelectId) {
+  const metaEl = metaId ? document.getElementById(metaId) : null;
+  if (!metaEl || !data) return;
+  const badges = [];
+  const engineLabel = data.engineUsed === 'gemini'
+    ? `⚡ ${escapeHtml(data.modelUsed || 'gemini-3.5-flash')}`
+    : `🛡️ Offline Smart Fill`;
+  badges.push(`<span class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 text-emerald-800 font-semibold text-[10px]">${engineLabel}</span>`);
+
+  if (data.suggestedWorkstream) {
+    badges.push(`<button type="button" onclick="applySmartFillField('${escapeHtml(workstreamSelectId || '')}', '${escapeHtml(data.suggestedWorkstream)}')" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 font-semibold text-[10px] cursor-pointer" title="Click to apply Workstream">WS: ${escapeHtml(data.suggestedWorkstream)}</button>`);
+  }
+  if (data.suggestedPriority) {
+    badges.push(`<button type="button" onclick="applySmartFillField('${escapeHtml(prioritySelectId || '')}', '${escapeHtml(data.suggestedPriority)}')" class="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-semibold text-[10px] cursor-pointer" title="Click to apply Priority">Priority: ${escapeHtml(data.suggestedPriority)}</button>`);
+  }
+  if (data.detectedClient && data.detectedClient.name) {
+    const dc = data.detectedClient;
+    const details = [dc.regNo ? `Reg: ${dc.regNo}` : '', dc.tinNo ? `TIN: ${dc.tinNo}` : '', dc.archiveLocation ? `Archive: ${dc.archiveLocation}` : ''].filter(Boolean).join(' · ');
+    badges.push(`<span class="px-1.5 py-0.5 rounded bg-purple-50 border border-purple-200 text-purple-800 font-semibold text-[10px]">🏢 ${escapeHtml(dc.name)}${details ? ` (${escapeHtml(details)})` : ''}</span>`);
+  }
+
+  let html = `<div class="flex flex-wrap items-center gap-1.5">${badges.join('')}</div>`;
+  if (data.estimatedNextStep) {
+    html += `<div class="text-[11px] text-emerald-900/90"><strong class="font-semibold">Next Step:</strong> ${escapeHtml(data.estimatedNextStep)}</div>`;
+  }
+  metaEl.innerHTML = html;
+  metaEl.classList.remove('hidden');
+}
+
+function applySmartFillField(elId, val) {
+  if (!elId || !val) return;
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (el.tagName === 'SELECT') {
+    const match = Array.from(el.options).find(o => o.value.toLowerCase() === String(val).toLowerCase());
+    if (match) {
+      el.value = match.value;
+      showPortalToast(`Applied "${match.value}"`, 'success', 2000);
+    }
+  } else {
+    el.value = val;
+  }
+}
+
+async function parseAndFillTaskSnippet(snippetInputId, btnId, formType = 'add') {
+  const inp = document.getElementById(snippetInputId);
+  const btn = document.getElementById(btnId);
+  const snippet = (inp ? inp.value : '').trim();
+  if (!snippet) {
+    showPortalToast('Paste a WhatsApp message or email snippet first.', 'error');
+    if (inp) inp.focus();
+    return;
+  }
+  const origHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Extracting...</span>`;
+    if (window.lucide) lucide.createIcons();
+  }
+  try {
+    const res = await fetch('/api/ai/parse-task-snippet', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`
+      },
+      body: JSON.stringify({ snippet })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      showPortalToast(data.error || 'Could not extract task details.', 'error');
+      return;
+    }
+    const isAdd = formType === 'add';
+    const titleEl = document.getElementById(isAdd ? 'mOpsTitle' : 'mEditOpsTitle');
+    const notesEl = document.getElementById(isAdd ? 'mOpsNotes' : 'mEditOpsNotes');
+    const statusEl = document.getElementById(isAdd ? 'mOpsStatus' : 'mEditOpsStatus');
+    const priEl = document.getElementById(isAdd ? 'mOpsPriority' : 'mEditOpsPriority');
+    const costEl = document.getElementById(isAdd ? 'mOpsCost' : 'mEditOpsCost');
+    const ownerEl = document.getElementById(isAdd ? 'mOpsOwnerUser' : 'mEditOpsOwnerUser');
+
+    if (titleEl && data.title) titleEl.value = data.title;
+    if (notesEl && data.notes) notesEl.value = data.notes;
+    if (statusEl && data.status) statusEl.value = data.status;
+    if (priEl && data.priority) priEl.value = data.priority;
+    if (costEl && data.estimatedCost) costEl.value = data.estimatedCost;
+    if (ownerEl && data.assignedToUserId) {
+      const mOpt = Array.from(ownerEl.options).find(o => o.value === data.assignedToUserId);
+      if (mOpt) ownerEl.value = mOpt.value;
+    }
+
+    if (data.requestedBy) {
+      setSelectOrCustomValue(
+        isAdd ? 'mOpsRequestedBy' : 'mEditOpsReq',
+        isAdd ? 'mOpsRequestedByCustomContainer' : 'mEditOpsReqCustomContainer',
+        isAdd ? 'mOpsRequestedByCustom' : 'mEditOpsReqCustom',
+        data.requestedBy
+      );
+    }
+    if (data.workstream) {
+      setSelectOrCustomValue(
+        isAdd ? 'mOpsWorkstream' : 'mEditOpsWorkstream',
+        isAdd ? 'mOpsWorkstreamCustomContainer' : 'mEditOpsWorkstreamCustomContainer',
+        isAdd ? 'mOpsWorkstreamCustom' : 'mEditOpsWorkstreamCustom',
+        data.workstream
+      );
+    }
+    if (data.taskedDate) setDateFieldWithFlatpickr(isAdd ? 'mOpsTaskedDate' : 'mEditOpsTaskedDate', data.taskedDate);
+    if (data.completedDate) setDateFieldWithFlatpickr(isAdd ? 'mOpsCompletedDate' : 'mEditOpsCompletedDate', data.completedDate);
+
+    renderSmartFillMetaBox(
+      isAdd ? 'mOpsSmartFillMeta' : 'mEditOpsSmartFillMeta',
+      {
+        engineUsed: data.engineUsed,
+        modelUsed: data.modelUsed,
+        suggestedWorkstream: data.workstream,
+        suggestedPriority: data.priority,
+        detectedClient: data.detectedClient,
+        estimatedNextStep: ''
+      },
+      isAdd ? 'mOpsWorkstream' : 'mEditOpsWorkstream',
+      isAdd ? 'mOpsPriority' : 'mEditOpsPriority'
+    );
+
+    const panel = document.getElementById('mOpsSnippetPanel');
+    if (panel) panel.classList.add('hidden');
+    showPortalToast(`Form auto-filled (${data.engineUsed === 'gemini' ? data.modelUsed : 'Offline Parser'})`, 'success');
+  } catch (err) {
+    showPortalToast('Error extracting snippet: ' + err.message, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+      if (window.lucide) lucide.createIcons();
+    }
+  }
+}
+
+// One-Click Smart Fill: generates notes, suggests workstream & priority, and attaches matched Client DB context
+async function generateTaskNotes(titleInputId, notesTextareaId, workstreamSelectId, requesterSelectId, btnId, undoBtnId, mode = 'auto', extraOpts = {}) {
   const titleEl = document.getElementById(titleInputId);
   const notesEl = document.getElementById(notesTextareaId);
   const btnEl = document.getElementById(btnId);
@@ -18639,13 +19184,19 @@ async function generateTaskNotes(titleInputId, notesTextareaId, workstreamSelect
   }
 
   const existingNotes = notesEl ? notesEl.value.trim() : '';
+  const statusVal = extraOpts.statusId ? (document.getElementById(extraOpts.statusId)?.value || '') : '';
+  const priorityEl = extraOpts.priorityId ? document.getElementById(extraOpts.priorityId) : null;
+  const priorityVal = priorityEl ? priorityEl.value : '';
+  const taskedDateVal = extraOpts.taskedDateId ? (document.getElementById(extraOpts.taskedDateId)?.value || '') : '';
+  const completedDateVal = extraOpts.completedDateId ? (document.getElementById(extraOpts.completedDateId)?.value || '') : '';
+  const costVal = extraOpts.costId ? (document.getElementById(extraOpts.costId)?.value || '') : '';
 
   const originalBtnHtml = btnEl ? btnEl.innerHTML : '';
   if (btnEl) {
     btnEl.disabled = true;
     btnEl.innerHTML = `
       <i data-lucide="loader-2" class="w-3.5 h-3.5 text-emerald-700 animate-spin"></i>
-      <span>Generating...</span>
+      <span>Smart Filling...</span>
     `;
     if (window.lucide) lucide.createIcons();
   }
@@ -18662,7 +19213,12 @@ async function generateTaskNotes(titleInputId, notesTextareaId, workstreamSelect
         workstream: workstream || 'Office Operations',
         requestedBy: requestedBy || (currentUser ? currentUser.fullName : 'Mr. Shameel'),
         existingNotes: existingNotes,
-        mode: mode
+        mode: mode,
+        status: statusVal,
+        priority: priorityVal,
+        taskedDate: taskedDateVal,
+        completedDate: completedDateVal,
+        estimatedCost: costVal
       })
     });
     const data = await res.json();
@@ -18675,7 +19231,7 @@ async function generateTaskNotes(titleInputId, notesTextareaId, workstreamSelect
         notesEl.value = data.notes;
         notesEl.focus();
       }
-      // Auto-select suggested workstream if the dropdown is currently on default
+      // Auto-select suggested workstream if dropdown is on default
       if (wsEl && data.suggestedWorkstream && ['Office Operations', 'Operational Task', ''].includes(workstream)) {
         if (wsEl.tagName === 'SELECT') {
           const matchingOpt = Array.from(wsEl.options).find(o => o.value.toLowerCase() === data.suggestedWorkstream.toLowerCase());
@@ -18684,10 +19240,17 @@ async function generateTaskNotes(titleInputId, notesTextareaId, workstreamSelect
           wsEl.value = data.suggestedWorkstream;
         }
       }
+      // Auto-select suggested priority if currently default Medium and AI recommends High/Critical
+      if (priorityEl && data.suggestedPriority && priorityVal === 'Medium' && ['High', 'Critical'].includes(data.suggestedPriority)) {
+        priorityEl.value = data.suggestedPriority;
+      }
+      if (extraOpts.metaId) {
+        renderSmartFillMetaBox(extraOpts.metaId, data, workstreamSelectId, extraOpts.priorityId);
+      }
       if (btnEl) {
         btnEl.innerHTML = `
           <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-700"></i>
-          <span>Generated!</span>
+          <span>Smart Filled!</span>
         `;
         if (window.lucide) lucide.createIcons();
         setTimeout(() => {

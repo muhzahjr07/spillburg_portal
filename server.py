@@ -355,6 +355,78 @@ def save_json_file(filename, data):
         except Exception:
             pass
 
+
+def load_ai_chats_store():
+    """Loads per-user persistent SpillburgAI chat threads from data/ai_chats.json."""
+    data = load_json_file("ai_chats.json", {})
+    return data if isinstance(data, dict) else {}
+
+
+def save_ai_chats_store(store):
+    """Persists per-user SpillburgAI chat threads to data/ai_chats.json."""
+    try:
+        save_json_file("ai_chats.json", store)
+    except Exception:
+        pass
+
+
+def get_user_ai_threads_bundle(user_id):
+    """Returns or initializes a user's SpillburgAI thread bundle."""
+    store = load_ai_chats_store()
+    uid = str(user_id or "guest")
+    bundle = store.get(uid)
+    if not isinstance(bundle, dict) or not isinstance(bundle.get("threads"), list):
+        bundle = {"activeThreadId": "", "threads": []}
+        store[uid] = bundle
+    return store, bundle
+
+
+def append_ai_thread_turn(user_id, thread_id, user_msg_text, assistant_record):
+    """Appends a user/assistant exchange to the specified server-side thread and trims safely."""
+    store, bundle = get_user_ai_threads_bundle(user_id)
+    threads = bundle["threads"]
+    now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    target = next((t for t in threads if t.get("id") == thread_id), None) if thread_id else None
+    if not target:
+        tid = thread_id or f"thr_{uuid.uuid4().hex[:8]}"
+        title_src = (user_msg_text or "New Conversation").strip().splitlines()[0][:52]
+        target = {
+            "id": tid,
+            "title": title_src or "New Conversation",
+            "createdAt": now_iso,
+            "updatedAt": now_iso,
+            "messages": []
+        }
+        threads.insert(0, target)
+    else:
+        if (not target.get("title") or target.get("title") == "New Conversation") and user_msg_text:
+            target["title"] = user_msg_text.strip().splitlines()[0][:52]
+        target["updatedAt"] = now_iso
+
+    msgs = target.setdefault("messages", [])
+    if user_msg_text is not None:
+        msgs.append({"role": "user", "content": user_msg_text[:4000], "ts": now_iso})
+    if assistant_record:
+        safe_rec = {
+            "role": "assistant",
+            "content": str(assistant_record.get("reply") or "")[:12000],
+            "intent": assistant_record.get("intent") or "knowledge_response",
+            "navActions": assistant_record.get("navActions") or [],
+            "staffFollowUps": assistant_record.get("staffFollowUps") or [],
+            "draftCommunication": assistant_record.get("draftCommunication") or None,
+            "engineInfo": assistant_record.get("engineInfo") or None,
+            "ts": now_iso
+        }
+        msgs.append(safe_rec)
+
+    target["messages"] = msgs[-60:]
+    bundle["activeThreadId"] = target["id"]
+    # Keep up to 20 most recent threads per user
+    threads.sort(key=lambda x: x.get("updatedAt", ""), reverse=True)
+    bundle["threads"] = threads[:20]
+    save_ai_chats_store(store)
+    return target["id"]
+
 # =========================================================================
 # REAL-TIME EDIT PERSISTENCE & DEBOUNCED CLOUD AUTO-SYNC ENGINE
 # Ensures every edit by any logged-in user is saved to disk and automatically
@@ -2915,6 +2987,22 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             })
             return
 
+        elif path == "/api/ai/threads":
+            user = self.get_auth_user()
+            if not user:
+                self.send_json({"error": "Authentication required"}, 401)
+                return
+            if not spillburg_ai.can_user_access_spillburg_ai(user):
+                self.send_json({"error": "Access Denied: SpillburgAI is disabled for your account."}, 403)
+                return
+            _store, bundle = get_user_ai_threads_bundle(user.get("id"))
+            self.send_json({
+                "success": True,
+                "activeThreadId": bundle.get("activeThreadId") or "",
+                "threads": bundle.get("threads") or []
+            })
+            return
+
         # 7. Static file serving (SPA)
         if path == "/" or path == "/index.html":
             file_path = os.path.join(PUBLIC_DIR, "index.html")
@@ -3256,7 +3344,113 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             self.send_json({"success": True, "user": safe})
             return
 
-        # 4.5. SpillburgAI Chat & Task Automation
+        # 4.5. SpillburgAI Chat, SSE Streaming, Persistent Threads & Task Automation
+        elif path == "/api/ai/threads":
+            user = self.get_auth_user()
+            if not user:
+                self.send_json({"error": "Authentication required"}, 401)
+                return
+            if not spillburg_ai.can_user_access_spillburg_ai(user):
+                self.send_json({"error": "Access Denied: SpillburgAI is disabled for your account."}, 403)
+                return
+            store, bundle = get_user_ai_threads_bundle(user.get("id"))
+            now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            action = (body.get("action") or "create").lower()
+            if action == "select":
+                tid = (body.get("threadId") or "").strip()
+                if any(t.get("id") == tid for t in bundle["threads"]):
+                    bundle["activeThreadId"] = tid
+                    save_ai_chats_store(store)
+                self.send_json({"success": True, "activeThreadId": bundle["activeThreadId"]})
+                return
+            new_tid = f"thr_{uuid.uuid4().hex[:8]}"
+            title = (body.get("title") or "New Conversation").strip()[:60]
+            new_thread = {
+                "id": new_tid,
+                "title": title,
+                "createdAt": now_iso,
+                "updatedAt": now_iso,
+                "messages": []
+            }
+            bundle["threads"].insert(0, new_thread)
+            bundle["threads"] = bundle["threads"][:20]
+            bundle["activeThreadId"] = new_tid
+            save_ai_chats_store(store)
+            self.send_json({"success": True, "thread": new_thread, "activeThreadId": new_tid})
+            return
+
+        elif path == "/api/ai/chat-stream":
+            user = self.get_auth_user()
+            if not user:
+                self.send_json({"error": "Authentication required"}, 401)
+                return
+            if not spillburg_ai.can_user_access_spillburg_ai(user):
+                self.send_json({"error": "Access Denied: SpillburgAI is disabled for your account.", "restricted": True}, 403)
+                return
+            sync_users_from_disk()
+            sync_operations_from_disk()
+            sync_financials_from_disk()
+            sync_payroll_from_disk()
+            message = body.get("message", "")
+            history = body.get("history", [])
+            attachments = body.get("attachments", [])
+            thread_id = (body.get("threadId") or "").strip()
+
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "keep-alive")
+            self.send_header("X-Accel-Buffering", "no")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+
+            def emit_sse(ev_name, data_obj):
+                try:
+                    chunk = f"event: {ev_name}\ndata: {json.dumps(data_obj, ensure_ascii=False)}\n\n".encode("utf-8")
+                    self.wfile.write(chunk)
+                    self.wfile.flush()
+                except Exception:
+                    pass
+
+            try:
+                emit_sse("status", {"message": "Connecting to SpillburgAI engine..."})
+                resp_data, status_code = spillburg_ai.process_spillburg_ai_message(
+                    user=user,
+                    message=message,
+                    history=history,
+                    users=USERS,
+                    operations=OPERATIONS,
+                    customer_records=CUSTOMER_RECORDS,
+                    financial_records=FINANCIAL_RECORDS,
+                    payroll_records=PAYROLL_RECORDS,
+                    enrich_payroll_fn=enrich_payroll_period,
+                    attachments=attachments,
+                    on_status=lambda m: emit_sse("status", {"message": m})
+                )
+                if status_code != 200 or resp_data.get("error"):
+                    emit_sse("error", {"error": resp_data.get("error") or "Request failed"})
+                    return
+
+                full_reply = str(resp_data.get("reply") or "")
+                # Stream reply smoothly in chunks so client sees real-time rendering
+                step = max(24, min(96, len(full_reply) // 18 or 24))
+                for i in range(0, len(full_reply), step):
+                    emit_sse("delta", {"text": full_reply[i:i + step]})
+                    if i + step < len(full_reply):
+                        time.sleep(0.012)
+
+                display_user_msg = message
+                if attachments:
+                    labels = " ".join(f"[{'Voice Note' if str(a.get('type','')).startswith('audio') else 'Attachment'}: {a.get('name','file')}]" for a in attachments)
+                    display_user_msg = f"{message}\n\n{labels}".strip() if message else labels
+
+                saved_tid = append_ai_thread_turn(user.get("id"), thread_id, display_user_msg, resp_data)
+                resp_data["threadId"] = saved_tid
+                emit_sse("done", resp_data)
+            except Exception as ex:
+                emit_sse("error", {"error": str(ex)})
+            return
+
         elif path == "/api/ai/chat":
             user = self.get_auth_user()
             if not user:
@@ -3269,6 +3463,7 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             message = body.get("message", "")
             history = body.get("history", [])
             attachments = body.get("attachments", [])
+            thread_id = (body.get("threadId") or "").strip()
             resp_data, status_code = spillburg_ai.process_spillburg_ai_message(
                 user=user,
                 message=message,
@@ -3281,6 +3476,9 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                 enrich_payroll_fn=enrich_payroll_period,
                 attachments=attachments
             )
+            if status_code == 200 and resp_data.get("success"):
+                saved_tid = append_ai_thread_turn(user.get("id"), thread_id, message, resp_data)
+                resp_data["threadId"] = saved_tid
             self.send_json(resp_data, status_code)
             return
 
@@ -3315,8 +3513,9 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             updated_count = 0
             applied_tasks = []
 
+            is_exec_user = (user.get("role") or "staff").lower() in ["director", "admin"]
             for item in tasks_payload:
-                req_uid = item.get("userId") or default_target_uid
+                req_uid = (item.get("userId") or default_target_uid) if is_exec_user else user.get("id")
                 tu = next((u for u in USERS if u.get("id") == req_uid or (u.get("username") and u.get("username").lower() == str(req_uid).lower())), None)
                 if not tu:
                     tu = user
@@ -3331,7 +3530,8 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                 if action == "update" and existing_id:
                     for existing_t in OPERATIONS:
                         if str(existing_t.get("id")) == str(existing_id):
-                            target_task = existing_t
+                            if is_exec_user or existing_t.get("userId") == user.get("id"):
+                                target_task = existing_t
                             break
 
                 if target_task:
@@ -3429,8 +3629,19 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             if not user or user.get("role") not in ["director", "admin"]:
                 self.send_json({"error": "Director or Administrator privileges required"}, 403)
                 return
+            existing_cfg = spillburg_ai.get_gemini_config()
+            keep_existing = bool(body.get("keepExistingKey"))
             api_key = (body.get("geminiApiKey") or "").strip()
-            cfg_payload = {"geminiApiKey": api_key, "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            if keep_existing and not api_key:
+                api_key = existing_cfg.get("apiKey", "")
+            req_model = (body.get("geminiModel") or existing_cfg.get("model") or spillburg_ai.DEFAULT_GEMINI_MODEL).strip()
+            if req_model not in spillburg_ai.AVAILABLE_GEMINI_MODELS:
+                req_model = spillburg_ai.DEFAULT_GEMINI_MODEL
+            cfg_payload = {
+                "geminiApiKey": api_key,
+                "geminiModel": req_model,
+                "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            }
             for target_dir in {os.path.join(BASE_DIR, "data"), DATA_DIR}:
                 try:
                     os.makedirs(target_dir, exist_ok=True)
@@ -3438,7 +3649,12 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                         json.dump(cfg_payload, f, indent=2)
                 except Exception:
                     pass
-            self.send_json({"success": True, "geminiConfigured": bool(api_key)})
+            self.send_json({
+                "success": True,
+                "geminiConfigured": bool(api_key),
+                "geminiModel": req_model,
+                "availableGeminiModels": list(spillburg_ai.AVAILABLE_GEMINI_MODELS)
+            })
             return
 
         elif path == "/api/ai/generate-notes":
@@ -3451,27 +3667,66 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             requested_by = (body.get("requestedBy") or "").strip()
             existing_notes = (body.get("existingNotes") or "").strip()
             mode = (body.get("mode") or "auto").strip()
+            status = (body.get("status") or "").strip()
+            priority = (body.get("priority") or "").strip()
+            tasked_date = (body.get("taskedDate") or "").strip()
+            completed_date = (body.get("completedDate") or "").strip()
+            estimated_cost = (body.get("estimatedCost") or "").strip()
             if not title:
                 self.send_json({"error": "Task title is required to generate notes"}, 400)
                 return
-            notes = spillburg_ai.generate_task_action_notes(
-                title,
+            smart = spillburg_ai.generate_task_smart_fill(
+                title=title,
                 workstream=workstream,
                 requestedBy=requested_by,
                 existingNotes=existing_notes,
                 mode=mode,
+                status=status,
+                priority=priority,
+                taskedDate=tasked_date,
+                completedDate=completed_date,
+                estimatedCost=estimated_cost,
                 user=user,
                 operations=OPERATIONS,
                 customer_records=CUSTOMER_RECORDS,
                 financial_records=FINANCIAL_RECORDS
             )
-            suggested_ws = spillburg_ai.infer_zaharan_workstream(title, workstream)
             self.send_json({
                 "success": True,
                 "title": title,
-                "notes": notes,
-                "suggestedWorkstream": suggested_ws
+                "notes": smart.get("notes", ""),
+                "suggestedWorkstream": smart.get("suggestedWorkstream", workstream or "Office Operations"),
+                "suggestedPriority": smart.get("suggestedPriority", priority or "Medium"),
+                "detectedClient": smart.get("detectedClient"),
+                "estimatedNextStep": smart.get("estimatedNextStep", ""),
+                "similarExamplesCount": smart.get("similarExamplesCount", 0),
+                "engineUsed": smart.get("engineUsed", "offline"),
+                "modelUsed": smart.get("modelUsed", "deterministic")
             })
+            return
+
+        elif path == "/api/ai/parse-task-snippet":
+            user = self.get_auth_user()
+            if not user:
+                self.send_json({"error": "Authentication required"}, 401)
+                return
+            snippet = (body.get("snippet") or "").strip()
+            if not snippet:
+                self.send_json({"error": "Please paste a WhatsApp message or email snippet first"}, 400)
+                return
+            sync_users_from_disk()
+            parsed = spillburg_ai.parse_task_snippet_for_form(
+                snippet=snippet,
+                user=user,
+                users=USERS,
+                operations=OPERATIONS,
+                customer_records=CUSTOMER_RECORDS,
+                financial_records=FINANCIAL_RECORDS
+            )
+            if parsed.get("error"):
+                self.send_json({"success": False, "error": parsed["error"]}, 400)
+                return
+            self.send_json({"success": True, **parsed})
             return
 
         # 5. Operations: Add task (Personalized to user)
@@ -4241,6 +4496,28 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             save_json_file("financial_records_active.json", FINANCIAL_RECORDS)
             save_json_file("financial_records.json", FINANCIAL_RECORDS)
             self.send_json({"success": True, "message": "Financial record removed"})
+            return
+
+        # 4. SpillburgAI Persistent Chat Thread Delete
+        elif path.startswith("/api/ai/threads/"):
+            user = self.get_auth_user()
+            if not user:
+                self.send_json({"error": "Authentication required"}, 401)
+                return
+            if not spillburg_ai.can_user_access_spillburg_ai(user):
+                self.send_json({"error": "Access Denied: SpillburgAI is disabled for your account."}, 403)
+                return
+            tid = path.replace("/api/ai/threads/", "").strip()
+            store, bundle = get_user_ai_threads_bundle(user.get("id"))
+            if tid == "all":
+                bundle["threads"] = []
+                bundle["activeThreadId"] = ""
+            else:
+                bundle["threads"] = [t for t in bundle["threads"] if t.get("id") != tid]
+                if bundle.get("activeThreadId") == tid:
+                    bundle["activeThreadId"] = bundle["threads"][0]["id"] if bundle["threads"] else ""
+            save_ai_chats_store(store)
+            self.send_json({"success": True, "activeThreadId": bundle["activeThreadId"], "threads": bundle["threads"]})
             return
 
         # 4. Customer Files: Delete Record (Editor, Admin, Director)
