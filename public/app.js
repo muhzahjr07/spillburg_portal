@@ -3223,9 +3223,7 @@ function renderOperationsTable(tasks) {
                 <td class="py-3 px-3.5 text-slate-600 font-mono text-[11px]">${formatDisplayDate(t.taskedDate) || '-'}</td>
                 <td class="py-3 px-3.5 text-slate-600 font-mono text-[11px]">${formatDisplayDate(t.completedDate) || '-'}</td>
                 <td class="py-3 px-3.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${getStatusBadgeClass(t.status)}">
-                    ${t.status || 'Pending'}
-                  </span>
+                  ${renderInlineTaskStatusControl(t, false)}
                 </td>
                 <td class="py-3 px-3.5">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${getPriorityBadgeClass(t.priority)}">
@@ -3298,19 +3296,10 @@ function renderOperationsKanban(tasks) {
                     ${t.completedDate ? `<span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200" title="Completed Date"><i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-600"></i> ${formatDisplayDate(t.completedDate)}</span>` : ''}
                   </div>
 
-                  <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100 gap-2">
                     <span class="truncate">${escapeHtml(normalizeRequesterName(t.requestedBy) || 'Self')}</span>
                     <div class="flex items-center gap-1 shrink-0">
-                      ${col !== 'Pending' ? `
-                        <button onclick="quickUpdateTaskStatus('${t.id}', 'Pending')" class="text-slate-400 hover:text-slate-700 p-1" title="Mark Pending">
-                          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
-                        </button>
-                      ` : ''}
-                      ${col !== 'Completed' ? `
-                        <button onclick="quickUpdateTaskStatus('${t.id}', 'Completed')" class="text-slate-400 hover:text-emerald-600 p-1" title="Mark Completed">
-                          <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                        </button>
-                      ` : ''}
+                      ${renderInlineTaskStatusControl(t, true)}
                     </div>
                   </div>
                 </div>
@@ -3343,7 +3332,268 @@ function getStatusBadgeClass(s) {
   }
 }
 
-async function quickUpdateTaskStatus(id, newStatus) {
+const OPS_INLINE_STATUS_OPTIONS = ['Pending', 'In Progress', 'Completed', 'On Hold'];
+let _pendingCompleteStatusCtx = null;
+
+function canEditOperationTask(t) {
+  if (!canEdit('operations')) return false;
+  const isPrivileged = currentUser && ['director', 'admin'].includes(currentUser.role);
+  if (isPrivileged) return true;
+  if (!t || !t.userId) return true;
+  return String(t.userId) === String(currentUser?.id);
+}
+
+function getOffsetDateFormatted(daysOffset = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysOffset);
+  const day = String(d.getDate()).padStart(2, '0');
+  const mon = MONTH_NAMES[d.getMonth()];
+  const year = d.getFullYear();
+  return `${day}-${mon}-${year}`;
+}
+
+function renderInlineTaskStatusControl(t, compact = false) {
+  const rawStatus = (t.status || 'Pending').trim() || 'Pending';
+  const matchedStd = OPS_INLINE_STATUS_OPTIONS.find(st => st.toLowerCase() === rawStatus.toLowerCase());
+  const currentStatus = matchedStd || rawStatus;
+  const options = matchedStd ? OPS_INLINE_STATUS_OPTIONS : [currentStatus, ...OPS_INLINE_STATUS_OPTIONS];
+
+  if (!canEditOperationTask(t)) {
+    return `
+      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${getStatusBadgeClass(currentStatus)}">
+        ${escapeHtml(currentStatus)}
+      </span>
+    `;
+  }
+
+  const sizeClass = compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]';
+  return `
+    <select
+      data-task-id="${escapeHtml(String(t.id))}"
+      data-prev-status="${escapeHtml(currentStatus)}"
+      onchange="handleInlineTaskStatusChange(this.dataset.taskId, this)"
+      onclick="event.stopPropagation()"
+      title="Change task status"
+      aria-label="Task status for ${escapeHtml(t.title || 'task')}"
+      class="ops-inline-status-select ${sizeClass} rounded-full font-semibold cursor-pointer ${getStatusBadgeClass(currentStatus)}"
+    >
+      ${options.map(st => `<option value="${escapeHtml(st)}" ${st.toLowerCase() === currentStatus.toLowerCase() ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+    </select>
+  `;
+}
+
+function applyStatusSelectBadgeClass(selectEl, status) {
+  if (!selectEl) return;
+  selectEl.classList.remove('badge-pending', 'badge-in-progress', 'badge-completed', 'badge-on-hold');
+  selectEl.classList.add(getStatusBadgeClass(status));
+}
+
+function handleInlineTaskStatusChange(taskId, selectEl) {
+  if (!selectEl) return;
+  const newStatus = selectEl.value;
+  const prevStatus = selectEl.dataset.prevStatus || 'Pending';
+  if (newStatus === prevStatus) return;
+
+  if (newStatus === 'Completed') {
+    openCompleteTaskDateModal(taskId, prevStatus, selectEl);
+    return;
+  }
+
+  applyStatusSelectBadgeClass(selectEl, newStatus);
+  selectEl.disabled = true;
+  quickUpdateTaskStatus(taskId, newStatus, '', { selectEl, prevStatus });
+}
+
+function setQuickCompleteDatePreset(dateStr) {
+  const inp = document.getElementById('mQuickCompleteDate');
+  if (!inp) return;
+  const formatted = formatDisplayDate(dateStr);
+  inp.value = formatted;
+  if (inp._flatpickr) {
+    inp._flatpickr.setDate(formatted, false, 'd-M-Y');
+  }
+  const errEl = document.getElementById('mQuickCompleteDateErr');
+  if (errEl) errEl.classList.add('hidden');
+}
+
+function openCompleteTaskDateModal(taskId, prevStatus = null, selectEl = null) {
+  const task = operationsTasks.find(t => String(t.id) === String(taskId) || String(t.no) === String(taskId));
+  const fallbackPrev = prevStatus || (task ? (task.status || 'Pending') : 'Pending');
+  _pendingCompleteStatusCtx = { taskId: String(taskId), prevStatus: fallbackPrev, selectEl };
+
+  const todayStr = getTodayFormatted();
+  const yesterdayStr = getOffsetDateFormatted(-1);
+  const taskedStr = formatDisplayDate(task?.taskedDate);
+  const defaultDate = formatDisplayDate(task?.completedDate) || todayStr;
+
+  const c = document.getElementById('modalContent');
+  c.innerHTML = `
+    <div class="space-y-4 text-xs">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
+            <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-900">Mark Task as Completed</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Select the completion date to record in the Operations Tracker.</p>
+          </div>
+        </div>
+        <button type="button" onclick="cancelCompleteTaskDateModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition" title="Cancel">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      ${task ? `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">#${escapeHtml(String(task.no ?? task.id))}</span>
+            ${taskedStr ? `<span class="text-[11px] text-slate-500 font-mono">Tasked: <strong class="text-slate-700">${escapeHtml(taskedStr)}</strong></span>` : ''}
+          </div>
+          <div class="font-semibold text-slate-900 text-xs leading-snug">${escapeHtml(task.title || 'Untitled Task')}</div>
+        </div>
+      ` : ''}
+
+      <form id="quickCompleteDateForm" onsubmit="submitCompleteTaskDateModal(event)" class="space-y-4">
+        <div>
+          <label for="mQuickCompleteDate" class="block font-semibold text-slate-700 mb-1.5">Completed Date *</label>
+          <div class="date-picker-wrapper">
+            <input type="text" id="mQuickCompleteDate" value="${escapeHtml(defaultDate)}" data-calendar="true" required placeholder="DD-MMM-YYYY"
+              class="date-picker-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500">
+            <i data-lucide="calendar" class="date-picker-icon"></i>
+          </div>
+          <div id="mQuickCompleteDateErr" class="hidden mt-1.5 text-[11px] text-rose-600 font-medium">
+            Please select or enter a valid completion date (e.g. ${escapeHtml(todayStr)}).
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-0.5">Quick Pick:</span>
+            <button type="button" onclick="setQuickCompleteDatePreset('${escapeHtml(todayStr)}')"
+              class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">
+              Today (${escapeHtml(todayStr)})
+            </button>
+            <button type="button" onclick="setQuickCompleteDatePreset('${escapeHtml(yesterdayStr)}')"
+              class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-semibold transition cursor-pointer">
+              Yesterday (${escapeHtml(yesterdayStr)})
+            </button>
+            ${taskedStr && taskedStr !== todayStr && taskedStr !== yesterdayStr ? `
+              <button type="button" onclick="setQuickCompleteDatePreset('${escapeHtml(taskedStr)}')"
+                class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition cursor-pointer">
+                Tasked Date (${escapeHtml(taskedStr)})
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="cancelCompleteTaskDateModal()" class="px-4 py-2 rounded-xl text-slate-600 bg-slate-100 hover:bg-slate-200 font-semibold transition cursor-pointer">Cancel</button>
+          <button type="submit" id="btnConfirmQuickComplete" class="px-4 py-2 rounded-xl text-white bg-emerald-600 hover:bg-emerald-700 font-semibold transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Confirm Completed</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+  initAllDatePickers(c);
+  if (window.lucide) lucide.createIcons();
+  setTimeout(() => {
+    const confirmBtn = document.getElementById('btnConfirmQuickComplete');
+    if (confirmBtn) confirmBtn.focus();
+  }, 40);
+}
+
+function revertPendingCompleteStatusSelect() {
+  if (_pendingCompleteStatusCtx && _pendingCompleteStatusCtx.selectEl) {
+    const { selectEl, prevStatus } = _pendingCompleteStatusCtx;
+    selectEl.value = prevStatus;
+    applyStatusSelectBadgeClass(selectEl, prevStatus);
+    selectEl.disabled = false;
+  }
+  _pendingCompleteStatusCtx = null;
+}
+
+function cancelCompleteTaskDateModal() {
+  revertPendingCompleteStatusSelect();
+  closeModal();
+}
+
+async function submitCompleteTaskDateModal(e) {
+  e.preventDefault();
+  if (!_pendingCompleteStatusCtx) {
+    closeModal();
+    return;
+  }
+  const inp = document.getElementById('mQuickCompleteDate');
+  const errEl = document.getElementById('mQuickCompleteDateErr');
+  const rawVal = (inp ? inp.value : '').trim();
+  const formattedDate = formatDisplayDate(rawVal);
+
+  if (!formattedDate) {
+    if (errEl) errEl.classList.remove('hidden');
+    if (inp) inp.focus();
+    return;
+  }
+
+  const ctx = _pendingCompleteStatusCtx;
+  _pendingCompleteStatusCtx = null;
+
+  const btn = document.getElementById('btnConfirmQuickComplete');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Saving...</span>`;
+    if (window.lucide) lucide.createIcons();
+  }
+
+  const ok = await quickUpdateTaskStatus(ctx.taskId, 'Completed', formattedDate, {
+    selectEl: ctx.selectEl,
+    prevStatus: ctx.prevStatus
+  });
+
+  if (ok) {
+    closeModal();
+  } else {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Confirm Completed</span>`;
+      if (window.lucide) lucide.createIcons();
+    }
+    _pendingCompleteStatusCtx = ctx;
+  }
+}
+
+function handleModalTaskStatusChange(statusEl, completedDateInputId) {
+  if (!statusEl || !completedDateInputId) return;
+  const dateInp = document.getElementById(completedDateInputId);
+  if (!dateInp) return;
+
+  if (statusEl.value === 'Completed') {
+    if (!dateInp.value.trim()) {
+      const todayStr = getTodayFormatted();
+      dateInp.value = todayStr;
+      if (dateInp._flatpickr) {
+        dateInp._flatpickr.setDate(todayStr, false, 'd-M-Y');
+      }
+    }
+    dateInp.classList.add('ring-2', 'ring-emerald-500/40', 'border-emerald-500');
+    dateInp.focus();
+    setTimeout(() => {
+      dateInp.classList.remove('ring-2', 'ring-emerald-500/40');
+    }, 1800);
+  }
+}
+
+async function quickUpdateTaskStatus(id, newStatus, completedDateOverride = null, opts = {}) {
+  if (newStatus === 'Completed' && completedDateOverride === null) {
+    openCompleteTaskDateModal(id, opts.prevStatus || null, opts.selectEl || null);
+    return false;
+  }
+
+  const completedDateVal = newStatus === 'Completed'
+    ? formatDisplayDate(completedDateOverride || getTodayFormatted())
+    : '';
+
   try {
     const res = await fetch(`/api/operations/${id}`, {
       method: 'PUT',
@@ -3353,18 +3603,52 @@ async function quickUpdateTaskStatus(id, newStatus) {
       },
       body: JSON.stringify({
         status: newStatus,
-        completedDate: newStatus === 'Completed' ? getTodayFormatted() : ''
+        completedDate: completedDateVal
       })
     });
     if (res.ok) {
+      const task = operationsTasks.find(t => String(t.id) === String(id) || String(t.no) === String(id));
+      const taskRef = task ? `#${task.no ?? task.id}` : 'Task';
       await loadInitialData();
       handleOperationsFilter();
+      scheduleStickyScrollbarUpdate();
+      if (typeof showPortalToast === 'function') {
+        const msg = newStatus === 'Completed'
+          ? `Task ${taskRef} marked Completed (${completedDateVal})`
+          : `Task ${taskRef} status updated to ${newStatus}`;
+        showPortalToast(msg, 'success');
+      }
+      return true;
     } else {
-      const err = await res.json();
-      alert(err.error || 'Failed to update task');
+      let errMsg = 'Failed to update task';
+      try {
+        const err = await res.json();
+        errMsg = err.error || errMsg;
+      } catch (_) { }
+      if (opts.selectEl && opts.prevStatus) {
+        opts.selectEl.value = opts.prevStatus;
+        applyStatusSelectBadgeClass(opts.selectEl, opts.prevStatus);
+        opts.selectEl.disabled = false;
+      }
+      if (typeof showPortalToast === 'function') {
+        showPortalToast(errMsg, 'error');
+      } else {
+        alert(errMsg);
+      }
+      return false;
     }
   } catch (e) {
-    alert('Error updating status');
+    if (opts.selectEl && opts.prevStatus) {
+      opts.selectEl.value = opts.prevStatus;
+      applyStatusSelectBadgeClass(opts.selectEl, opts.prevStatus);
+      opts.selectEl.disabled = false;
+    }
+    if (typeof showPortalToast === 'function') {
+      showPortalToast('Error updating status', 'error');
+    } else {
+      alert('Error updating status');
+    }
+    return false;
   }
 }
 
@@ -5334,6 +5618,9 @@ function numberToWordsRupees(num) {
 
 // ================= MODAL CONTROLS & CRUD OPERATIONS =================
 function closeModal() {
+  if (_pendingCompleteStatusCtx) {
+    revertPendingCompleteStatusSelect();
+  }
   const b = document.getElementById('modalBackdrop');
   b.classList.add('hidden');
   scheduleStickyScrollbarUpdate();
@@ -5562,7 +5849,7 @@ function openAddOperationModal() {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Status *</label>
-            <select id="mOpsStatus" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none">
+            <select id="mOpsStatus" onchange="handleModalTaskStatusChange(this, 'mOpsCompletedDate')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none">
               <option value="Pending" selected>Pending</option>
               <option value="In Progress">In Progress</option>
               <option value="Completed">Completed</option>
@@ -5823,7 +6110,7 @@ function openEditOperationModal(taskId) {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Status *</label>
-            <select id="mEditOpsStatus" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none">
+            <select id="mEditOpsStatus" onchange="handleModalTaskStatusChange(this, 'mEditOpsCompletedDate')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none">
               <option value="Pending" ${task.status === 'Pending' ? 'selected' : ''}>Pending</option>
               <option value="In Progress" ${task.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
               <option value="Completed" ${task.status === 'Completed' ? 'selected' : ''}>Completed</option>
