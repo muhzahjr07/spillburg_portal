@@ -2576,9 +2576,14 @@ def parse_draft_communication_intent(user, message, users, operations, customer_
         body = build_staff_whatsapp_followup(mentioned_user.get("fullName") or recipient, open_ranked)
         subject = ""
     elif channel == "whatsapp":
+        wa_topic = re.sub(
+            r'(?i)^(?:please\s+)?(?:draft|write|compose|prepare)\s+(?:a\s+)?(?:whatsapp\s+)?(?:message|update|reminder|follow[\s\-]?up)\s*(?:for|to|about|regarding)?\s*',
+            '',
+            text
+        ).strip() or 'ongoing deliverables'
         body = (
             f"Hi {recipient},\n\n"
-            f"Quick update from Spillburg Holdings ({today_str}) regarding: {re.sub(r'(?i)^(?:please\s+)?(?:draft|write|compose|prepare)\s+(?:a\s+)?(?:whatsapp\s+)?(?:message|update|reminder|follow[\s\-]?up)\s*(?:for|to|about|regarding)?\s*', '', text).strip() or 'ongoing deliverables'}.\n"
+            f"Quick update from Spillburg Holdings ({today_str}) regarding: {wa_topic}.\n"
             + (f"Ref: {entity_hint}\n" if entity_hint else "")
             + "\nPlease let us know if any additional documents or approvals are required from your side.\n\nBest regards,\n" + sender_name
         )

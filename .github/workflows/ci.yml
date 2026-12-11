@@ -3,6 +3,8 @@ name: Continuous Integration
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'backup_files/**'
   pull_request:
     branches: [ main ]
 
@@ -26,6 +28,8 @@ jobs:
       - name: Validate Python Syntax (Zero Dependencies)
         run: |
           python -m py_compile server.py
+          python -m py_compile spillburg_ai.py
+          python -m py_compile payroll_excel.py
           python -m py_compile verify_portal.py
 
       - name: Validate JSON Data Files
