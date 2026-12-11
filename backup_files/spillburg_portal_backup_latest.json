@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-11T10:54:26Z",
+  "exportTimestamp": "2026-12-11T10:56:11Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -10416,23 +10416,23 @@
             "name": "SHAAMEEL MOHIDEEN",
             "nic": "770731313v",
             "memberNo": "08",
-            "rs": "750",
+            "rs": "3,000",
             "cts": "00"
           },
           "emp_816c51": {
             "name": "MHKM HAMEEZ",
             "nic": "730370261v",
             "memberNo": "09",
-            "rs": "1,200",
+            "rs": "3,000",
             "cts": "00"
           }
         },
         "etfHeaderOverrides": {
-          "monthYear": "NOVEMBER 2026",
+          "monthYear": "NOVEMBER 20266",
           "empCount": "4",
-          "contrib": "3,900.00",
-          "total": "3,900.00",
-          "totRs": "3,900",
+          "contrib": "7,950.00",
+          "total": "7,950.00",
+          "totRs": "7,950",
           "totCts": "00",
           "phone": "+94 11 233 6116",
           "email": "info@spillburg.com",
