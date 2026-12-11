@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-11T06:42:10Z",
+  "exportTimestamp": "2026-12-11T06:43:50Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -10390,7 +10390,37 @@
           "totalEe": "21,200.00",
           "phone": "+94 11 233 6116",
           "date": "07-12-2026"
-        }
+        },
+        "etfBankBranchCustom": "Nations Trust Bank PLC\nBorella Branch",
+        "etfEmployerCustom": "SPILLBURG HOLDINGS (PVT) LTD.\nOffice 14, Basement Level, Cinnamon Lakeside Hotel, No 115, Sir Chittampalam A Gardiner Mawatha, Colombo 2, Sri Lanka.",
+        "etfStaffOverrides": {
+          "emp_e423c3": {
+            "name": "SHAAMEEL MOHIDEEN",
+            "nic": "770731313v",
+            "memberNo": "08",
+            "rs": "750",
+            "cts": "00"
+          },
+          "emp_816c51": {
+            "name": "M. A. S. R. HEMANTHI",
+            "nic": "718601657V",
+            "memberNo": "13",
+            "rs": "1,200",
+            "cts": "00"
+          }
+        },
+        "etfHeaderOverrides": {
+          "monthYear": "NOVEMBER 2026",
+          "empCount": "4",
+          "contrib": "3,900.00",
+          "total": "3,900.00",
+          "totRs": "3,900",
+          "totCts": "00",
+          "phone": "+94 11 233 6116",
+          "email": "info@spillburg.com",
+          "date": "07-12-2026"
+        },
+        "etfClarification": ""
       },
       {
         "id": "period_f39149",
