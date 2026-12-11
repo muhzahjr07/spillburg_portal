@@ -10819,43 +10819,65 @@ async function sendSpillburgAiMessage(e) {
       let donePayload = null;
       let streamError = null;
 
+      const processSseFrame = (frame) => {
+        const lines = frame.split(/\r?\n/);
+        let evName = 'message';
+        const dataLines = [];
+        for (const ln of lines) {
+          if (ln.startsWith('event:')) evName = ln.slice(6).trim();
+          else if (ln.startsWith('data:')) dataLines.push(ln.slice(5).trim());
+        }
+        if (!dataLines.length) return false;
+        let obj = null;
+        try { obj = JSON.parse(dataLines.join('\n')); } catch (_) { return false; }
+        if (evName === 'status' && obj.message) {
+          spillburgAiThinkingStatus = obj.message;
+          const stEl = document.getElementById('spillburgAiLiveStatusText');
+          if (stEl) stEl.textContent = obj.message;
+        } else if (evName === 'delta' && obj.text) {
+          const firstChunk = !spillburgAiStreamingText;
+          spillburgAiStreamingText += obj.text;
+          if (firstChunk) {
+            renderSpillburgAiMessagesList();
+          } else {
+            const liveEl = document.getElementById('spillburgAiStreamLiveContent');
+            const box = document.getElementById('spillburgAiMessages');
+            if (liveEl) liveEl.innerHTML = formatAiMarkdown(spillburgAiStreamingText);
+            if (box) box.scrollTop = box.scrollHeight;
+          }
+        } else if (evName === 'done') {
+          donePayload = obj;
+          return true;
+        } else if (evName === 'error') {
+          streamError = obj.error || 'Stream error';
+          return true;
+        }
+        return false;
+      };
+
       while (true) {
         const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const frames = buffer.split('\n\n');
+        if (value) {
+          buffer += decoder.decode(value, { stream: !done });
+        }
+        const frames = buffer.split(/\r?\n\r?\n/);
         buffer = frames.pop() || '';
+        let finished = false;
         for (const frame of frames) {
-          const lines = frame.split('\n');
-          let evName = 'message';
-          let dataLines = [];
-          for (const ln of lines) {
-            if (ln.startsWith('event:')) evName = ln.slice(6).trim();
-            else if (ln.startsWith('data:')) dataLines.push(ln.slice(5).trim());
+          if (processSseFrame(frame)) {
+            finished = true;
+            break;
           }
-          if (!dataLines.length) continue;
-          let obj = null;
-          try { obj = JSON.parse(dataLines.join('\n')); } catch (_) { continue; }
-          if (evName === 'status' && obj.message) {
-            spillburgAiThinkingStatus = obj.message;
-            const stEl = document.getElementById('spillburgAiLiveStatusText');
-            if (stEl) stEl.textContent = obj.message;
-          } else if (evName === 'delta' && obj.text) {
-            const firstChunk = !spillburgAiStreamingText;
-            spillburgAiStreamingText += obj.text;
-            if (firstChunk) {
-              renderSpillburgAiMessagesList();
-            } else {
-              const liveEl = document.getElementById('spillburgAiStreamLiveContent');
-              const box = document.getElementById('spillburgAiMessages');
-              if (liveEl) liveEl.innerHTML = formatAiMarkdown(spillburgAiStreamingText);
-              if (box) box.scrollTop = box.scrollHeight;
-            }
-          } else if (evName === 'done') {
-            donePayload = obj;
-          } else if (evName === 'error') {
-            streamError = obj.error || 'Stream error';
+        }
+        if (finished) {
+          try { await reader.cancel(); } catch (_) { }
+          break;
+        }
+        if (done) {
+          if (buffer.trim()) {
+            processSseFrame(buffer);
           }
+          break;
         }
       }
 

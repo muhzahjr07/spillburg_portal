@@ -3396,21 +3396,22 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
             attachments = body.get("attachments", [])
             thread_id = (body.get("threadId") or "").strip()
 
+            self.close_connection = True
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-            self.send_header("Cache-Control", "no-cache")
-            self.send_header("Connection", "keep-alive")
+            self.send_header("Cache-Control", "no-cache, no-transform")
+            self.send_header("Connection", "close")
             self.send_header("X-Accel-Buffering", "no")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
 
             def emit_sse(ev_name, data_obj):
                 try:
-                    chunk = f"event: {ev_name}\ndata: {json.dumps(data_obj, ensure_ascii=False)}\n\n".encode("utf-8")
+                    chunk = f"event: {ev_name}\ndata: {json.dumps(data_obj, ensure_ascii=False, default=str)}\n\n".encode("utf-8")
                     self.wfile.write(chunk)
                     self.wfile.flush()
-                except Exception:
-                    pass
+                except Exception as sse_err:
+                    print(f"[SpillburgAI][SSE] emit error on {ev_name}: {sse_err}", flush=True)
 
             try:
                 emit_sse("status", {"message": "Connecting to SpillburgAI engine..."})
@@ -3431,6 +3432,7 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                     emit_sse("error", {"error": resp_data.get("error") or "Request failed"})
                     return
 
+                emit_sse("status", {"message": "Preparing response..."})
                 full_reply = str(resp_data.get("reply") or "")
                 # Stream reply smoothly in chunks so client sees real-time rendering
                 step = max(24, min(96, len(full_reply) // 18 or 24))
