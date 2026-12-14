@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-14T06:54:57Z",
+  "exportTimestamp": "2026-12-14T08:21:12Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -8482,6 +8482,24 @@
       "priority": "Medium",
       "estimatedCost": "zaharan",
       "notes": "Went to Prince Street Penguin Toys, purchased 3 door hooks & installed on the door in the office"
+    },
+    {
+      "id": "ops_1ffcd9",
+      "no": 106,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Application Bachelor of Laws Hons OUSL",
+      "requestedBy": "Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Office Operations",
+      "type": "Operational Task",
+      "taskedDate": "14-Dec-2026",
+      "completedDate": "",
+      "status": "In Progress",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "apply for mr shaameel bachelor of laws honours open university of sri lanka"
     }
   ],
   "payroll": {
