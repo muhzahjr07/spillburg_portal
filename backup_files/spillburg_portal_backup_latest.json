@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-14T09:08:34Z",
+  "exportTimestamp": "2026-12-14T09:08:44Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -10983,7 +10983,7 @@
             "gbpSalary": 786.93,
             "lkrSalary": 0.0,
             "earnedLkr": 0.0,
-            "workDays": "Oct 5 Days + 30 Days (Nov)",
+            "workDays": "",
             "earnedGbp": 918.09,
             "bankAccountNo": "102006929227 (DFCC)",
             "bankCode": "",
