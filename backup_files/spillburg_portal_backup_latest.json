@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-14T06:50:39Z",
+  "exportTimestamp": "2026-12-14T06:54:24Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -562,7 +562,7 @@
       "workstream": "Operational Task",
       "taskedDate": "18-Sep-2026",
       "completedDate": "",
-      "status": "In Progress",
+      "status": "On Hold",
       "priority": "High",
       "estimatedCost": "",
       "notes": "Review the new company profile and find out shortcomings and suggestions",
@@ -680,7 +680,7 @@
       "workstream": "Digital Marketing",
       "taskedDate": "22-Sep-2026",
       "completedDate": "",
-      "status": "In Progress",
+      "status": "On Hold",
       "priority": "High",
       "estimatedCost": "",
       "notes": "Create a company profile for Spillburg Corporate Services",
