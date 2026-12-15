@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-15T05:29:02Z",
+  "exportTimestamp": "2026-12-15T07:20:47Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -8608,6 +8608,24 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "Purchased new Water Dispenser payment 25,000/ cheque, handed over to C&D Enterprises Owner, Dayal"
+    },
+    {
+      "id": "ops_6b356e",
+      "no": 107,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Register Shaameel and Bilal for Pramuka Law School LL.B Entrance Rapid Course",
+      "requestedBy": "Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Personal Tasks",
+      "type": "Operational Task",
+      "taskedDate": "15-Dec-2026",
+      "completedDate": "",
+      "status": "Pending",
+      "priority": "Medium",
+      "estimatedCost": "1,000 LKR",
+      "notes": "Shaameel requested registration for himself and Bilal for the Pramuka Law School LL.B Entrance 2027 Rapid Course (Dec 2026). Application deadline is 21-Dec-2026. Fees are Rs. 1,000 registration + Rs. 4,000 monthly fee per student (Total: ~10,000 LKR for 2 students). Contact via WhatsApp at 0774010677."
     }
   ],
   "payroll": {
