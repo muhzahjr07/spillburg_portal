@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-16T11:32:19Z",
+  "exportTimestamp": "2026-12-16T11:37:08Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -10872,7 +10872,7 @@
         "month": "DECEMBER 2026",
         "monthCode": "DEC-26",
         "yearPeriod": "2026-2027",
-        "letterDate": "15.12.2026",
+        "letterDate": "17.12.2026",
         "exchangeRate": 423.0,
         "createdAt": "2026-12-14T08:51:16Z",
         "baseCurrency": "GBP",
@@ -11299,7 +11299,8 @@
             "otherDeductions": 0.0,
             "apit": 71106.54
           }
-        ]
+        ],
+        "authorizedTitle": "Director - Operations & Development"
       }
     ]
   },
