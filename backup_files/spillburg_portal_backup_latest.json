@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-16T09:57:25Z",
+  "exportTimestamp": "2026-12-16T09:57:40Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -10952,7 +10952,7 @@
             "noPayLate": 0,
             "advance": 0,
             "loan": 0,
-            "apit": 108201.89
+            "apit": 104725.4
           },
           {
             "id": "emp_37d7bd",
