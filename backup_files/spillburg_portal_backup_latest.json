@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-16T11:46:21Z",
+  "exportTimestamp": "2026-12-17T08:17:30Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -8770,6 +8770,24 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "check with CA on the tax course exam schedule, lecture notes and pass papers"
+    },
+    {
+      "id": "ops_c6be86",
+      "no": 110,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Renew Revenue Licence for Shaameel Personal Vehicle",
+      "requestedBy": "Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Office Operations",
+      "type": "Operational Task",
+      "taskedDate": "16-Dec-2026",
+      "completedDate": "17-Dec-2026",
+      "status": "Completed",
+      "priority": "Medium",
+      "estimatedCost": "5000 LKR",
+      "notes": "Renew Revenue Licence for Shaameel Personal Vehicle"
     }
   ],
   "payroll": {
