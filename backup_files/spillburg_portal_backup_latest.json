@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-19T04:55:03Z",
+  "exportTimestamp": "2026-12-19T05:13:18Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -9004,6 +9004,24 @@
       "priority": "Medium",
       "estimatedCost": "",
       "notes": "rebrand fresh and white and fresh and glow"
+    },
+    {
+      "id": "ops_4fe3e0",
+      "no": 115,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Identify Potential Phama and Cosmetics Business",
+      "requestedBy": "Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Digital Marketing",
+      "type": "Operational Task",
+      "taskedDate": "19-Dec-2026",
+      "completedDate": "",
+      "status": "In Progress",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Identify regional pharma and cosmetics companies and extract relevant executive LinkedIn profile details for outreach."
     }
   ],
   "payroll": {
