@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-22T11:28:02Z",
+  "exportTimestamp": "2026-12-22T11:43:57Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -1022,7 +1022,7 @@
       "no": 48,
       "userId": "usr_admin_zaharan",
       "ownerUsername": "zaharan",
-      "title": "Research for Diploma Course in Arbitration",
+      "title": "Research and Apply for Diploma Course in Arbitration",
       "requestedBy": "Muhammad Zaharan",
       "assignedTo": "Muhammad Zaharan",
       "workstream": "R&D",
@@ -1032,7 +1032,7 @@
       "status": "In Progress",
       "priority": "Medium",
       "estimatedCost": "",
-      "notes": "Research for Diploma Course in Arbitration in BASL, ICLP, details, accreditation comparison",
+      "notes": "Research for Diploma Course in Arbitration in BASL, ICLP, details, accreditation comparison\nFound in ICLP\nInquiry Sent for january batch",
       "requestedByUserId": "usr_admin_zaharan"
     },
     {
