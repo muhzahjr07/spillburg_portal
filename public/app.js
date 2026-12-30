@@ -18646,13 +18646,13 @@ function printEpfFormC() {
     const pEarn = getEpfFieldPos(`epf_c_earn_${i}`);
 
     rowFieldsHtml += `
-      <div class="field" style="left: ${pName.left}; top: ${pName.top}; width: ${pName.width}; height: ${pName.height}; font-size: 6.8pt; font-weight: 400; font-family: Arial, Helvetica, sans-serif; padding-left: 2px;">${escapeHtml((name || '').toUpperCase())}</div>
-      <div class="field" style="left: ${pNic.left}; top: ${pNic.top}; width: ${pNic.width}; height: ${pNic.height}; justify-content: center; font-size: 6.5pt;">${escapeHtml(nic)}</div>
-      <div class="field" style="left: ${pMem.left}; top: ${pMem.top}; width: ${pMem.width}; height: ${pMem.height}; justify-content: center; font-size: 6.5pt;">${escapeHtml(mem)}</div>
-      <div class="field" style="left: ${pTot.left}; top: ${pTot.top}; width: ${pTot.width}; height: ${pTot.height}; justify-content: flex-end; padding-right: 3px; font-size: 6.5pt; font-weight: bold;">${escapeHtml(tot)}</div>
-      <div class="field" style="left: ${pEr.left}; top: ${pEr.top}; width: ${pEr.width}; height: ${pEr.height}; justify-content: flex-end; padding-right: 3px; font-size: 6.5pt;">${escapeHtml(er)}</div>
-      <div class="field" style="left: ${pEe.left}; top: ${pEe.top}; width: ${pEe.width}; height: ${pEe.height}; justify-content: flex-end; padding-right: 3px; font-size: 6.5pt;">${escapeHtml(ee)}</div>
-      <div class="field" style="left: ${pEarn.left}; top: ${pEarn.top}; width: ${pEarn.width}; height: ${pEarn.height}; justify-content: flex-end; padding-right: 3px; font-size: 6.5pt;">${escapeHtml(earn)}</div>
+      <div class="field" style="left: ${pName.left}; top: ${pName.top}; width: ${pName.width}; height: ${pName.height}; font-size: 8px; font-weight: 700; padding-left: 3px;">${escapeHtml((name || '').toUpperCase())}</div>
+      <div class="field" style="left: ${pNic.left}; top: ${pNic.top}; width: ${pNic.width}; height: ${pNic.height}; justify-content: center; font-size: 8px; font-weight: 700;">${escapeHtml(nic)}</div>
+      <div class="field" style="left: ${pMem.left}; top: ${pMem.top}; width: ${pMem.width}; height: ${pMem.height}; justify-content: center; font-size: 8px; font-weight: 700;">${escapeHtml(mem)}</div>
+      <div class="field" style="left: ${pTot.left}; top: ${pTot.top}; width: ${pTot.width}; height: ${pTot.height}; justify-content: flex-end; padding-right: 3px; font-size: 8px; font-weight: 700;">${escapeHtml(tot)}</div>
+      <div class="field" style="left: ${pEr.left}; top: ${pEr.top}; width: ${pEr.width}; height: ${pEr.height}; justify-content: flex-end; padding-right: 3px; font-size: 8px; font-weight: 700;">${escapeHtml(er)}</div>
+      <div class="field" style="left: ${pEe.left}; top: ${pEe.top}; width: ${pEe.width}; height: ${pEe.height}; justify-content: flex-end; padding-right: 3px; font-size: 8px; font-weight: 700;">${escapeHtml(ee)}</div>
+      <div class="field" style="left: ${pEarn.left}; top: ${pEarn.top}; width: ${pEarn.width}; height: ${pEarn.height}; justify-content: flex-end; padding-right: 3px; font-size: 8px; font-weight: 700;">${escapeHtml(earn)}</div>
     `;
   }
 
@@ -18723,32 +18723,32 @@ function printEpfFormC() {
     <body>
       <div class="print-sheet">
         <!-- Top Left Employer Name & Address (M-13 Box) -->
-        <div class="field" style="left: ${pEmployer.left}; top: ${pEmployer.top}; width: ${pEmployer.width}; height: ${pEmployer.height}; font-size: 8pt; font-weight: 400; font-family: Arial, Helvetica, sans-serif; white-space: pre-line; line-height: 1.35; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: 2px 4px;">${escapeHtml(employerText)}</div>
+        <div class="field" style="left: ${pEmployer.left}; top: ${pEmployer.top}; width: ${pEmployer.width}; height: ${pEmployer.height}; font-size: 9.5px; font-weight: 400; white-space: pre-line; line-height: 1.35; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: 4px;">${escapeHtml(employerText)}</div>
 
         <!-- Row 1: Reg No -->
-        <div class="field" style="left: ${pReg.left}; top: ${pReg.top}; width: ${pReg.width}; height: ${pReg.height}; justify-content: center; font-size: 8.5pt; font-weight: bold;">${escapeHtml(regNo)}</div>
+        <div class="field" style="left: ${pReg.left}; top: ${pReg.top}; width: ${pReg.width}; height: ${pReg.height}; justify-content: center; font-size: 11px; font-weight: 700;">${escapeHtml(regNo)}</div>
         <!-- Row 2: Month and Year -->
-        <div class="field" style="left: ${pMonth.left}; top: ${pMonth.top}; width: ${pMonth.width}; height: ${pMonth.height}; justify-content: center; font-size: 8.5pt; font-weight: bold;">${escapeHtml(monthYear)}</div>
+        <div class="field" style="left: ${pMonth.left}; top: ${pMonth.top}; width: ${pMonth.width}; height: ${pMonth.height}; justify-content: center; font-size: 11px; font-weight: 700;">${escapeHtml(monthYear)}</div>
 
         <!-- Remittance Box in the full amount cell from 74.0% to 89.2% -->
-        <div class="field" style="left: ${pContrib.left}; top: ${pContrib.top}; width: ${pContrib.width}; height: ${pContrib.height}; justify-content: flex-end; padding-right: 6px; font-size: 8pt; font-weight: bold;">${escapeHtml(totalContrib)}</div>
-        <div class="field" style="left: ${pSurch.left}; top: ${pSurch.top}; width: ${pSurch.width}; height: ${pSurch.height}; justify-content: flex-end; padding-right: 6px; font-size: 8pt;">${escapeHtml(surcharges)}</div>
-        <div class="field" style="left: ${pRemit.left}; top: ${pRemit.top}; width: ${pRemit.width}; height: ${pRemit.height}; justify-content: flex-end; padding-right: 6px; font-size: 8.5pt; font-weight: 400;">${escapeHtml(totalRemittance)}</div>
+        <div class="field" style="left: ${pContrib.left}; top: ${pContrib.top}; width: ${pContrib.width}; height: ${pContrib.height}; justify-content: flex-end; padding-right: 6px; font-size: 9.5px; font-weight: 700;">${escapeHtml(totalContrib)}</div>
+        <div class="field" style="left: ${pSurch.left}; top: ${pSurch.top}; width: ${pSurch.width}; height: ${pSurch.height}; justify-content: flex-end; padding-right: 6px; font-size: 9.5px; font-weight: 700;">${escapeHtml(surcharges)}</div>
+        <div class="field" style="left: ${pRemit.left}; top: ${pRemit.top}; width: ${pRemit.width}; height: ${pRemit.height}; justify-content: flex-end; padding-right: 6px; font-size: 10px; font-weight: 400;">${escapeHtml(totalRemittance)}</div>
 
         <!-- Cheque No and Bank Branch on dotted lines (bank/branch displayed as two lines) -->
-        <div class="field" style="left: ${pCheque.left}; top: ${pCheque.top}; width: ${pCheque.width}; height: ${pCheque.height}; font-size: 7.5pt; font-weight: bold;">${escapeHtml(chequeNo)}</div>
-        <div class="field" style="left: ${pBank.left}; top: ${pBank.top}; width: ${pBank.width}; height: ${pBank.height}; font-size: 7.5pt; font-weight: 600; white-space: pre-line; line-height: 1.25; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">${escapeHtml(bankBranch)}</div>
+        <div class="field" style="left: ${pCheque.left}; top: ${pCheque.top}; width: ${pCheque.width}; height: ${pCheque.height}; font-size: 9px; font-weight: 700; padding-left: 3px;">${escapeHtml(chequeNo)}</div>
+        <div class="field" style="left: ${pBank.left}; top: ${pBank.top}; width: ${pBank.width}; height: ${pBank.height}; font-size: 9px; font-weight: 600; white-space: pre-line; line-height: 1.25; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 4px;">${escapeHtml(bankBranch)}</div>
 
         ${rowFieldsHtml}
 
         <!-- Total Row at top: 85.3% (Total Earnings cumulative total removed as there is no statutory box for it) -->
-        <div class="field" style="left: ${pTot.left}; top: ${pTot.top}; width: ${pTot.width}; height: ${pTot.height}; justify-content: flex-end; padding-right: 3px; font-weight: 400; font-size: 7pt;">${escapeHtml(totalTot)}</div>
-        <div class="field" style="left: ${pEr.left}; top: ${pEr.top}; width: ${pEr.width}; height: ${pEr.height}; justify-content: flex-end; padding-right: 3px; font-weight: 400; font-size: 7pt;">${escapeHtml(totalEr)}</div>
-        <div class="field" style="left: ${pEe.left}; top: ${pEe.top}; width: ${pEe.width}; height: ${pEe.height}; justify-content: flex-end; padding-right: 3px; font-weight: 400; font-size: 7pt;">${escapeHtml(totalEe)}</div>
+        <div class="field" style="left: ${pTot.left}; top: ${pTot.top}; width: ${pTot.width}; height: ${pTot.height}; justify-content: flex-end; padding-right: 3px; font-weight: 400; font-size: 9px;">${escapeHtml(totalTot)}</div>
+        <div class="field" style="left: ${pEr.left}; top: ${pEr.top}; width: ${pEr.width}; height: ${pEr.height}; justify-content: flex-end; padding-right: 3px; font-weight: 400; font-size: 9px;">${escapeHtml(totalEr)}</div>
+        <div class="field" style="left: ${pEe.left}; top: ${pEe.top}; width: ${pEe.width}; height: ${pEe.height}; justify-content: flex-end; padding-right: 3px; font-weight: 400; font-size: 9px;">${escapeHtml(totalEe)}</div>
 
         <!-- Clean bottom contact details without overlapping pre-printed text -->
-        <div class="field" style="left: ${pPhone.left}; top: ${pPhone.top}; width: ${pPhone.width}; height: ${pPhone.height}; font-size: 7.5pt; font-weight: 600;">${escapeHtml(phone)}</div>
-        <div class="field" style="left: ${pDate.left}; top: ${pDate.top}; width: ${pDate.width}; height: ${pDate.height}; font-size: 7.5pt; font-weight: 600;">${escapeHtml(dateVal)}</div>
+        <div class="field" style="left: ${pPhone.left}; top: ${pPhone.top}; width: ${pPhone.width}; height: ${pPhone.height}; font-size: 8.5px; font-weight: 600; padding-left: 3px;">${escapeHtml(phone)}</div>
+        <div class="field" style="left: ${pDate.left}; top: ${pDate.top}; width: ${pDate.width}; height: ${pDate.height}; font-size: 8.5px; font-weight: 600; padding-left: 3px;">${escapeHtml(dateVal)}</div>
       </div>
       <script>
         window.onload = function() {
