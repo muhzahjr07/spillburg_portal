@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-30T06:02:29Z",
+  "exportTimestamp": "2026-12-30T06:03:49Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -12484,6 +12484,32 @@
             "otherDeductions": 0.0,
             "apit": 0.0,
             "fixedAllowance": 35000.0
+          },
+          {
+            "id": "emp_2ac95d",
+            "no": 2,
+            "epfNo": "",
+            "name": "G C GEHAN ALWIS",
+            "shortName": "G C Gehan Alwis",
+            "position": "MARKETING EXECUTIVE",
+            "gbpSalary": 0.0,
+            "lkrSalary": 25000.0,
+            "earnedLkr": 25000.0,
+            "workDays": "3 DAYS",
+            "earnedGbp": 0.0,
+            "bankAccountNo": "200190071525",
+            "bankCode": "",
+            "bankBranch": "Nations Trust Bank PLC",
+            "tinNo": "",
+            "idNo": "591491407V",
+            "dateJoined": "29.12.2026",
+            "fixedAllowance": 35000.0,
+            "specialAllowance": 0.0,
+            "noPayLate": 0.0,
+            "advance": 0.0,
+            "loan": 0.0,
+            "otherDeductions": 54194.0,
+            "apit": 0.0
           }
         ]
       }
