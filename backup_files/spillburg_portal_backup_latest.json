@@ -1,7 +1,7 @@
 {
   "portal": "Spillburg Holdings Corporate Portal",
   "version": "3.0",
-  "exportTimestamp": "2026-12-30T10:23:49Z",
+  "exportTimestamp": "2026-12-31T09:31:47Z",
   "storageLocation": "/opt/render/project/src/data",
   "users": [
     {
@@ -9455,6 +9455,24 @@
       "priority": "High",
       "estimatedCost": "",
       "notes": "Went to ROC handed over 8 Affidavits to Ayesha (Port city Socity Went to BO department met subject clerk check Qunley BO 5/7 due to name change of board resolution instead of adding Chinese person had mentioned in local person Thanks Wanly check, at the time it hasn't been come to the system.To be follow up on Wednesday"
+    },
+    {
+      "id": "ops_56cb1e",
+      "no": 118,
+      "userId": "usr_admin_zaharan",
+      "ownerUsername": "zaharan",
+      "title": "Create and print checkered logo Mug Wrapper",
+      "requestedBy": "Mr. Shameel",
+      "requestedByUserId": "usr_dir_shameel",
+      "assignedTo": "Muhammad Zaharan",
+      "workstream": "Designing & Editing",
+      "type": "Operational Task",
+      "taskedDate": "31-Dec-2026",
+      "completedDate": "",
+      "status": "In Progress",
+      "priority": "Medium",
+      "estimatedCost": "",
+      "notes": "Create logo for Create and print checkered logo Mug Wrapper"
     }
   ],
   "payroll": {
