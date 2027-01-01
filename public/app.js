@@ -1514,39 +1514,54 @@ function renderDashboard(container) {
       
       <!-- Welcome Hero Banner -->
       <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white p-6 md:p-8 shadow-lg">
-        <div class="relative z-10 max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-emerald-100">
-            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
-            Enterprise Portal Active
-          </div>
-          <h1 class="font-display text-2xl md:text-3xl font-bold tracking-tight">
-            Welcome, <span>${currentUser ? currentUser.fullName : 'Executive'}</span>
-          </h1>
-          <p class="text-sm md:text-base text-emerald-100/90 leading-relaxed">
-            Spillburg Holdings enterprise portal integrating your personalized Operations Tracker, 
-            Customer File archives (<span class="font-mono text-xs bg-black/20 px-1.5 py-0.5 rounded">Customer_Files_Active.accdb</span>), 
-            digitized client tax registers, and corporate dual-currency staff payroll cycles.
-          </p>
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button onclick="switchView('operations')" class="px-4 py-2 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-semibold text-xs md:text-sm flex items-center gap-2 transition shadow-md">
-              <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> My Operations Tracker
-            </button>
-            ${canView('payroll') ? `
-              <button onclick="switchView('payroll')" class="px-4 py-2 rounded-xl bg-white text-teal-800 hover:bg-teal-50 font-semibold text-xs md:text-sm flex items-center gap-2 transition shadow-md">
-                <i data-lucide="banknote" class="w-4 h-4 text-teal-600"></i> Corporate Payroll
+        <!-- Ambient right-side highlight -->
+        <div class="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full bg-emerald-300/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute right-24 -bottom-16 w-56 h-56 rounded-full bg-teal-300/10 blur-2xl"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-emerald-100">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+              Enterprise Portal Active
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl font-bold tracking-tight">
+              Welcome, <span>${currentUser ? currentUser.fullName : 'Executive'}</span>
+            </h1>
+            <p class="text-sm md:text-base text-emerald-100/90 leading-relaxed">
+              Spillburg Holdings enterprise portal integrating your personalized Operations Tracker, 
+              Customer File archives (<span class="font-mono text-xs bg-black/20 px-1.5 py-0.5 rounded">Customer_Files_Active.accdb</span>), 
+              digitized client tax registers, and corporate dual-currency staff payroll cycles.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="switchView('operations')" class="px-4 py-2 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-semibold text-xs md:text-sm flex items-center gap-2 transition shadow-md">
+                <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> My Operations Tracker
               </button>
-            ` : ''}
-            <button onclick="switchView('customer-files')" class="px-4 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white border border-white/20 font-medium text-xs md:text-sm flex items-center gap-2 transition">
-              <i data-lucide="folder-archive" class="w-4 h-4 text-amber-300"></i> Customer Files DB
-            </button>
-            <button onclick="switchView('financial-files')" class="px-4 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white border border-white/20 font-medium text-xs md:text-sm flex items-center gap-2 transition">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-300"></i> Financial Files DB
-            </button>
-            ${canView('spillburg_ai') ? `<button onclick="switchView('spillburg-ai')" class="px-4 py-2 rounded-xl bg-purple-900/50 hover:bg-purple-900/70 text-white border border-purple-300/30 font-medium text-xs md:text-sm flex items-center gap-2 transition group shadow-md"><i data-lucide="sparkles" class="w-4 h-4 text-purple-300 group-hover:rotate-12 transition-transform"></i><span>SpillburgAI</span><span class="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30 font-semibold">Live AI</span></button>` : ''}<button class="hidden"
-              <i data-lucide="brain" class="w-4 h-4 text-purple-300 group-hover:rotate-12 transition-transform"></i>
-              <span>Know It All</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30 font-semibold">To be done later</span>
-            </button>
+              ${canView('payroll') ? `
+                <button onclick="switchView('payroll')" class="px-4 py-2 rounded-xl bg-white text-teal-800 hover:bg-teal-50 font-semibold text-xs md:text-sm flex items-center gap-2 transition shadow-md">
+                  <i data-lucide="banknote" class="w-4 h-4 text-teal-600"></i> Corporate Payroll
+                </button>
+              ` : ''}
+              <button onclick="switchView('customer-files')" class="px-4 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white border border-white/20 font-medium text-xs md:text-sm flex items-center gap-2 transition">
+                <i data-lucide="folder-archive" class="w-4 h-4 text-amber-300"></i> Customer Files DB
+              </button>
+              <button onclick="switchView('financial-files')" class="px-4 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white border border-white/20 font-medium text-xs md:text-sm flex items-center gap-2 transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-300"></i> Financial Files DB
+              </button>
+              ${canView('spillburg_ai') ? `<button onclick="switchView('spillburg-ai')" class="px-4 py-2 rounded-xl bg-purple-900/50 hover:bg-purple-900/70 text-white border border-purple-300/30 font-medium text-xs md:text-sm flex items-center gap-2 transition group shadow-md"><i data-lucide="sparkles" class="w-4 h-4 text-purple-300 group-hover:rotate-12 transition-transform"></i><span>SpillburgAI</span><span class="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30 font-semibold">Live AI</span></button>` : ''}<button class="hidden"
+                <i data-lucide="brain" class="w-4 h-4 text-purple-300 group-hover:rotate-12 transition-transform"></i>
+                <span>Know It All</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30 font-semibold">To be done later</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Official Spillburg Holdings Brand Emblem -->
+          <div class="hidden lg:flex items-center justify-center shrink-0 lg:pr-2">
+            <div class="relative group">
+              <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-emerald-300/30 via-white/20 to-teal-200/30 blur-md opacity-75 group-hover:opacity-100 transition duration-300"></div>
+              <div class="relative bg-white/95 backdrop-blur-md rounded-2xl px-7 py-5 shadow-xl ring-1 ring-white/40 transition-transform duration-300 group-hover:scale-[1.02]">
+                <img src="/public/logo.png" alt="Spillburg Holdings Private Limited" class="h-24 xl:h-28 w-auto object-contain select-none">
+              </div>
+            </div>
           </div>
         </div>
       </div>
