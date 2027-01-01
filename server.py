@@ -875,54 +875,59 @@ def get_latest_backup_file_path():
     if not all_files:
         return None, None, None
 
-    parsed_candidates = []
+    # Pre-rank files by filename timestamp & mtime BEFORE reading JSON so we never
+    # parse 100+ historical backups (20+ MB) into memory on startup.
+    def _extract_fname_ts(fname):
+        m1 = re.search(r"(\d{4})[-_](\d{2})[-_](\d{2})[T_](\d{2})[-_](\d{2})[-_](\d{2})", fname)
+        m2 = re.search(r"(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})", fname)
+        m3 = re.search(r"(\d{4})[-_](\d{2})[-_](\d{2})", fname)
+        if m1:
+            return f"{m1.group(1)}-{m1.group(2)}-{m1.group(3)}T{m1.group(4)}-{m1.group(5)}-{m1.group(6)}Z"
+        if m2:
+            return f"{m2.group(1)}-{m2.group(2)}-{m2.group(3)}T{m2.group(4)}-{m2.group(5)}-{m2.group(6)}Z"
+        if m3:
+            return f"{m3.group(1)}-{m3.group(2)}-{m3.group(3)}T00-00-00Z"
+        return ""
+
+    latest_named = []
+    other_files = []
     for fname, fpath in all_files:
+        try:
+            mtime = os.path.getmtime(fpath)
+        except OSError:
+            mtime = 0.0
+        entry = (fname, fpath, _extract_fname_ts(fname), mtime)
+        if fname.lower() == "spillburg_portal_backup_latest.json":
+            latest_named.append(entry)
+        else:
+            other_files.append(entry)
+
+    other_files.sort(key=lambda x: (x[2], x[3], x[0]), reverse=True)
+    # Inspect all *_latest.json candidates plus the top 3 newest timestamped backups
+    shortlist = latest_named + other_files[:3]
+
+    best = None
+    best_key = None
+    for fname, fpath, fname_ts, mtime in shortlist:
         try:
             with open(fpath, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if not (isinstance(data, dict) and ("operations" in data or "users" in data or "payroll" in data or "financial_records" in data)):
                 continue
 
-            # 1. Canonical ISO timestamp from JSON exportTimestamp
             raw_ts = data.get("exportTimestamp", "")
-            sort_ts = ""
-            if raw_ts and isinstance(raw_ts, str):
-                sort_ts = raw_ts.strip().replace(":", "-").replace(".", "-")
-
-            # 2. Extract timestamp from filename if missing or empty
-            if not sort_ts:
-                m1 = re.search(r"(\d{4})[-_](\d{2})[-_](\d{2})[T_](\d{2})[-_](\d{2})[-_](\d{2})", fname)
-                m2 = re.search(r"(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})", fname)
-                m3 = re.search(r"(\d{4})[-_](\d{2})[-_](\d{2})", fname)
-                if m1:
-                    sort_ts = f"{m1.group(1)}-{m1.group(2)}-{m1.group(3)}T{m1.group(4)}-{m1.group(5)}-{m1.group(6)}Z"
-                elif m2:
-                    sort_ts = f"{m2.group(1)}-{m2.group(2)}-{m2.group(3)}T{m2.group(4)}-{m2.group(5)}-{m2.group(6)}Z"
-                elif m3:
-                    sort_ts = f"{m3.group(1)}-{m3.group(2)}-{m3.group(3)}T00-00-00Z"
-
-            mtime = os.path.getmtime(fpath)
-            parsed_candidates.append({
-                "fname": fname,
-                "fpath": fpath,
-                "data": data,
-                "sort_ts": sort_ts,
-                "mtime": mtime
-            })
+            sort_ts = raw_ts.strip().replace(":", "-").replace(".", "-") if (raw_ts and isinstance(raw_ts, str)) else fname_ts
+            cand_key = (sort_ts, mtime, fname)
+            if best_key is None or cand_key > best_key:
+                best_key = cand_key
+                best = (fpath, fname, data)
         except Exception as e:
             print(f"[BACKUP_SCAN] Skipped unreadable candidate {fname}: {e}")
 
-    if not parsed_candidates:
+    if not best:
         return None, None, None
 
-    # Sort descending by sort_ts, then mtime, then fname
-    parsed_candidates.sort(
-        key=lambda c: (c["sort_ts"], c["mtime"], c["fname"]),
-        reverse=True
-    )
-
-    best = parsed_candidates[0]
-    return best["fpath"], best["fname"], best["data"]
+    return best
 
 # Canonical requester aliases connected to created portal user accounts.
 # Note: 'Self' is intentionally kept separate and never merged into any user.
@@ -1050,7 +1055,7 @@ def build_requester_directory(users_list=None):
         })
     return directory
 
-def auto_sync_latest_backup_to_data(force=False, target_dir=None):
+def auto_sync_latest_backup_to_data(force=False, target_dir=None, check_github=True):
     """
     Automatically detects the latest exported backup file in backup_files/
     and synchronizes users.json, operations.json, payroll_records.json,
@@ -1060,25 +1065,26 @@ def auto_sync_latest_backup_to_data(force=False, target_dir=None):
     Ensures that Render deploys and free-tier instance loads/spin-ups always
     boot with the latest backup data.
     """
-    # 1. Check if newer backup is available directly on GitHub Cloud
-    try:
-        gh_backup, gh_raw = fetch_latest_backup_from_github_api()
-        if gh_backup and gh_raw:
-            latest_path, latest_fname, local_backup = get_latest_backup_file_path()
-            gh_ts = gh_backup.get("exportTimestamp", "")
-            loc_ts = local_backup.get("exportTimestamp", "") if local_backup else ""
-            if not local_backup or (gh_ts >= loc_ts and len(gh_backup.get("operations", [])) >= len(local_backup.get("operations", []))):
-                repo_backup_dir = os.path.join(BASE_DIR, "backup_files")
-                os.makedirs(repo_backup_dir, exist_ok=True)
-                with open(os.path.join(repo_backup_dir, "spillburg_portal_backup_latest.json"), "wb") as f:
-                    f.write(gh_raw)
-                data_backups = os.path.join(DATA_DIR, "backups")
-                os.makedirs(data_backups, exist_ok=True)
-                with open(os.path.join(data_backups, "spillburg_portal_backup_latest.json"), "wb") as f:
-                    f.write(gh_raw)
-                print(f"[DEPLOY_SYNC] Synced latest GitHub cloud backup into local storage ({gh_ts}).")
-    except Exception as e:
-        print(f"[DEPLOY_SYNC] Notice checking GitHub cloud backup: {e}")
+    # 1. Check if newer backup is available directly on GitHub Cloud (skipped during fast port-bind boot; runs in background)
+    if check_github:
+        try:
+            gh_backup, gh_raw = fetch_latest_backup_from_github_api()
+            if gh_backup and gh_raw:
+                latest_path, latest_fname, local_backup = get_latest_backup_file_path()
+                gh_ts = gh_backup.get("exportTimestamp", "")
+                loc_ts = local_backup.get("exportTimestamp", "") if local_backup else ""
+                if not local_backup or (gh_ts >= loc_ts and len(gh_backup.get("operations", [])) >= len(local_backup.get("operations", []))):
+                    repo_backup_dir = os.path.join(BASE_DIR, "backup_files")
+                    os.makedirs(repo_backup_dir, exist_ok=True)
+                    with open(os.path.join(repo_backup_dir, "spillburg_portal_backup_latest.json"), "wb") as f:
+                        f.write(gh_raw)
+                    data_backups = os.path.join(DATA_DIR, "backups")
+                    os.makedirs(data_backups, exist_ok=True)
+                    with open(os.path.join(data_backups, "spillburg_portal_backup_latest.json"), "wb") as f:
+                        f.write(gh_raw)
+                    print(f"[DEPLOY_SYNC] Synced latest GitHub cloud backup into local storage ({gh_ts}).")
+        except Exception as e:
+            print(f"[DEPLOY_SYNC] Notice checking GitHub cloud backup: {e}")
 
     latest_path, latest_fname, backup_data = get_latest_backup_file_path()
     if not latest_path or not backup_data:
@@ -1221,9 +1227,9 @@ def bootstrap_persistent_data():
             except Exception as e:
                 print(f"[BOOTSTRAP] Warning copying {fname}: {e}")
 
-def init_data():
+def init_data(check_github=False):
     global USERS, OPERATIONS, FINANCIAL_RECORDS, CUSTOMER_RECORDS, PAYROLL_RECORDS
-    auto_sync_latest_backup_to_data(force=False)
+    auto_sync_latest_backup_to_data(force=False, check_github=check_github)
     bootstrap_persistent_data()
     sync_sessions_from_disk()
 
@@ -4641,23 +4647,35 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
         self.send_json({"error": "Endpoint not found"}, 404)
 
 def run(port=8080):
-    init_data()
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+        sys.stderr.reconfigure(line_buffering=True)
+    except Exception:
+        pass
+    init_data(check_github=False)
     server_address = ("0.0.0.0", port)
     httpd = ThreadedHTTPServer(server_address, PortalRequestHandler)
-    print("=" * 65)
-    print("    SPILLBURG HOLDINGS - MASTER ENTERPRISE COMPANY PORTAL     ")
-    print("=" * 65)
-    print(f" Web Server Active:  http://127.0.0.1:{port}")
-    print(f" Public Folder:      {PUBLIC_DIR}")
-    print(f" Access DB:          {CUSTOMER_DB_PATH}")
-    print(f" Financial Photos:   {FINANCIAL_PHOTOS_DIR}")
-    print("=" * 65)
+    print("=" * 65, flush=True)
+    print("    SPILLBURG HOLDINGS - MASTER ENTERPRISE COMPANY PORTAL     ", flush=True)
+    print("=" * 65, flush=True)
+    print(f" Web Server Active:  http://0.0.0.0:{port}", flush=True)
+    print(f" Public Folder:      {PUBLIC_DIR}", flush=True)
+    print(f" Access DB:          {CUSTOMER_DB_PATH}", flush=True)
+    print(f" Financial Photos:   {FINANCIAL_PHOTOS_DIR}", flush=True)
+    print("=" * 65, flush=True)
     print(" Default Login Accounts:")
     print("   - Director:  username 'director'  password 'director123' (Full Access)")
     print("   - Admin:     username 'admin'     password 'admin123'    (Full + User Access Control)")
     print("   - Staff (Ed):username 'staff_editor' password 'staff123' (Editor perms)")
     print("   - Staff (Vw):username 'staff_viewer' password 'staff123' (Viewer read-only)")
-    print("=" * 65)
+    print("=" * 65, flush=True)
+    # Pull any newer GitHub cloud backup asynchronously AFTER port is bound so Render port-scan never times out
+    def _bg_github_sync():
+        try:
+            auto_sync_latest_backup_to_data(force=False, check_github=True)
+        except Exception as e:
+            print(f"[DEPLOY_SYNC] Background GitHub sync notice: {e}", flush=True)
+    threading.Thread(target=_bg_github_sync, daemon=True).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
