@@ -1555,12 +1555,9 @@ function renderDashboard(container) {
           </div>
 
           <!-- Official Spillburg Holdings Brand Emblem -->
-          <div class="hidden lg:flex items-center justify-center shrink-0 lg:pr-2">
-            <div class="relative group">
-              <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-emerald-300/30 via-white/20 to-teal-200/30 blur-md opacity-75 group-hover:opacity-100 transition duration-300"></div>
-              <div class="relative bg-white/95 backdrop-blur-md rounded-2xl px-7 py-5 shadow-xl ring-1 ring-white/40 transition-transform duration-300 group-hover:scale-[1.02]">
-                <img src="/public/logo.png" alt="Spillburg Holdings Private Limited" class="h-24 xl:h-28 w-auto object-contain select-none">
-              </div>
+          <div class="hidden lg:flex lg:self-stretch items-center justify-center shrink-0">
+            <div class="h-full w-[340px] xl:w-[420px] bg-white rounded-2xl px-6 pt-5 pb-2 shadow-xl ring-1 ring-white/50 flex items-center justify-center overflow-hidden transition-transform duration-300 hover:scale-[1.01]">
+              <img src="/public/logo.png" alt="Spillburg Holdings Private Limited" class="h-36 xl:h-44 max-w-none w-auto object-contain select-none">
             </div>
           </div>
         </div>
